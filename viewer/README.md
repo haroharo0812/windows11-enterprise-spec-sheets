@@ -9,7 +9,7 @@ Windows 11 Enterprise ／ Windows レジストリの調査結果（HTML・Word�
 - 本文・パラメータ・出典を横断する全文検索（空白区切りの AND 条件）
 - 「推測」「未確認」の行だけを 1 クリックで抜き出す
 - **MS Learn から出典の最新版を取得し、記録した更新日・前回の本文と突き合わせる**
-- **タスク スケジューラで定期取得**（既定は毎週 月曜 09:00。更新があれば起動時に知らせる）
+- **タスク スケジューラで定期取得**（本機は毎日 09:00 に設定済み。更新があれば起動時に知らせる）
 
 ## 起動
 
@@ -83,9 +83,9 @@ app\SpecViewer.exe --check
 これを Windows のタスク スケジューラに登録するスクリプトを同梱しています（管理者権限は不要）。
 
 ```
-powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Register                       # 毎週 月曜 09:00
+powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Register -Daily -At 09:00      # 毎日 09:00（本機の設定）
 powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Register -Weekday Friday -At 17:00
-powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Register -Daily -At 12:30
+powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Register                       # 毎週 月曜 09:00
 powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Status                         # 次回実行・直近の記録
 powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -RunNow                         # 今すぐ 1 回
 powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Unregister                     # 解除
