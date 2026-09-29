@@ -30,3 +30,6 @@ Desktop.ini
 ~$*
 # 発行済みの実行ファイル (dotnet publish -c Release -o app の出力)
 /viewer/app/
+
+# 定期取得の診断ログ（実行のたびに増える）
+/viewer/app/check-diagnostic.txt

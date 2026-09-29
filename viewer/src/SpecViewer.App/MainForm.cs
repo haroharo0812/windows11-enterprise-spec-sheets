@@ -11,6 +11,7 @@ namespace SpecViewer.App;
 internal sealed class MainForm : Form
 {
     private readonly SpecLibrary _library;
+    private readonly UpdateStore _store = UpdateStore.Default();
 
     private readonly TreeView _nav = new();
     private readonly Panel _host = new();
@@ -35,7 +36,7 @@ internal sealed class MainForm : Form
         _library = library;
         _home = new HomeView(library);
         _search = new SearchView(library);
-        _update = new UpdateView(library, UpdateStore.Default());
+        _update = new UpdateView(library, _store);
 
         Text = "Windows 11 Enterprise ／ レジストリ 調査結果ビューアー";
         Icon = LoadAppIcon();
@@ -53,6 +54,34 @@ internal sealed class MainForm : Form
         ShowView(_home);
         _statusText.Text = "左の目次から文書を選んでください。";
         _statusData.Text = $"データ: {library.DataDirectory}";
+        ShowLastRunNotice();
+    }
+
+    /// <summary>前回（定期実行を含む）の取得で動きがあれば、起動時に知らせる。</summary>
+    private void ShowLastRunNotice()
+    {
+        _store.Load();
+        var run = _store.LastRun;
+        if (run is null) return;
+
+        var moved = run.Updated + run.BodyChanged;
+        var pending = _store.States.Count(s => s.Status is CheckStatus.DocumentUpdated
+            or CheckStatus.BodyChanged or CheckStatus.NoRecord);
+
+        if (moved == 0 && pending == 0)
+        {
+            SetStatus($"前回の取得（{run.FinishedAt.ToLocalTime():yyyy-MM-dd HH:mm}）では 45 件すべて変化なしでした。");
+            return;
+        }
+
+        SetStatus($"前回の取得（{run.FinishedAt.ToLocalTime():yyyy-MM-dd HH:mm}）で動きがあります："
+                  + $"更新あり {run.Updated} 件／本文変更 {run.BodyChanged} 件／要確認 {pending} 件。"
+                  + "「最新情報の取得」で内容を確認してください。");
+
+        var node = Find(_nav.Nodes, "update");
+        if (node is null) return;
+        node.Text = $"最新情報の取得（MS Learn）　★{pending}　";
+        node.ForeColor = ColorTranslator.FromHtml("#8F2B2B");
     }
 
     /// <summary>埋め込んだ app.ico を読む。取れなければ既定のまま。</summary>

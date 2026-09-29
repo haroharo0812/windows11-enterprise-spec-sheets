@@ -9,6 +9,7 @@ Windows 11 Enterprise ／ Windows レジストリの調査結果（HTML・Word�
 - 本文・パラメータ・出典を横断する全文検索（空白区切りの AND 条件）
 - 「推測」「未確認」の行だけを 1 クリックで抜き出す
 - **MS Learn から出典の最新版を取得し、記録した更新日・前回の本文と突き合わせる**
+- **タスク スケジューラで定期取得**（既定は毎週 月曜 09:00。更新があれば起動時に知らせる）
 
 ## 起動
 
@@ -71,6 +72,36 @@ SpecViewer.exe "C:\...\windows11-enterprise-spec-sheets\build"
 
 取得した内容は SQL Server ではなく JSON とテキストで残します（フォルダーごと持ち運べる形）。
 
+### 定期取得（タスク スケジューラ）
+
+画面を出さずに取得だけ行うモードがあります。
+
+```
+app\SpecViewer.exe --check
+```
+
+これを Windows のタスク スケジューラに登録するスクリプトを同梱しています（管理者権限は不要）。
+
+```
+powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Register                       # 毎週 月曜 09:00
+powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Register -Weekday Friday -At 17:00
+powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Register -Daily -At 12:30
+powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Status                         # 次回実行・直近の記録
+powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -RunNow                         # 今すぐ 1 回
+powershell -ExecutionPolicy Bypass -File schedule-check.ps1 -Unregister                     # 解除
+```
+
+タスク名は「SpecViewer 最新情報の取得」です。スリープなどで実行できなかった回は、
+次にサインインした後に自動で実行されます（StartWhenAvailable）。ネットワークが無いときは実行しません。
+
+実行結果は 1 回 1 行で `updates\check-log.txt` に残り、`app\check-diagnostic.txt` にも
+保存先つきで記録されます。**更新が見つかった場合は、次にビューアーを起動したときに
+ステータス バーと目次（「最新情報の取得（MS Learn）★n」）で知らせます。**
+
+> 保存先は `%LOCALAPPDATA%` 配下です。パッケージ アプリ（ストア版アプリ）の中から起動したときだけ
+> `…\Packages\<パッケージ名>\LocalCache\Local\SpecViewer\updates` へリダイレクトされ、
+> タスク スケジューラで取得した結果とは別の場所になります。通常の起動（デスクトップのショートカット）では同じ場所です。
+
 ```
 %LOCALAPPDATA%\SpecViewer\updates\
   sources.json              出典ごとの最新状態（記録の更新日・Learn の日付・ハッシュ・反映記録）
@@ -101,6 +132,7 @@ SpecViewer.exe "C:\...\windows11-enterprise-spec-sheets\build"
 viewer/
   SpecViewer.slnx
   start-viewer.cmd
+  schedule-check.ps1      定期取得の登録・解除・確認（タスク スケジューラ）
   app/                    発行済み（Release）。デスクトップのショートカットはここを指す
   src/SpecViewer.Core/    データ読み込み・検索・CSV 出力（UI 非依存）
     Updates/              MS Learn の取得・照合・差分・チェックリスト
