@@ -38,7 +38,8 @@ public sealed record ParamFilter(
     string? GroupCode = null,
     string? Confidence = null,
     string? Keyword = null,
-    bool OnlyNeedsVerification = false)
+    bool OnlyNeedsVerification = false,
+    string? SourceId = null)
 {
     /// <summary>条件を適用する。</summary>
     public IReadOnlyList<ParamRow> Apply(IEnumerable<ParamRow> rows)
@@ -50,6 +51,8 @@ public sealed record ParamFilter(
             if (!string.IsNullOrEmpty(GroupCode) && r.GroupCode != GroupCode) continue;
             if (!string.IsNullOrEmpty(Confidence) && r.Confidence != Confidence) continue;
             if (OnlyNeedsVerification && !r.NeedsVerification) continue;
+            if (!string.IsNullOrEmpty(SourceId)
+                && !r.SourceIds.Contains(SourceId, StringComparer.OrdinalIgnoreCase)) continue;
             if (terms.Count > 0 && !TextSearch.ContainsAll(r.PlainText, terms)) continue;
             list.Add(r);
         }

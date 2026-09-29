@@ -16,11 +16,14 @@ internal sealed class ParamView : UserControl
     private readonly Button _export = new();
     private readonly Label _count = new();
     private readonly Label _title = new();
+    private readonly Label _sourceChip = new();
+    private readonly Button _sourceClear = new();
     private readonly DataGridView _grid = TableGridFactory.NewGrid();
     private readonly RichTextBox _detail = new();
     private readonly SplitContainer _split = new();
 
     private ParamSheet? _sheet;
+    private string? _sourceId;
     private IReadOnlyList<ParamRow> _visible = [];
     private bool _loading;
     private bool _splitInitialized;
@@ -147,6 +150,20 @@ internal sealed class ParamView : UserControl
         _export.Font = Theme.Small;
         _export.Click += (_, _) => ExportCsv();
 
+        _sourceChip.SetBounds(786, 12, 300, 22);
+        _sourceChip.Font = Theme.SmallBold;
+        _sourceChip.ForeColor = Theme.Accent;
+        _sourceChip.BackColor = Theme.NoteBg;
+        _sourceChip.TextAlign = ContentAlignment.MiddleLeft;
+        _sourceChip.Padding = new Padding(6, 0, 0, 0);
+        _sourceChip.Visible = false;
+
+        _sourceClear.Text = "解除";
+        _sourceClear.SetBounds(1090, 11, 56, 24);
+        _sourceClear.Font = Theme.Small;
+        _sourceClear.Visible = false;
+        _sourceClear.Click += (_, _) => FilterBySource(null);
+
         _count.SetBounds(786, 12, 260, 56);
         _count.Font = Theme.Small;
         _count.ForeColor = Theme.InkSub;
@@ -156,7 +173,7 @@ internal sealed class ParamView : UserControl
             Caption("区分", 12, 10), _group,
             Caption("確度", 12, 42), _confidence,
             Caption("検索", 404, 10), _keyword,
-            _needsVerification, _clear, _export, _count,
+            _needsVerification, _clear, _export, _count, _sourceChip, _sourceClear,
         ]);
         return bar;
     }
@@ -190,6 +207,13 @@ internal sealed class ParamView : UserControl
         _loading = true;
         _sheet = sheet;
         _title.Text = sheet.Title;
+        if (_sourceId is not null)
+        {
+            _sourceId = null;
+            _sourceChip.Visible = false;
+            _sourceClear.Visible = false;
+            _count.Visible = true;
+        }
 
         _group.Items.Clear();
         _group.Items.Add(new Item(null, $"すべての区分（{sheet.Rows.Count}）"));
@@ -322,7 +346,8 @@ internal sealed class ParamView : UserControl
             (_group.SelectedItem as Item)?.Value,
             (_confidence.SelectedItem as Item)?.Value,
             _keyword.Text,
-            _needsVerification.Checked);
+            _needsVerification.Checked,
+            _sourceId);
 
         _visible = filter.Apply(_sheet.Rows);
 
@@ -354,7 +379,9 @@ internal sealed class ParamView : UserControl
         _loading = false;
 
         var total = _sheet.Rows.Count;
-        _count.Text = $"表示 {_visible.Count} 件 / 全 {total} 件{Environment.NewLine}{SummaryOf(_visible)}";
+        var summary = $"表示 {_visible.Count} 件 / 全 {total} 件{Environment.NewLine}{SummaryOf(_visible)}";
+        _count.Text = summary;
+        if (_sourceId is not null) _sourceChip.Text = $"出典 {_sourceId}：{_visible.Count} 行";
 
         if (_grid.Rows.Count > 0)
         {
@@ -388,6 +415,18 @@ internal sealed class ParamView : UserControl
         return string.Join(" / ", parts);
     }
 
+    /// <summary>出典 ID で絞り込む（null で解除）。</summary>
+    internal void FilterBySource(string? sourceId)
+    {
+        _sourceId = string.IsNullOrWhiteSpace(sourceId) ? null : sourceId;
+        var active = _sourceId is not null;
+        _sourceChip.Text = active ? $"出典 {_sourceId} を根拠にしている行だけ" : string.Empty;
+        _sourceChip.Visible = active;
+        _sourceClear.Visible = active;
+        _count.Visible = !active;
+        ApplyFilter();
+    }
+
     private void ClearFilter()
     {
         _loading = true;
@@ -396,6 +435,11 @@ internal sealed class ParamView : UserControl
         _keyword.Text = string.Empty;
         _needsVerification.Checked = false;
         _loading = false;
+        if (_sourceId is not null)
+        {
+            FilterBySource(null);
+            return;
+        }
         ApplyFilter();
     }
 

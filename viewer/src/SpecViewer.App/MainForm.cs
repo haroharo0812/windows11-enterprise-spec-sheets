@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using SpecViewer.App.Views;
 using SpecViewer.Core;
+using SpecViewer.Core.Updates;
 
 namespace SpecViewer.App;
 
@@ -25,6 +26,7 @@ internal sealed class MainForm : Form
     private readonly ParamView _param = new();
     private readonly SourceView _source = new();
     private readonly SearchView _search;
+    private readonly UpdateView _update;
 
     private bool _navigating;
 
@@ -33,6 +35,7 @@ internal sealed class MainForm : Form
         _library = library;
         _home = new HomeView(library);
         _search = new SearchView(library);
+        _update = new UpdateView(library, UpdateStore.Default());
 
         Text = "Windows 11 Enterprise ／ レジストリ 調査結果ビューアー";
         Icon = LoadAppIcon();
@@ -75,6 +78,8 @@ internal sealed class MainForm : Form
         var fileMenu = new ToolStripMenuItem("ファイル(&F)");
         fileMenu.DropDownItems.Add("成果物フォルダーを開く(&O)", null, (_, _) => OpenDeliverableFolder());
         fileMenu.DropDownItems.Add("読み込んだデータの場所を開く(&D)", null, (_, _) => OpenFolder(_library.DataDirectory));
+        fileMenu.DropDownItems.Add("取得した最新情報の保存先を開く(&U)", null,
+            (_, _) => OpenFolder(UpdateStore.Default().RootDirectory));
         fileMenu.DropDownItems.Add(new ToolStripSeparator());
         fileMenu.DropDownItems.Add("終了(&X)", null, (_, _) => Close());
 
@@ -97,6 +102,7 @@ internal sealed class MainForm : Form
             ShortcutKeys = Keys.Control | Keys.F,
         };
         viewMenu.DropDownItems.Add(searchItem);
+        viewMenu.DropDownItems.Add("最新情報の取得(&U)", null, (_, _) => SelectNode("update"));
 
         var helpMenu = new ToolStripMenuItem("ヘルプ(&H)");
         helpMenu.DropDownItems.Add("確度の凡例と使い方(&A)", null, (_, _) => ShowAbout());
@@ -212,6 +218,9 @@ internal sealed class MainForm : Form
         var search = _nav.Nodes.Add("search", "横断検索　");
         search.NodeFont = Theme.BodyBold;
 
+        var update = _nav.Nodes.Add("update", "最新情報の取得（MS Learn）　");
+        update.NodeFont = Theme.BodyBold;
+
         _nav.Nodes[1].Expand();
         _nav.Nodes[2].Expand();
         _nav.SelectedNode = home;
@@ -240,6 +249,19 @@ internal sealed class MainForm : Form
         };
 
         _source.StatusChanged += SetStatus;
+
+        _update.StatusChanged += SetStatus;
+        _update.ParamFilterRequested += (sheetCode, sourceId) =>
+        {
+            SelectNode("sheet:" + sheetCode);
+            _param.FilterBySource(sourceId);
+        };
+        _update.CheckCompleted += ids =>
+        {
+            if (ids.Count == 0) return;
+            SetStatus($"更新のあった出典 {ids.Count} 件：{string.Join("、", ids.Take(8))}"
+                      + (ids.Count > 8 ? " ほか" : string.Empty));
+        };
         _search.StatusChanged += SetStatus;
         _search.HitActivated += OpenHit;
     }
@@ -254,6 +276,7 @@ internal sealed class MainForm : Form
         {
             if (key == "home") { ShowView(_home); return; }
             if (key == "search") { ShowView(_search); _search.FocusKeyword(); return; }
+            if (key == "update") { ShowView(_update); return; }
 
             var parts = key.Split(':');
             switch (parts[0])
