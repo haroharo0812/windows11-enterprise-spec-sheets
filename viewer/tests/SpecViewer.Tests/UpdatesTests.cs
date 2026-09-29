@@ -367,8 +367,9 @@ public sealed class UpdatesTests(SpecLibraryFixture fixture) : IDisposable
         var service = new UpdateService(Library, new UpdateStore(NewTempDir()));
         var s01 = service.BuildTargets().First(t => t.SourceId == "S-01");
 
+        // 2026-09-29 に MS Learn を取り直して反映した時点の値
         Assert.NotNull(s01.RecordedDate);
-        Assert.Equal("2026-09-18", s01.RecordedDate!.Value.ToString("yyyy-MM-dd"));
+        Assert.Equal("2026-09-23", s01.RecordedDate!.Value.ToString("yyyy-MM-dd"));
     }
 
     [Fact]
