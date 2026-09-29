@@ -148,10 +148,19 @@ public sealed class UpdateService(SpecLibrary library, UpdateStore store)
         if (!doc.Ok) return CheckStatus.Failed;
 
         var learn = doc.EffectiveDate;
+        var noRecord = state.RecordedDate is null;
         var newerThanRecord = learn is not null && state.RecordedDate is not null && learn > state.RecordedDate;
         var bodyMoved = state.PreviousTextHash.Length > 0 && state.PreviousTextHash != doc.TextHash;
 
-        if (!newerThanRecord && !bodyMoved) return CheckStatus.UpToDate;
+        if (!newerThanRecord && !bodyMoved && !noRecord) return CheckStatus.UpToDate;
+
+        // 日付の記録が無い出典は、取得できた本文と記載を突き合わせるまで「記録なし」
+        if (noRecord && !bodyMoved)
+        {
+            return state.AppliedHash.Length > 0 && state.AppliedHash == doc.TextHash
+                ? CheckStatus.Applied
+                : CheckStatus.NoRecord;
+        }
 
         // 反映済みとして記録した時点から進んでいなければ「反映済み」のまま
         var appliedCoversDate = state.AppliedForDate is not null && learn is not null && learn <= state.AppliedForDate;

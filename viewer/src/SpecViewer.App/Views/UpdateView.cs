@@ -255,7 +255,8 @@ internal sealed class UpdateView : UserControl
     {
         1 => [.. all.Where(t => t.Part == SpecLoader.Parts.Windows)],
         2 => [.. all.Where(t => t.Part == SpecLoader.Parts.Registry)],
-        3 => [.. all.Where(t => Status(t) is CheckStatus.NotChecked or CheckStatus.DocumentUpdated or CheckStatus.BodyChanged)],
+        3 => [.. all.Where(t => Status(t) is CheckStatus.NotChecked or CheckStatus.DocumentUpdated
+            or CheckStatus.BodyChanged or CheckStatus.NoRecord)],
         4 => [.. all.Where(t => Status(t) == CheckStatus.Failed)],
         _ => all,
     };
@@ -274,7 +275,7 @@ internal sealed class UpdateView : UserControl
         var parts = new List<string>();
         foreach (var s in new[]
                  {
-                     CheckStatus.DocumentUpdated, CheckStatus.BodyChanged, CheckStatus.UpToDate,
+                     CheckStatus.DocumentUpdated, CheckStatus.BodyChanged, CheckStatus.NoRecord, CheckStatus.UpToDate,
                      CheckStatus.Applied, CheckStatus.Failed, CheckStatus.NotChecked, CheckStatus.NoUrl,
                  })
         {
@@ -295,6 +296,7 @@ internal sealed class UpdateView : UserControl
     {
         CheckStatus.DocumentUpdated => ColorTranslator.FromHtml("#8F2B2B"),
         CheckStatus.BodyChanged => ColorTranslator.FromHtml("#7A5A12"),
+        CheckStatus.NoRecord => ColorTranslator.FromHtml("#7A5A12"),
         CheckStatus.UpToDate => ColorTranslator.FromHtml("#1F6B3B"),
         CheckStatus.Applied => Theme.Accent,
         CheckStatus.Failed => ColorTranslator.FromHtml("#8F2B2B"),
@@ -305,6 +307,7 @@ internal sealed class UpdateView : UserControl
     {
         CheckStatus.DocumentUpdated => ColorTranslator.FromHtml("#FBEAEA"),
         CheckStatus.BodyChanged => Theme.WarnBg,
+        CheckStatus.NoRecord => Theme.WarnBg,
         CheckStatus.UpToDate => ColorTranslator.FromHtml("#E8F5EC"),
         CheckStatus.Applied => Theme.NoteBg,
         CheckStatus.Failed => ColorTranslator.FromHtml("#FBEAEA"),
@@ -496,7 +499,7 @@ internal sealed class UpdateView : UserControl
         var target = Selected;
         _open.Enabled = target?.Fetchable == true;
         _showParams.Enabled = target is not null && _service.AffectedRows(target.SourceId).Count > 0;
-        _apply.Enabled = state?.Status is CheckStatus.DocumentUpdated or CheckStatus.BodyChanged;
+        _apply.Enabled = state?.Status is CheckStatus.DocumentUpdated or CheckStatus.BodyChanged or CheckStatus.NoRecord;
         _clearApplied.Enabled = state?.AppliedAt is not null;
     }
 

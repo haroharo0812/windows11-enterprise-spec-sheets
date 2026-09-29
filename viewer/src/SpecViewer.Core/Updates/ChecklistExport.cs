@@ -12,6 +12,7 @@ public static class ChecklistExport
         CheckStatus.NoUrl => "URL なし",
         CheckStatus.Failed => "取得失敗",
         CheckStatus.UpToDate => "変化なし",
+        CheckStatus.NoRecord => "記録なし",
         CheckStatus.DocumentUpdated => "更新あり",
         CheckStatus.BodyChanged => "本文変更",
         CheckStatus.Applied => "反映済み",
@@ -33,14 +34,15 @@ public static class ChecklistExport
         var flagged = targets
             .Select(t => (Target: t, State: service.Store.State(t.SourceId)))
             .Where(x => x.State is not null
-                        && x.State.Status is CheckStatus.DocumentUpdated or CheckStatus.BodyChanged)
+                        && x.State.Status is CheckStatus.DocumentUpdated or CheckStatus.BodyChanged
+                            or CheckStatus.NoRecord)
             .OrderBy(x => x.Target.DocCode, StringComparer.Ordinal)
             .ThenBy(x => x.Target.SourceId, StringComparer.Ordinal)
             .ToList();
 
         if (flagged.Count == 0)
         {
-            sb.AppendLine("更新のあった出典はありません。");
+            sb.AppendLine("更新のあった出典・記録の無い出典はありません。");
             return sb.ToString();
         }
 

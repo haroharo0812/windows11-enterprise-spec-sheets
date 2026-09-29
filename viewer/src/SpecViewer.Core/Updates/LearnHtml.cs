@@ -78,17 +78,30 @@ public static class LearnHtml
         return null;
     }
 
-    /// <summary>出典一覧表の「2026-09-14（更新 2026-09-18）」から最も新しい日付を取る。</summary>
-    public static DateTimeOffset? ParseRecordedDate(string? recorded)
+    /// <summary>出典一覧表の「2026-09-14（更新 2026-09-18）」から記事日付（先頭の日付）を取る。
+    /// 括弧内は Learn の updated_at にあたるので、ms.date と突き合わせる相手は先頭の方。
+    /// 最新の日付を採ると、記事日付が古いまま updated_at だけ動くページ（Win32 系）を
+    /// いつまでも「変化なし」と判定してしまう。</summary>
+    public static DateTimeOffset? ParseRecordedDate(string? recorded) =>
+        RecordedDates(recorded) is { Count: > 0 } dates ? dates[0] : null;
+
+    /// <summary>出典一覧表の括弧内（更新 …）の日付。無ければ null。</summary>
+    public static DateTimeOffset? ParseRecordedUpdated(string? recorded)
     {
-        if (string.IsNullOrWhiteSpace(recorded)) return null;
-        DateTimeOffset? newest = null;
+        var all = RecordedDates(recorded);
+        return all.Count >= 2 ? all[^1] : null;
+    }
+
+    private static List<DateTimeOffset> RecordedDates(string? recorded)
+    {
+        var list = new List<DateTimeOffset>();
+        if (string.IsNullOrWhiteSpace(recorded)) return list;
         foreach (Match m in Regex.Matches(recorded, @"(\d{4})[-/](\d{1,2})[-/](\d{1,2})"))
         {
             var d = ParseDate($"{m.Groups[1].Value}-{int.Parse(m.Groups[2].Value):00}-{int.Parse(m.Groups[3].Value):00}");
-            if (d is not null && (newest is null || d > newest)) newest = d;
+            if (d is not null) list.Add(d.Value);
         }
-        return newest;
+        return list;
     }
 
     /// <summary>&lt;main&gt;（無ければ全体）から本文の平文を取り出す。</summary>

@@ -25,7 +25,8 @@
   <table>
     <tr><th>文書番号</th><td>REG-SRC-2026-01（v1.0）</td></tr>
     <tr><th>作成日・参照日</th><td>2026-09-19（すべての出典の参照日）</td></tr>
-    <tr><th>収録件数</th><td>21 件（Microsoft Learn 19 件／検索結果要約 2 件）</td></tr>
+    <tr><th>改訂</th><td>v1.1／2026-09-29　ビューアーの「最新情報の取得」で 20 件を再取得（再参照日 2026-09-29）。R-15 の本文を取得できたため「検索結果の要約のみ」から「本文取得」へ。他の 19 件は記事日付・本文とも変化なし</td></tr>
+    <tr><th>収録件数</th><td>21 件（Microsoft Learn 20 件／検索結果要約 1 件）</td></tr>
     <tr><th>用途</th><td>第III編・第IV編の各記述の一次情報への追跡、<strong>および「公式に文書化されていない領域」の明示</strong></td></tr>
   </table>
 </div>
@@ -103,7 +104,7 @@
 <td><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-services-registry-tree" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-services-registry-tree</a><br>Services ツリーの役割と <code>DriverEntry</code> の <code>RegistryPath</code>、<strong><code>Start</code> 5 値・<code>Type</code> 4 値・<code>ErrorControl</code> 4 値の完全な定義</strong>、<code>ImagePath</code>／<code>DisplayName</code>／<code>Description</code>、<code>Parameters</code> と <code>Performance</code> サブキー、<code>IoOpenDriverRegistryKey</code>／<code>WdfDriverOpenParametersRegistryKey</code>。<strong>ページに <code>ai-usage: ai-assisted</code> のメタデータが付されている</strong></td></tr>
 <tr><td class="id">R-14</td><td>Memory Management Registry Keys</td><td>2018-05-31<br>（更新 2025-03-12）</td><td>本文取得</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/win32/memory/memory-management-registry-keys" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/memory/memory-management-registry-keys</a><br>5 キー（<code>NonPagedPoolLimit</code>／<code>PagedPoolLimit</code>／<code>SessionSpaceLimit</code>／<code>SystemCacheLimit</code>／<code>SystemPtesLimit</code>）の説明、<strong>REG_DWORD・値域 0〜2,048 MB・既定 0（制限なし）</strong>、<strong>PAE 有効 2 MB／無効 4 MB の丸め境界</strong>、<strong>「64 ビット システムでは効果がない」</strong>、明示的に作成する必要があること</td></tr>
-<tr><td class="id">R-15</td><td>The system registry is no longer backed up to the RegBack folder starting in Windows 10 version 1803</td><td>未確認</td><td><strong>検索結果の要約のみ<br>（本文未取得）</strong></td>
+<tr><td class="id">R-15</td><td>The system registry is no longer backed up to the RegBack folder starting in Windows 10 version 1803（KB 4509719）</td><td>2026-02-12<br>（更新 2026-08-29）</td><td>本文取得<br>（2026-09-29 再取得）</td>
 <td><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/system-registry-no-backed-up-regback-folder" target="_blank" rel="noopener">learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/system-registry-no-backed-up-regback-folder</a><br>1803 以降 RegBack への自動バックアップが停止したこと（理由は Windows のサイズ削減）、<code>EnablePeriodicBackup</code> のパス・名前・型・値、バックアップ対象 5 ハイブ、<code>RegIdleBackup</code> タスク、システムの復元の推奨。<strong>原文を取得していないため、第III編 25.2 と第IV編 BAK 区分では全項目を <span class="tag dt">未確認</span> として扱う</strong></td></tr>
 </tbody>
 </table>
@@ -215,7 +216,7 @@
 
 <footer>
 <p>Windows レジストリ出典一覧表（REG-SRC-2026-01 v1.0）／作成日・参照日 2026-09-19。<br>
-全 21 件。Microsoft Learn 19 件、検索結果要約 2 件（R-15・R-21、本文未取得）。<br>
+全 21 件。Microsoft Learn 20 件、検索結果要約 1 件（R-21、本文未取得）。<br>
 実機確認は Windows 11 Pro 26H2（10.0.26300.9457、Insider Release Preview）1 台による非昇格の実測であり、出典ではない。<br>
 <strong>第 4 章に「公式に文書化されていない領域」18 項目、第III編 25.3 に推測箇所 31 項目を収録している。</strong></p>
 </footer>

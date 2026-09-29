@@ -15,6 +15,10 @@ public enum CheckStatus
     /// <summary>記録時点の日付と同じで、本文にも変化がない。</summary>
     UpToDate,
 
+    /// <summary>出典一覧表に日付の記録が無い（原文未取得のまま載せた出典）。
+    /// 取得できた以上、記載を原文と突き合わせる必要がある。</summary>
+    NoRecord,
+
     /// <summary>本文の更新日が記録より新しい。</summary>
     DocumentUpdated,
 

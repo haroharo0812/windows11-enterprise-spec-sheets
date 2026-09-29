@@ -59,7 +59,7 @@ public sealed class SearchAndExportTests(SpecLibraryFixture fixture)
     {
         var sheet = _lib.Sheet("REG-PARAM-2026-01")!;
         var rows = new ParamFilter(OnlyNeedsVerification: true).Apply(sheet.Rows);
-        Assert.Equal(66 + 9, rows.Count);
+        Assert.Equal(66 + 5, rows.Count);
     }
 
     [Fact]

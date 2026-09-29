@@ -25,7 +25,8 @@
   <table>
     <tr><th>文書番号</th><td>REG-PARAM-2026-01（v1.0）</td></tr>
     <tr><th>作成日</th><td>2026-09-19</td></tr>
-    <tr><th>収録件数</th><td>18 区分・396 パラメータ</td></tr>
+    <tr><th>改訂</th><td>v1.1／2026-09-29　R-15 の原文取得を反映。BAK-006・007・009・010 を未確認から公式へ、BAK-008 は原文に記載が無い旨を明記。BAK-013〜015 を追加し 399 パラメータ</td></tr>
+    <tr><th>収録件数</th><td>18 区分・399 パラメータ</td></tr>
     <tr><th>列の意味</th><td>ID／キー パス（または対象）／値の名前・要素／型／既定値・本機値／意味・設定可能範囲／確度／出典（別冊Bの出典 ID）</td></tr>
     <tr><th>凡例</th><td><span class="tag fact">公式</span> 公式文書に原文あり　<span class="tag meas">実機</span> 本機実測　<span class="tag est">推測</span> 公式記載なし・推論　<span class="tag dt">未確認</span> 原文未確認　「—」該当なし</td></tr>
   </table>
@@ -56,7 +57,7 @@
     <option value="RUN">RUN｜自動起動（14）</option>
     <option value="USR">USR｜HKCU・HKU・HKCR（14）</option>
     <option value="TOL">TOL｜ツールと API（20）</option>
-    <option value="BAK">BAK｜バックアップと復元（12）</option>
+    <option value="BAK">BAK｜バックアップと復元（15）</option>
   </select>
   <span class="count" id="count"></span>
 </div>
@@ -495,17 +496,20 @@
 <tr><td class="id">TOL-019</td><td>PowerShell</td><td><code>Get-ItemProperty</code> の挙動</td><td>—</td><td>—</td><td><strong>値が存在しない場合に例外が発生する。</strong><code>-ErrorAction Stop</code> と <code>try/catch</code> による判定が必要</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
 <tr><td class="id">TOL-020</td><td>API</td><td>レジストリ変更の前提</td><td>—</td><td>—</td><td><strong>プログラムは Registry Functions で定義されたレジストリ関数を使用しなければならない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
 
-<tr class="grp"><td colspan="8">BAK｜バックアップと復元（12 件）</td></tr>
+<tr class="grp"><td colspan="8">BAK｜バックアップと復元（15 件）</td></tr>
 <tr><td class="id">BAK-001</td><td>—</td><td>編集前の推奨手順</td><td>—</td><td>—</td><td><strong>編集予定のキーをエクスポートするか、レジストリ全体をバックアップする</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
 <tr><td class="id">BAK-002</td><td>—</td><td>レジストリ全体のバックアップ方法</td><td>—</td><td>—</td><td><strong>バックアップ ユーティリティでシステム状態をバックアップする。</strong>システム状態にはレジストリ、COM+ クラス登録データベース、ブート ファイルが含まれる</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
 <tr><td class="id">BAK-003</td><td><code>%SystemRoot%\Repair</code></td><td>システム状態バックアップの副作用</td><td>—</td><td>—</td><td><strong>システム状態のバックアップを行うと、ここにもレジストリ ファイルの更新されたコピーが作成される</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
 <tr><td class="id">BAK-004</td><td>—</td><td>復元方法 1</td><td>—</td><td>—</td><td>エクスポートした .reg ファイルをダブルクリックしてレジストリ キーを復元する</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
 <tr><td class="id">BAK-005</td><td>—</td><td>復元方法 2</td><td>—</td><td>—</td><td>バックアップからシステム状態を復元してレジストリ全体を復元する</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
-<tr><td class="id">BAK-006</td><td><code>%windir%\System32\config\RegBack</code></td><td>1803 以降の状態</td><td>—</td><td>—</td><td><strong>Windows 10 バージョン 1803 以降、システム レジストリは自動的にバックアップされない。</strong>理由は Windows のサイズ削減</td><td><span class="tag dt">未確認</span></td><td class="src">R-15</td></tr>
-<tr><td class="id">BAK-007</td><td><code>…\Control\Session Manager\Configuration Manager</code></td><td><code>EnablePeriodicBackup</code></td><td>REG_DWORD</td><td>未設定</td><td><strong>1＝自動バックアップを有効化。</strong>設定後は再起動が必要。<strong>原文未取得</strong></td><td><span class="tag dt">未確認</span></td><td class="src">R-15</td></tr>
-<tr><td class="id">BAK-008</td><td>—</td><td>バックアップ対象ハイブ</td><td>—</td><td>—</td><td><code>DEFAULT</code>, <code>SAM</code>, <code>SECURITY</code>, <code>SOFTWARE</code>, <code>SYSTEM</code>。<strong>原文未取得</strong></td><td><span class="tag dt">未確認</span></td><td class="src">R-15</td></tr>
-<tr><td class="id">BAK-009</td><td>—</td><td>バックアップの実行契機</td><td>—</td><td>—</td><td>再起動時にバックアップされ、<strong><code>RegIdleBackup</code> タスク</strong>が以後のバックアップを管理する。<strong>原文未取得</strong></td><td><span class="tag dt">未確認</span></td><td class="src">R-15</td></tr>
-<tr><td class="id">BAK-010</td><td>—</td><td>Microsoft の推奨</td><td>—</td><td>—</td><td><strong>システムの復元（System Restore）を使うこと。原文未取得</strong></td><td><span class="tag dt">未確認</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-006</td><td><code>%windir%\System32\config\RegBack</code></td><td>1803 以降の状態</td><td>—</td><td>—</td><td><strong>Windows 10 バージョン 1803 以降、システム レジストリは自動的にバックアップされない。</strong>理由は Windows 全体のディスク使用量の削減（設計どおりの動作）</td><td><span class="tag fact">公式</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-007</td><td><code>…\Control\Session Manager\Configuration Manager</code></td><td><code>EnablePeriodicBackup</code></td><td>REG_DWORD</td><td>未設定</td><td><strong>1＝自動バックアップを有効化。</strong>構成後にコンピューターの再起動が必要</td><td><span class="tag fact">公式</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-008</td><td>—</td><td>バックアップ対象ハイブ</td><td>—</td><td>—</td><td><code>DEFAULT</code>, <code>SAM</code>, <code>SECURITY</code>, <code>SOFTWARE</code>, <code>SYSTEM</code>。<strong>原文はハイブ名を列挙していない</strong>（本機では標準ユーザーで <code>RegBack</code> を一覧できず未確認）</td><td><span class="tag dt">未確認</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-009</td><td>—</td><td>バックアップの実行契機</td><td>—</td><td>—</td><td>再起動時にバックアップされ、<strong><code>RegIdleBackup</code> タスク</strong>が以後のバックアップを管理する</td><td><span class="tag fact">公式</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-010</td><td>—</td><td>Microsoft の推奨</td><td>—</td><td>—</td><td>ハイブが破損したシステムの復旧には<strong>システムの復元ポイント</strong>を使うことを推奨している</td><td><span class="tag fact">公式</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-013</td><td><code>\Windows\System32\config\RegBack</code></td><td>1803 以降のフォルダーの中身</td><td>—</td><td>—</td><td>ハイブごとのファイルは表示されるが、<strong>いずれもサイズ 0 KB</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-014</td><td><code>Microsoft\Windows\Registry</code></td><td><code>RegIdleBackup</code> タスクの格納場所</td><td>—</td><td>—</td><td>タスク スケジューラ ライブラリの <code>Microsoft\Windows\Registry</code> フォルダー</td><td><span class="tag fact">公式</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-015</td><td>—</td><td>本機の <code>RegIdleBackup</code> タスクと <code>EnablePeriodicBackup</code></td><td>—</td><td>—</td><td>タスクは <code>\Microsoft\Windows\Registry\</code> に存在し状態は Ready。<code>EnablePeriodicBackup</code> は未設定。<code>RegBack</code> フォルダーは標準ユーザーの権限では一覧できない</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
 <tr><td class="id">BAK-011</td><td>—</td><td>レジストリ編集の警告</td><td>—</td><td>—</td><td><strong>「レジストリを誤って変更すると深刻な問題が発生し、OS の再インストールが必要になる場合がある。Microsoft はこれらの問題を解決できることを保証できない。レジストリの変更は自己責任で行うこと」</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11／R-12</td></tr>
 <tr><td class="id">BAK-012</td><td>—</td><td>直接編集を避けるべき理由</td><td>—</td><td>—</td><td><strong>「レジストリ エディターは標準の保護機構を迂回し、性能を低下させたりシステムを破損させたり、Windows の再インストールが必要になる設定を許してしまう」</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-12</td></tr>
 

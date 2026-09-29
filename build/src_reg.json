@@ -24,10 +24,18 @@
     ]
    },
    {
+    "k": "改訂",
+    "runs": [
+     {
+      "t": "v1.1／2026-09-29　ビューアーの「最新情報の取得」で 20 件を再取得（再参照日 2026-09-29）。R-15 の本文を取得できたため「検索結果の要約のみ」から「本文取得」へ。他の 19 件は記事日付・本文とも変化なし"
+     }
+    ]
+   },
+   {
     "k": "収録件数",
     "runs": [
      {
-      "t": "21 件（Microsoft Learn 19 件／検索結果要約 2 件）"
+      "t": "21 件（Microsoft Learn 20 件／検索結果要約 1 件）"
      }
     ]
    },
@@ -2040,7 +2048,7 @@
       {
        "runs": [
         {
-         "t": "The system registry is no longer backed up to the RegBack folder starting in Windows 10 version 1803"
+         "t": "The system registry is no longer backed up to the RegBack folder starting in Windows 10 version 1803（KB 4509719）"
         }
        ],
        "span": 1,
@@ -2050,25 +2058,29 @@
       {
        "runs": [
         {
-         "t": "未確認"
-        }
-       ],
-       "span": 1,
-       "mono": false,
-       "num": false
-      },
-      {
-       "runs": [
-        {
-         "b": true,
-         "t": "検索結果の要約のみ"
+         "t": "2026-02-12"
         },
         {
          "brk": true
         },
         {
-         "b": true,
-         "t": "（本文未取得）"
+         "t": "（更新 2026-08-29）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（2026-09-29 再取得）"
         }
        ],
        "span": 1,
@@ -4636,7 +4648,7 @@
      "brk": true
     },
     {
-     "t": " 全 21 件。Microsoft Learn 19 件、検索結果要約 2 件（R-15・R-21、本文未取得）。"
+     "t": " 全 21 件。Microsoft Learn 20 件、検索結果要約 1 件（R-21、本文未取得）。"
     },
     {
      "brk": true

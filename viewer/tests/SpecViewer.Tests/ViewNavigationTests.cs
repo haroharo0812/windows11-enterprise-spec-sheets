@@ -136,7 +136,7 @@ public sealed class ViewNavigationTests(SpecLibraryFixture fixture)
             Assert.All(rows, r => Assert.True(r.NeedsVerification));
             total += rows.Count;
         }
-        // 第II編 2+27、第IV編 66+9
-        Assert.Equal(104, total);
+        // 第II編 2+27、第IV編 66+5
+        Assert.Equal(100, total);
     }
 }

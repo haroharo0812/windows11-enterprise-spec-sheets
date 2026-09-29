@@ -24,6 +24,21 @@
     ]
    },
    {
+    "k": "改訂",
+    "runs": [
+     {
+      "t": "v1.1／2026-09-29　MS Learn を再取得（20 件）。記事日付は全件が記録と一致。調査時に原文を取得できなかった R-15（KB 4509719）の本文を取得し、第25.2 節の RegBack／"
+     },
+     {
+      "code": true,
+      "t": "EnablePeriodicBackup"
+     },
+     {
+      "t": " を原文で確認済みに改めた（ハイブ名の列挙のみ原文になく未確認のまま）"
+     }
+    ]
+   },
+   {
     "k": "構成",
     "runs": [
      {
@@ -8324,7 +8339,7 @@
          "t": "32 ビットの対話型プロセス"
         },
         {
-         "t": "\r "
+         "t": " "
         },
         {
          "code": true,
@@ -8334,7 +8349,7 @@
          "t": " 配下のキー"
         },
         {
-         "t": "\r "
+         "t": " "
         },
         {
          "b": true,
@@ -8371,14 +8386,14 @@
          "t": "64 ビット プロセス"
         },
         {
-         "t": "\r "
+         "t": " "
         },
         {
          "b": true,
          "t": "サービスなど、対話型でないプロセス"
         },
         {
-         "t": "\r "
+         "t": " "
         },
         {
          "b": true,
@@ -8388,13 +8403,13 @@
          "t": "（偽装中の操作は仮想化されない）"
         },
         {
-         "t": "\r "
+         "t": " "
         },
         {
          "t": "ドライバーなどのカーネル モード プロセス"
         },
         {
-         "t": "\r "
+         "t": " "
         },
         {
          "b": true,
@@ -8410,7 +8425,7 @@
          "t": " を指定しているプロセス"
         },
         {
-         "t": "\r "
+         "t": " "
         },
         {
          "b": true,
@@ -8688,7 +8703,7 @@
   },
   {
    "type": "pre",
-   "text": "C:\\>reg flags HKLM\\Software\\AppKey1 QUERY\r\n\r\nHKEY_LOCAL_MACHINE\\Software\\AppKey1\r\n\r\n        REG_KEY_DONT_VIRTUALIZE: CLEAR\r\n        REG_KEY_DONT_SILENT_FAIL: CLEAR\r\n        REG_KEY_RECURSE_FLAG: CLEAR\r\n\r\nThe operation completed successfully."
+   "text": "C:\\>reg flags HKLM\\Software\\AppKey1 QUERY\n\nHKEY_LOCAL_MACHINE\\Software\\AppKey1\n\n        REG_KEY_DONT_VIRTUALIZE: CLEAR\n        REG_KEY_DONT_SILENT_FAIL: CLEAR\n        REG_KEY_RECURSE_FLAG: CLEAR\n\nThe operation completed successfully."
   },
   {
    "type": "h3",
@@ -11849,8 +11864,8 @@
       {
        "runs": [
         {
-         "t": "【未確認】",
-         "badge": "dt"
+         "t": "【公式】",
+         "badge": "fact"
         }
        ],
        "span": 1,
@@ -21565,7 +21580,10 @@
        "runs": [
         {
          "code": true,
-         "t": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Configuration Manager"
+         "t": "HKLM\\System\\CurrentControlSet\\Control\\Session Manager\\Configuration Manager"
+        },
+        {
+         "t": "（原文の表記どおり）"
         }
        ],
        "span": 1,
@@ -21575,8 +21593,8 @@
       {
        "runs": [
         {
-         "t": "【未確認】",
-         "badge": "dt"
+         "t": "【公式】",
+         "badge": "fact"
         }
        ],
        "span": 1,
@@ -21612,8 +21630,8 @@
       {
        "runs": [
         {
-         "t": "【未確認】",
-         "badge": "dt"
+         "t": "【公式】",
+         "badge": "fact"
         }
        ],
        "span": 1,
@@ -21640,9 +21658,6 @@
         {
          "code": true,
          "t": "REG_DWORD"
-        },
-        {
-         "t": "（DWORD 32 ビット）"
         }
        ],
        "span": 1,
@@ -21652,8 +21667,8 @@
       {
        "runs": [
         {
-         "t": "【未確認】",
-         "badge": "dt"
+         "t": "【公式】",
+         "badge": "fact"
         }
        ],
        "span": 1,
@@ -21679,10 +21694,10 @@
        "runs": [
         {
          "b": true,
-         "t": "1＝有効"
+         "t": "1"
         },
         {
-         "t": "／削除または未設定＝無効"
+         "t": "（原文が示すのは 1 のみ。削除・未設定で無効になる旨の記載はない）"
         }
        ],
        "span": 1,
@@ -21692,8 +21707,8 @@
       {
        "runs": [
         {
-         "t": "【未確認】",
-         "badge": "dt"
+         "t": "【公式】",
+         "badge": "fact"
         }
        ],
        "span": 1,
@@ -21718,7 +21733,7 @@
       {
        "runs": [
         {
-         "t": "設定後に再起動が必要"
+         "t": "レジストリ エントリを構成した後、コンピューターを再起動する"
         }
        ],
        "span": 1,
@@ -21728,8 +21743,8 @@
       {
        "runs": [
         {
-         "t": "【未確認】",
-         "badge": "dt"
+         "t": "【公式】",
+         "badge": "fact"
         }
        ],
        "span": 1,
@@ -21755,7 +21770,14 @@
        "runs": [
         {
          "code": true,
-         "t": "%windir%\\System32\\config\\RegBack"
+         "t": "\\Windows\\System32\\config\\RegBack"
+        },
+        {
+         "t": "。"
+        },
+        {
+         "b": true,
+         "t": "ハイブごとのファイルは残るが、いずれもサイズ 0 KB になる"
         }
        ],
        "span": 1,
@@ -21765,8 +21787,8 @@
       {
        "runs": [
         {
-         "t": "【未確認】",
-         "badge": "dt"
+         "t": "【公式】",
+         "badge": "fact"
         }
        ],
        "span": 1,
@@ -21821,6 +21843,23 @@
         {
          "code": true,
          "t": "SYSTEM"
+        },
+        {
+         "t": "（"
+        },
+        {
+         "b": true,
+         "t": "原文はハイブ名を列挙していない"
+        },
+        {
+         "t": "。本機では標準ユーザーで "
+        },
+        {
+         "code": true,
+         "t": "RegBack"
+        },
+        {
+         "t": " を一覧できず確認できなかった）"
         }
        ],
        "span": 1,
@@ -21868,7 +21907,14 @@
          "t": " タスク"
         },
         {
-         "t": "が以後のバックアップを管理する"
+         "t": "が以後のバックアップを管理する。タスクはタスク スケジューラ ライブラリの "
+        },
+        {
+         "code": true,
+         "t": "Microsoft\\Windows\\Registry"
+        },
+        {
+         "t": " フォルダーに格納される"
         }
        ],
        "span": 1,
@@ -21878,8 +21924,8 @@
       {
        "runs": [
         {
-         "t": "【未確認】",
-         "badge": "dt"
+         "t": "【公式】",
+         "badge": "fact"
         }
        ],
        "span": 1,
@@ -21904,8 +21950,14 @@
       {
        "runs": [
         {
+         "t": "ハイブが破損したシステムの復旧には"
+        },
+        {
          "b": true,
-         "t": "システムの復元（System Restore）を使うこと"
+         "t": "システムの復元ポイント"
+        },
+        {
+         "t": "を使うこと"
         }
        ],
        "span": 1,
@@ -21915,8 +21967,8 @@
       {
        "runs": [
         {
-         "t": "【未確認】",
-         "badge": "dt"
+         "t": "【公式】",
+         "badge": "fact"
         }
        ],
        "span": 1,
@@ -21932,24 +21984,63 @@
    "runs": [
     {
      "b": true,
-     "t": "これらはすべて検索結果の要約から得たものであり、原文を取得していない。"
+     "t": "2026-09-29 に原文（KB 4509719）を取得して確認した。"
     },
     {
-     "t": "R-15 の URL（"
+     "t": "キー パス・値の名前・型・値・再起動の要否・バックアップ先・実行契機・推奨はいずれも原文どおりで "
+    },
+    {
+     "t": "【公式】",
+     "badge": "fact"
+    },
+    {
+     "t": " に改めた。"
+    },
+    {
+     "b": true,
+     "t": "バックアップ対象のハイブ名だけは原文に列挙がなく"
+    },
+    {
+     "t": "、本機では標準ユーザーの権限で "
     },
     {
      "code": true,
-     "t": "/troubleshoot/windows-client/installing-updates-features-roles/system-registry-no-backed-up-regback-folder"
+     "t": "\\Windows\\System32\\config\\RegBack"
     },
     {
-     "t": "）で原文を確認すること。本書では第IV編でも "
+     "t": " を一覧できなかったため "
     },
     {
      "t": "【未確認】",
      "badge": "dt"
     },
     {
-     "t": " として扱う。"
+     "t": " のまま残す。なお本機には "
+    },
+    {
+     "code": true,
+     "t": "RegIdleBackup"
+    },
+    {
+     "t": " タスクが "
+    },
+    {
+     "code": true,
+     "t": "\\Microsoft\\Windows\\Registry\\"
+    },
+    {
+     "t": " に存在し（状態 Ready）、"
+    },
+    {
+     "code": true,
+     "t": "EnablePeriodicBackup"
+    },
+    {
+     "t": " は未設定であることを確認した。"
+    },
+    {
+     "t": "【実機確認】",
+     "badge": "meas"
     }
    ]
   },
@@ -24962,14 +25053,35 @@
      {
       "b": true,
       "code": true,
-      "t": "EnablePeriodicBackup"
+      "t": "RegBack"
      },
      {
       "b": true,
-      "t": " の原文"
+      "t": " のバックアップ対象ハイブ"
      },
      {
-      "t": "：検索結果の要約のみで、キー パス・型・値・タスク名の原文を確認していない（第25.2節）"
+      "t": "："
+     },
+     {
+      "code": true,
+      "t": "EnablePeriodicBackup"
+     },
+     {
+      "t": " の原文（KB 4509719）は 2026-09-29 に取得して確認したが、"
+     },
+     {
+      "b": true,
+      "t": "原文はバックアップされるハイブ名を列挙していない"
+     },
+     {
+      "t": "。本機では標準ユーザーの権限で "
+     },
+     {
+      "code": true,
+      "t": "RegBack"
+     },
+     {
+      "t": " フォルダーを一覧できず、実機でも確認できていない（第25.2節）"
      }
     ],
     [
@@ -25515,13 +25627,13 @@
      "brk": true
     },
     {
-     "t": "\r 出典は別冊B 出典一覧表（R-01 〜 R-21）。実機確認は Windows 11 Pro 26H2（10.0.26300.9457、Insider Release Preview）1 台による非昇格の実測。"
+     "t": " 出典は別冊B 出典一覧表（R-01 〜 R-21）。実機確認は Windows 11 Pro 26H2（10.0.26300.9457、Insider Release Preview）1 台による非昇格の実測。"
     },
     {
      "brk": true
     },
     {
-     "t": "\r "
+     "t": " "
     },
     {
      "b": true,
@@ -25531,7 +25643,7 @@
      "brk": true
     },
     {
-     "t": "\r レジストリの変更は自己責任で行うこと。変更前に対象キーのエクスポートまたはシステム状態のバックアップを行うこと。"
+     "t": " レジストリの変更は自己責任で行うこと。変更前に対象キーのエクスポートまたはシステム状態のバックアップを行うこと。"
     }
    ]
   }

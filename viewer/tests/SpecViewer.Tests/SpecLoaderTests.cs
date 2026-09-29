@@ -44,7 +44,7 @@ public sealed class SpecLoaderTests(SpecLibraryFixture fixture)
 
     [Theory]
     [InlineData("W11E-PARAM-2026-01", 443, 18)]
-    [InlineData("REG-PARAM-2026-01", 396, 18)]
+    [InlineData("REG-PARAM-2026-01", 399, 18)]
     public void パラメータシートの行数と区分数が一致する(string code, int rows, int groups)
     {
         var sheet = _lib.Sheet(code);
@@ -81,10 +81,10 @@ public sealed class SpecLoaderTests(SpecLibraryFixture fixture)
     public void 確度の内訳が仕様書の記載と一致する()
     {
         var reg = _lib.Sheet("REG-PARAM-2026-01")!.ConfidenceCounts();
-        Assert.Equal(224, reg[Confidence.Official]);
-        Assert.Equal(96, reg[Confidence.Measured]);
+        Assert.Equal(230, reg[Confidence.Official]);
+        Assert.Equal(97, reg[Confidence.Measured]);
         Assert.Equal(66, reg[Confidence.Estimated]);
-        Assert.Equal(9, reg[Confidence.Unconfirmed]);
+        Assert.Equal(5, reg[Confidence.Unconfirmed]);
 
         var w11 = _lib.Sheet("W11E-PARAM-2026-01")!.ConfidenceCounts();
         Assert.Equal(386, w11[Confidence.Official]);
@@ -210,7 +210,7 @@ public sealed class SpecLoaderTests(SpecLibraryFixture fixture)
     public void 集計値が文書全体で一致する()
     {
         Assert.Equal(52, _lib.TotalChapters);
-        Assert.Equal(839, _lib.TotalParameters);
+        Assert.Equal(842, _lib.TotalParameters);
         Assert.Equal(47, _lib.TotalSources);
     }
 }

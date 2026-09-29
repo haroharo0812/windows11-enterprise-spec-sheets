@@ -102,12 +102,32 @@ public sealed class UpdatesTests(SpecLibraryFixture fixture) : IDisposable
     [InlineData("", null)]
     [InlineData("2026（正確な日付未確認）", null)]
     [InlineData("2026-09-14", "2026-09-14")]
-    [InlineData("2026-09-14（更新 2026-09-18）", "2026-09-18")]
-    [InlineData("2024-09-18（更新 2026-02-10）", "2026-02-10")]
-    public void 出典一覧の更新日から最新の日付を取る(string raw, string? expected)
+    [InlineData("2026-09-14（更新 2026-09-18）", "2026-09-14")]
+    [InlineData("2024-09-18（更新 2026-02-10）", "2024-09-18")]
+    public void 出典一覧の日付は記事日付を先に取る(string raw, string? expected)
     {
+        // 括弧内は Learn の updated_at にあたる。ms.date と比べる相手は先頭の日付
         var d = LearnHtml.ParseRecordedDate(raw);
         Assert.Equal(expected, d?.ToString("yyyy-MM-dd"));
+    }
+
+    [Fact]
+    public void 出典一覧の括弧内の更新日も取れる()
+    {
+        Assert.Equal("2026-09-18", LearnHtml.ParseRecordedUpdated("2026-09-14（更新 2026-09-18）")!.Value.ToString("yyyy-MM-dd"));
+        Assert.Null(LearnHtml.ParseRecordedUpdated("2026-09-14"));
+        Assert.Null(LearnHtml.ParseRecordedUpdated("未確認"));
+    }
+
+    [Fact]
+    public void 記事日付が古いまま更新日だけ新しい記録でも取りこぼさない()
+    {
+        // 第II部の Win32 系ページ（記事 2018-05-31／更新 2025-03-11）で取りこぼしていた形
+        var recorded = LearnHtml.ParseRecordedDate("2018-05-31（更新 2025-03-11）");
+        var state = new SourceState { SourceId = "R-01", RecordedDate = recorded };
+
+        Assert.Equal(CheckStatus.UpToDate, UpdateService.Evaluate(state, Doc("2018-05-31")));
+        Assert.Equal(CheckStatus.DocumentUpdated, UpdateService.Evaluate(state, Doc("2026-09-01")));
     }
 
     [Fact]
@@ -339,6 +359,18 @@ public sealed class UpdatesTests(SpecLibraryFixture fixture) : IDisposable
     }
 
     [Fact]
+    public void 日付の記録が無い出典は記録なしとして残る()
+    {
+        // 原文未取得のまま載せた出典（別冊B の R-15 がこれだった）。
+        // 取得できた以上「変化なし」で埋もれさせない。
+        var state = new SourceState { SourceId = "R-15", RecordedDate = null };
+        Assert.Equal(CheckStatus.NoRecord, UpdateService.Evaluate(state, Doc("2026-02-12")));
+
+        state.AppliedHash = "h1";
+        Assert.Equal(CheckStatus.Applied, UpdateService.Evaluate(state, Doc("2026-02-12", "h1")));
+    }
+
+    [Fact]
     public void 取得に失敗したら失敗として残す()
     {
         var state = new SourceState { SourceId = "S-01" };
@@ -367,9 +399,10 @@ public sealed class UpdatesTests(SpecLibraryFixture fixture) : IDisposable
         var service = new UpdateService(Library, new UpdateStore(NewTempDir()));
         var s01 = service.BuildTargets().First(t => t.SourceId == "S-01");
 
-        // 2026-09-29 に MS Learn を取り直して反映した時点の値
+        // 2026-09-29 に MS Learn を取り直して反映した時点の値（記事日付／括弧内が updated_at）
         Assert.NotNull(s01.RecordedDate);
-        Assert.Equal("2026-09-23", s01.RecordedDate!.Value.ToString("yyyy-MM-dd"));
+        Assert.Equal("2026-09-22", s01.RecordedDate!.Value.ToString("yyyy-MM-dd"));
+        Assert.Equal("2026-09-23", LearnHtml.ParseRecordedUpdated("2026-09-22（更新 2026-09-23）")!.Value.ToString("yyyy-MM-dd"));
     }
 
     [Fact]
@@ -467,7 +500,7 @@ public sealed class UpdatesTests(SpecLibraryFixture fixture) : IDisposable
         var service = new UpdateService(Library, new UpdateStore(NewTempDir()));
         var md = ChecklistExport.BuildMarkdown(service, service.BuildTargets());
 
-        Assert.Contains("更新のあった出典はありません", md);
+        Assert.Contains("更新のあった出典・記録の無い出典はありません", md);
     }
 
     [Fact]

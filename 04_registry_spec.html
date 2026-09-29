@@ -25,6 +25,7 @@
   <table>
     <tr><th>文書番号</th><td>REG-SPEC-2026-01（v1.0）</td></tr>
     <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>改訂</th><td>v1.1／2026-09-29　MS Learn を再取得（20 件）。記事日付は全件が記録と一致。調査時に原文を取得できなかった R-15（KB 4509719）の本文を取得し、第25.2 節の RegBack／<code>EnablePeriodicBackup</code> を原文で確認済みに改めた（ハイブ名の列挙のみ原文になく未確認のまま）</td></tr>
     <tr><th>構成</th><td>全 26 章</td></tr>
     <tr><th>対象</th><td><code>regedit.exe</code> で参照できるレジストリ階層の全体構造、キー・値・型・上限・アクセス権、リダイレクトと仮想化、主要キーの意味、編集・バックアップ手段</td></tr>
     <tr><th>出典</th><td>別冊B 出典一覧表（REG-SRC-2026-01）の R-01 〜 R-21</td></tr>
@@ -784,7 +785,7 @@ The operation completed successfully.</pre>
 <tr><td><code>BitLocker</code></td><td><code>PreventDeviceEncryption</code>（第I編 18.5）</td><td><span class="tag fact">公式</span></td></tr>
 <tr><td><code>Session Manager</code></td><td>起動時の処理、ヒープ、保護モード。<code>Memory Management</code> サブキーを持つ</td><td><span class="tag fact">公式</span></td></tr>
 <tr><td><code>Session Manager\Memory Management</code></td><td>メモリ管理。<code>HotPatchRestrictions</code>（第I編 13.2）、32 ビット向けの 5 つの制限キー（R-14）</td><td><span class="tag fact">公式</span></td></tr>
-<tr><td><code>Session Manager\Configuration Manager</code></td><td><code>EnablePeriodicBackup</code>（第25章）</td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td><code>Session Manager\Configuration Manager</code></td><td><code>EnablePeriodicBackup</code>（第25章）</td><td><span class="tag fact">公式</span></td></tr>
 <tr><td><code>FileSystem</code></td><td>NTFS の動作。<code>LongPathsEnabled</code>／<code>NtfsDisable8dot3NameCreation</code> ほか</td><td><span class="tag meas">実機</span></td></tr>
 <tr><td><code>CrashControl</code></td><td>クラッシュ ダンプの設定</td><td><span class="tag meas">実機</span></td></tr>
 <tr><td><code>hivelist</code></td><td>読み込み済みハイブとバッキング ファイルの対応（第4.4節）</td><td><span class="tag meas">実機</span></td></tr>
@@ -1315,19 +1316,19 @@ The operation completed successfully.</pre>
 <table class="tbl reg">
 <thead><tr><th style="width:130px">項目</th><th>内容</th><th style="width:76px">確度</th></tr></thead>
 <tbody>
-<tr><td>キー パス</td><td><code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager</code></td><td><span class="tag dt">未確認</span></td></tr>
-<tr><td>値の名前</td><td><code>EnablePeriodicBackup</code></td><td><span class="tag dt">未確認</span></td></tr>
-<tr><td>型</td><td><code>REG_DWORD</code>（DWORD 32 ビット）</td><td><span class="tag dt">未確認</span></td></tr>
-<tr><td>値</td><td><strong>1＝有効</strong>／削除または未設定＝無効</td><td><span class="tag dt">未確認</span></td></tr>
-<tr><td>適用</td><td>設定後に再起動が必要</td><td><span class="tag dt">未確認</span></td></tr>
-<tr><td>バックアップ先</td><td><code>%windir%\System32\config\RegBack</code></td><td><span class="tag dt">未確認</span></td></tr>
-<tr><td>バックアップ対象</td><td><code>DEFAULT</code>, <code>SAM</code>, <code>SECURITY</code>, <code>SOFTWARE</code>, <code>SYSTEM</code></td><td><span class="tag dt">未確認</span></td></tr>
-<tr><td>実行契機</td><td>再起動時にバックアップされ、<strong><code>RegIdleBackup</code> タスク</strong>が以後のバックアップを管理する</td><td><span class="tag dt">未確認</span></td></tr>
-<tr><td>Microsoft の推奨</td><td><strong>システムの復元（System Restore）を使うこと</strong></td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td>キー パス</td><td><code>HKLM\System\CurrentControlSet\Control\Session Manager\Configuration Manager</code>（原文の表記どおり）</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td>値の名前</td><td><code>EnablePeriodicBackup</code></td><td><span class="tag fact">公式</span></td></tr>
+<tr><td>型</td><td><code>REG_DWORD</code></td><td><span class="tag fact">公式</span></td></tr>
+<tr><td>値</td><td><strong>1</strong>（原文が示すのは 1 のみ。削除・未設定で無効になる旨の記載はない）</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td>適用</td><td>レジストリ エントリを構成した後、コンピューターを再起動する</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td>バックアップ先</td><td><code>\Windows\System32\config\RegBack</code>。<strong>ハイブごとのファイルは残るが、いずれもサイズ 0 KB になる</strong></td><td><span class="tag fact">公式</span></td></tr>
+<tr><td>バックアップ対象</td><td><code>DEFAULT</code>, <code>SAM</code>, <code>SECURITY</code>, <code>SOFTWARE</code>, <code>SYSTEM</code>（<strong>原文はハイブ名を列挙していない</strong>。本機では標準ユーザーで <code>RegBack</code> を一覧できず確認できなかった）</td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td>実行契機</td><td>再起動時にバックアップされ、<strong><code>RegIdleBackup</code> タスク</strong>が以後のバックアップを管理する。タスクはタスク スケジューラ ライブラリの <code>Microsoft\Windows\Registry</code> フォルダーに格納される</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td>Microsoft の推奨</td><td>ハイブが破損したシステムの復旧には<strong>システムの復元ポイント</strong>を使うこと</td><td><span class="tag fact">公式</span></td></tr>
 </tbody>
 </table>
 </div>
-<p><strong>これらはすべて検索結果の要約から得たものであり、原文を取得していない。</strong>R-15 の URL（<code>/troubleshoot/windows-client/installing-updates-features-roles/system-registry-no-backed-up-regback-folder</code>）で原文を確認すること。本書では第IV編でも <span class="tag dt">未確認</span> として扱う。</p>
+<p><strong>2026-09-29 に原文（KB 4509719）を取得して確認した。</strong>キー パス・値の名前・型・値・再起動の要否・バックアップ先・実行契機・推奨はいずれも原文どおりで <span class="tag fact">公式</span> に改めた。<strong>バックアップ対象のハイブ名だけは原文に列挙がなく</strong>、本機では標準ユーザーの権限で <code>\Windows\System32\config\RegBack</code> を一覧できなかったため <span class="tag dt">未確認</span> のまま残す。なお本機には <code>RegIdleBackup</code> タスクが <code>\Microsoft\Windows\Registry\</code> に存在し（状態 Ready）、<code>EnablePeriodicBackup</code> は未設定であることを確認した。<span class="tag meas">実機確認</span></p>
 
 <h3>25.3 本書における推測箇所の一覧</h3>
 <p>本書で <span class="tag est">推測</span> と明示した主な箇所を、検証方法とともに一覧化する。</p>
@@ -1404,7 +1405,7 @@ The operation completed successfully.</pre>
 <h3>26.2 未確認事項</h3>
 <ol>
 <li><strong>Run／RunOnce キーの公式仕様</strong>：実行順序、接頭辞（<code>!</code>／<code>*</code>）、RunOnce の自動削除、RunOnceEx、セーフ モードでの扱い。公式 URL が 404 で正規 URL を特定できなかった（第22.1節）</li>
-<li><strong><code>EnablePeriodicBackup</code> の原文</strong>：検索結果の要約のみで、キー パス・型・値・タスク名の原文を確認していない（第25.2節）</li>
+<li><strong><code>RegBack</code> のバックアップ対象ハイブ</strong>：<code>EnablePeriodicBackup</code> の原文（KB 4509719）は 2026-09-29 に取得して確認したが、<strong>原文はバックアップされるハイブ名を列挙していない</strong>。本機では標準ユーザーの権限で <code>RegBack</code> フォルダーを一覧できず、実機でも確認できていない（第25.2節）</li>
 <li><strong>.reg ファイルの形式仕様</strong>：ヘッダー、<code>hex(N)</code> の型対応、削除記法（第24.4節）</li>
 <li><strong>レジストリ シンボリックリンクの公式仕様</strong>：<code>SymbolicLinkValue</code>、同一ハイブ制限、揮発性（第12.2節）</li>
 <li><strong>ハイブ ファイル（regf）のバイナリ形式</strong>：Microsoft の公開仕様を確認できなかった</li>
