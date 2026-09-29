@@ -25,7 +25,7 @@
   <table>
     <tr><th>文書番号</th><td>W11E-SPEC-2026-01（v1.0）</td></tr>
     <tr><th>作成日</th><td>2026-09-19</td></tr>
-    <tr><th>改訂</th><td>v1.1／2026-09-29　MS Learn を再取得し、更新のあった 3 件（S-01・S-08・S-20）を反映。第3章の最新リビジョン（2026-09-22 時点）、第17章の Intune 設定カタログと KB5124010 で修正された既知の問題。ほかの出典 42 件は同日の再取得で変化なし</td></tr>
+    <tr><th>改訂</th><td>v1.1／2026-09-29　MS Learn を再取得し、更新のあった 3 件（S-01・S-08・S-20）を反映。第3章の最新リビジョン（2026-09-22 時点）、第17章の Intune 設定カタログと KB5124010 で修正された既知の問題。あわせて要約でしか得られていなかった S-14・S-15・S-02 の原文を取得し、第14章の Update Policy CSP 表を原文で確定（<code>ConfigureDeadlineForQualityUpdates</code> の既定値を 7→1 に訂正、EngagedRestart 系 4 本を追加）</td></tr>
     <tr><th>構成</th><td>全 26 章</td></tr>
     <tr><th>出典</th><td>別冊A 出典一覧表（W11E-SRC-2026-01）の S-01 〜 S-26。各記述の末尾に出典 ID を付す</td></tr>
     <tr><th>凡例</th><td><span class="tag fact">公式</span> 公式文書に原文あり　<span class="tag meas">実機確認</span> 本機（26H2 / 26300.9457）での実測　<span class="tag est">推測</span> 公式記載なし・推論　<span class="tag na">非サポート</span>　<span class="tag dt">非推奨／削除</span></td></tr>
@@ -524,7 +524,7 @@
 <tbody>
 <tr><td>ライセンス</td><td>Windows 11 Enterprise E3／E5、Microsoft 365 F3、Windows 11 Education A3／A5、Microsoft 365 Business Premium、Windows 365 Enterprise のいずれか S-14</td></tr>
 <tr><td>OS バージョン</td><td>Windows 11 <strong>24H2 以降</strong> S-14</td></tr>
-<tr><td>CPU アーキテクチャ</td><td>x64（AMD／Intel）。Arm64 は追加条件あり（下記） S-14</td></tr>
+<tr><td>CPU アーキテクチャ</td><td>Arm64 は <code>HotPatchRestrictions=1</code> による CHPE の無効化が追加で必要（下記）。<strong>原文は x64 を要件として明示していない</strong> S-14</td></tr>
 <tr><td>VBS</td><td><strong>仮想化ベースのセキュリティ（VBS）が有効であること</strong>。有効でないデバイスには Hotpatch 更新が提供されない S-13</td></tr>
 <tr><td>ベースライン</td><td>最新のベースライン リリース バージョンであること S-14</td></tr>
 <tr><td>管理</td><td>Intune の品質更新ポリシー、または Windows Autopatch のテナント設定 S-13</td></tr>
@@ -586,13 +586,13 @@
 <thead><tr><th style="width:290px">ポリシー</th><th style="width:130px">設定可能範囲</th><th style="width:90px">既定値</th><th>備考</th></tr></thead>
 <tbody>
 <tr><td><code>DeferFeatureUpdatesPeriodInDays</code></td><td>0 〜 <strong>365</strong></td><td>0</td><td>一般提供チャネルは最大 365 日。プレリリースは最大 14 日</td></tr>
-<tr><td><code>DeferQualityUpdatesPeriodInDays</code></td><td>0 〜 <strong>30</strong></td><td>0</td><td>セキュリティ上、3 日未満が推奨される</td></tr>
+<tr><td><code>DeferQualityUpdatesPeriodInDays</code></td><td>0 〜 <strong>30</strong></td><td>0</td><td>一時停止は開始日から 35 日間、または開始日を消すまで</td></tr>
 <tr><td><code>PauseFeatureUpdatesStartTime</code></td><td>yyyy-mm-dd</td><td>—</td><td><strong>一時停止は開始日から 35 日間</strong></td></tr>
 <tr><td><code>PauseQualityUpdatesStartTime</code></td><td>yyyy-mm-dd</td><td>—</td><td><strong>一時停止は開始日から 35 日間</strong></td></tr>
 <tr><td><code>ActiveHoursStart</code></td><td>0 〜 23</td><td><strong>8</strong></td><td>24 時間表記の時</td></tr>
 <tr><td><code>ActiveHoursEnd</code></td><td>0 〜 23</td><td><strong>17</strong></td><td>24 時間表記の時</td></tr>
 <tr><td><code>ActiveHoursMaxRange</code></td><td>8 〜 18</td><td><strong>18</strong></td><td>開始時刻からの最大時間数</td></tr>
-<tr><td><code>ConfigureDeadlineForQualityUpdates</code></td><td>0 〜 30</td><td><strong>7</strong></td><td>自動インストールまでの日数。0〜1 が推奨</td></tr>
+<tr><td><code>ConfigureDeadlineForQualityUpdates</code></td><td>0 〜 30</td><td><strong>1</strong></td><td>アクティブ時間を無視して自動インストールするまでの日数。0 にすると即時にダウンロード・インストールする</td></tr>
 <tr><td><code>ConfigureDeadlineForFeatureUpdates</code></td><td>0 〜 30</td><td><strong>2</strong></td><td>アクティブ時間を無視して自動インストールするまでの日数</td></tr>
 <tr><td><code>ConfigureDeadlineGracePeriod</code></td><td>0 〜 7</td><td><strong>2</strong></td><td>インストールから自動再起動までの最短日数（品質更新）</td></tr>
 <tr><td><code>ConfigureDeadlineGracePeriodForFeatureUpdates</code></td><td>0 〜 7</td><td><strong>7</strong></td><td>同（機能更新）</td></tr>
@@ -600,13 +600,17 @@
 <tr><td><code>ConfigureDeadlineNoAutoRebootForFeatureUpdates</code></td><td>0／1</td><td>0</td><td>同上</td></tr>
 <tr><td><code>ScheduledInstallTime</code></td><td>0 〜 23</td><td><strong>3</strong></td><td>スケジュール インストールの時刻</td></tr>
 <tr><td><code>ScheduledInstallDay</code></td><td>0 〜 7</td><td>0</td><td>0＝毎日、1＝日曜 … 7＝土曜</td></tr>
+<tr><td><code>EngagedRestartDeadline</code></td><td>2 〜 30</td><td><strong>14</strong></td><td>エンゲージ再起動（ユーザーに再起動を促す動作）に移行してから強制再起動までの日数（品質更新）</td></tr>
+<tr><td><code>EngagedRestartDeadlineForFeatureUpdates</code></td><td>2 〜 30</td><td><strong>14</strong></td><td>同（機能更新）</td></tr>
+<tr><td><code>EngagedRestartTransitionSchedule</code></td><td>0 〜 30</td><td><strong>7</strong></td><td>自動再起動からエンゲージ再起動へ移行するまでの日数</td></tr>
+<tr><td><code>EngagedRestartSnoozeSchedule</code></td><td>1 〜 3</td><td><strong>3</strong></td><td>ユーザーが再起動を延期（スヌーズ）できる日数</td></tr>
 <tr><td><code>AllowAutoUpdate</code>（旧 AUOptions）</td><td>0 〜 5</td><td><strong>2</strong></td><td>0＝ダウンロード前に通知／1＝自動インストールし再起動のスケジュールを通知／2＝自動インストールし再起動（アクティブ時間を尊重）／3＝スケジュール時刻に自動インストールし再起動／4＝ユーザー制御なしで自動インストールし再起動／5＝自動更新を無効化</td></tr>
 </tbody>
 </table>
 </div>
 
 <div class="note">
-<p><strong>この表の取得方法。</strong>Update Policy CSP のページは分量が大きく、取得結果が原文マークダウンではなく<strong>要約形式で返った</strong>。したがって上記の数値は原文の逐語ではない。<strong>設計に用いる前に S-15 の URL で原文を確認すること。</strong>特に <code>AllowRebootlessUpdates</code>（Hotpatch の実体となるポリシー）と <code>EngagedRestartDeadline</code> については、要約応答では値域が得られなかったため、本書では未確認として扱う。</p>
+<p><strong>この表の出所（2026-09-29 更新）。</strong>調査時は Update Policy CSP のページが要約形式でしか得られなかったため未確認として扱っていたが、<strong>2026-09-29 に原文を取得し、各ポリシーの Description framework properties（Format／Allowed Values／Default Value）と突き合わせて確定した。</strong>その結果 <code>ConfigureDeadlineForQualityUpdates</code> の既定値を <strong>7 から 1 へ訂正</strong>し、<code>EngagedRestartDeadline</code> 系 4 本の値域・既定値を追加した。原文に根拠が無かった 2 件の推奨（品質更新の延期は 3 日未満、期限は 0〜1 日）は削除した。<strong><code>AllowRebootlessUpdates</code> は Update Policy CSP のページに掲載が無く、引き続き未確認である。</strong></p>
 </div>
 
 <h2 id="c15"><span class="num">15.</span>Windows 10 Extended Security Updates</h2>

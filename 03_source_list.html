@@ -25,8 +25,8 @@
   <table>
     <tr><th>文書番号</th><td>W11E-SRC-2026-01（v1.0）</td></tr>
     <tr><th>作成日・参照日</th><td>2026-09-19（すべての出典の参照日）</td></tr>
-    <tr><th>改訂</th><td>v1.1／2026-09-29　ビューアーの「最新情報の取得」で 45 件を再取得。S-01・S-08・S-20 の文書更新日を更新（再参照日 2026-09-29）。残り 42 件は記事日付・本文とも変化なし</td></tr>
-    <tr><th>収録件数</th><td>26 件（Microsoft Learn 23 件／Microsoft 公式ブログ 1 件／第三者報道 1 件／検索結果要約 1 件）</td></tr>
+    <tr><th>改訂</th><td>v1.1／2026-09-29　ビューアーの「最新情報の取得」で 45 件を再取得。S-01・S-08・S-20 の文書更新日を更新し、原文未取得だった S-02・S-14・S-15 の本文を取得して「本文取得（2026-09-29 再取得）」に改めた（再参照日 2026-09-29）。これで本文未取得の出典は第三者報道の S-26 のみとなる</td></tr>
+    <tr><th>収録件数</th><td>26 件（Microsoft Learn 24 件／Microsoft 公式ブログ 1 件／第三者報道 1 件）</td></tr>
     <tr><th>用途</th><td>第I編・第II編の各記述の一次情報への追跡、および定期的な値の再確認</td></tr>
   </table>
 </div>
@@ -35,7 +35,7 @@
 <ol>
 <li><strong>一次情報を優先</strong>：Microsoft Learn の記載を原則として採用した。ベンダー ブログ、コミュニティ記事、第三者メディア、Microsoft Q&amp;A の回答は、<strong>原則として値の根拠に採用していない</strong>。例外は S-02・S-14・S-26 の 3 件で、いずれも表の「取得方法」列にその旨を明記し、本文では <span class="tag dt">未確認</span> として扱っている。</li>
 <li><strong>「文書更新日」の記載</strong>：Microsoft Learn の各ページが持つ <code>ms.date</code>（著者による日付）と <code>updated_at</code>（ページ更新日）の両方を確認し、両者が異なる場合は「<em>ms.date</em>（更新 <em>updated_at</em>）」の形で併記した。</li>
-<li><strong>要約応答で取得した 2 件を明示</strong>：S-15（Policy CSP - Update）は分量が大きく、取得結果が原文マークダウンではなく<strong>要約形式</strong>で返った。S-14（Windows Autopatch hotpatch updates）は検索結果の要約のみを得た。したがって、これら 2 件に依拠する値（第II編 WUP 区分および HOT-003／HOT-004、LIC-012）は<strong>原文の文言そのままではない</strong>。第II編では <span class="tag dt">未確認</span> として扱い、設計に用いる前に原文を確認することを求めている。</li>
+<li><strong>要約応答だった 2 件は 2026-09-29 に本文を取得した</strong>：S-15（Policy CSP - Update）と S-14（Hotpatch updates）は調査時に要約形式でしか得られず、依拠する値（第II編 WUP 区分および HOT-003／HOT-004、LIC-012）を <span class="tag dt">未確認</span> としていた。ビューアーの「最新情報の取得」で原文を取得し、各ポリシーの Description framework properties と突き合わせたうえで <span class="tag fact">公式</span> に改めた。<code>AllowRebootlessUpdates</code> は Policy CSP のページに掲載が無く、引き続き未確認である。</li>
 <li><strong>404 となった URL の扱い</strong>：調査の過程で次の 3 つの URL が HTTP 404 を返した。いずれも推測で補わず、別経路で正規 URL を特定したか、未確認として扱った。
   <ul>
   <li><code>/windows/whats-new/whats-new-windows-11-version-26h1</code> → 正しくは <code>/windows/whats-new/windows-11-version-26h1</code>（S-05）</li>
@@ -59,8 +59,8 @@
 <tbody>
 <tr><td class="id">S-01</td><td>Windows 11 - release information</td><td>2026-09-22<br>（更新 2026-09-23）</td><td>本文取得</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/release-health/windows11-release-information</a><br>現行 4 バージョン（26H1／25H2／24H2／23H2）のビルド・提供開始日・エディション別更新終了日、LTSC 2024 の期間と「Enterprise LTSC に延長サポートなし」の注記、26H1 の位置づけと IoT Enterprise 非対応、リリース履歴（B／D／OOB の呼称と 2025-10 以降の全リビジョン）、サポート期間 24／36 か月の原則、Graph の Windows Updates API</td></tr>
-<tr><td class="id">S-02</td><td>Get ready for Windows 11, version 26H2（Windows IT Pro Blog）</td><td>2026<br>（正確な日付未確認）</td><td><strong>検索結果のみ<br>（本文未取得）</strong></td>
-<td><a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/get-ready-for-windows-11-version-26h2/4529367" target="_blank" rel="noopener">techcommunity.microsoft.com/blog/windows-itpro-blog/get-ready-for-windows-11-version-26h2/4529367</a><br>26H2 の存在と一般提供が 2026 年内に予定されていること。<strong>本文を取得していないため、第I編では 26H2 の仕様を未確認として扱っている</strong></td></tr>
+<tr><td class="id">S-02</td><td>Get ready for Windows 11, version 26H2（Windows IT Pro Blog）</td><td>2026-06-19<br>（投稿日）</td><td>本文取得<br>（2026-09-29 再取得）</td>
+<td><a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/get-ready-for-windows-11-version-26h2/4529367" target="_blank" rel="noopener">techcommunity.microsoft.com/blog/windows-itpro-blog/get-ready-for-windows-11-version-26h2/4529367</a><br>26H2 は有効化パッケージ（enablement package）で提供され、24H2／25H2 からの更新は月次更新に近い小さな更新であること、<strong>26H1 のデバイスは 26H2 に更新できない</strong>（Windows コアが異なるため。将来のリリースへの更新パスが用意される）、共有サービシング ブランチ（同一ソース・同一の品質更新・同一の互換性検証）であること。2026-09-29 に本文を取得（投稿日 2026-06-19）。ms.date を持たないブログのため、日付は投稿日で記録する</td></tr>
 <tr><td class="id">S-03</td><td>Windows Commercial Licensing Overview</td><td>2026-05-27<br>（更新 2026-05-29）</td><td>本文取得</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/whats-new/windows-licensing" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/windows-licensing</a><br>流通チャネル別エディション表、Enterprise E3／E5 の位置づけとユーザー単位ライセンス、Enterprise 固有 OS 機能 7 件とクラウド機能 6 件、Pro／Enterprise の対応表、E3 使用権（5 インスタンス・36 か月・AVD／W365／VDA・FSLogix・LTSC・MDOP）、Microsoft 365 F3 の E3 に含まれない 3 件、Pro デバイスのまま E3 USL を使うシナリオ 5 件、VDA の単位</td></tr>
 <tr><td class="id">S-04</td><td>Windows 11 Enterprise and Education - Microsoft Lifecycle</td><td>2024-09-18<br>（更新 2026-02-10）</td><td>本文取得</td>
@@ -101,9 +101,9 @@
 <td><a href="https://learn.microsoft.com/en-us/windows/whats-new/whats-new-windows-11-version-25h2" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/whats-new-windows-11-version-25h2</a><br>eKB による更新、提供チャネルと <strong>WSUS／ConfigMgr の 2025-10-14 開始</strong>、一時的な企業向け機能制御（「管理対象」の定義と対象 4 機能）、Copilot+ PC 固有機能（40 TOPS／24H2 の 5 機能／25H2 の 4 機能）、受信トレイ アプリ削除ポリシー、Wi-Fi 7、Windows Backup for Organizations、quick machine recovery、タスクバー ピン留め（約 8 時間・PinGeneration）、エナジー セーバー、エクスプローラーと タスク マネージャーの変更（MT/s・CPU Utility）、<strong>25H2 での PowerShell 2.0 削除と WMIC のアンインストール</strong></td></tr>
 <tr><td class="id">S-13</td><td>Use Hotpatch With Windows Quality Updates - Microsoft Intune</td><td>2026-01-13<br>（更新 2026-04-29）</td><td>本文取得</td>
 <td><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-hotpatch" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-updates/windows/configure-hotpatch</a><br>Hotpatch の定義と既定有効、<strong>VBS 必須</strong>、<strong>Arm64 の CHPE 無効化（<code>HotPatchRestrictions=1</code>）と「CHPE 有効のまま対応する予定はない」</strong>、ベースライン／Hotpatch カレンダー（1・4・7・10 月／8 か月）、ベースライン未適用時の挙動、ベースライン月／Hotpatch 月のバージョン アップグレードの違い、ロールバック非サポート、更新リング設定への非影響、テナント設定と品質更新ポリシーの優先順位、確認手順 6 ステップ、イベント <code>AllowRebootlessUpdates</code></td></tr>
-<tr><td class="id">S-14</td><td>Windows Autopatch hotpatch updates（前提条件一覧）</td><td>未確認</td><td><strong>検索結果の要約のみ</strong></td>
+<tr><td class="id">S-14</td><td>Hotpatch updates（前提条件一覧）</td><td>2026-05-28<br>（更新 2026-06-02）</td><td>本文取得<br>（2026-09-29 再取得）</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-hotpatch-updates" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-hotpatch-updates</a><br>Hotpatch のライセンス要件（Enterprise E3／E5、M365 F3、Education A3／A5、M365 Business Premium、Windows 365 Enterprise）、OS 24H2 以降、x64 CPU。<strong>原文未取得のため、第II編では HOT-003／HOT-004／LIC-012 を未確認として扱う</strong></td></tr>
-<tr><td class="id">S-15</td><td>Policy CSP - Update</td><td>未確認</td><td><strong>要約応答</strong></td>
+<tr><td class="id">S-15</td><td>Policy CSP - Update</td><td>2026-09-10<br>（更新 2026-09-24）</td><td>本文取得<br>（2026-09-29 再取得）</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update</a><br>延期・一時停止・アクティブ時間・期限・スケジュール インストール・<code>AllowAutoUpdate</code> の値域と既定値。<strong>取得結果が原文マークダウンではなく要約表であったため、第II編 WUP 区分の全行を未確認として扱う。</strong><code>AllowRebootlessUpdates</code> と <code>EngagedRestartDeadline</code> は要約応答でも値域を得られなかった</td></tr>
 <tr><td class="id">S-16</td><td>Extended Security Updates (ESU) program for Windows 10</td><td>2025-11-17<br>（更新 2025-11-17）</td><td>本文取得</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/extended-security-updates</a><br>対象は Windows 10 22H2、最大 3 年、年 1 は 2025 年 11 月開始、<strong>61 USD／台と毎年 2 倍</strong>、<strong>年単位購入と累積性</strong>、最小 1 ライセンス、MAK の利用開始時期、追加費用なしの 9 系統、Windows 365 接続エンドポイントの 3 年、ESU に含まれないもの 4 点とサポート範囲</td></tr>
@@ -185,7 +185,7 @@
 <li><strong>毎年 1・4・7・10 月</strong>：S-13 の Hotpatch カレンダーと対応 OS 一覧を確認する。</li>
 <li><strong>S-08・S-24 の RSS 更新時</strong>：第I編 第25章と第II編 DEP 区分を更新する。RSS の <code>locale</code> 変数は <code>ja-jp</code> に変更できる。</li>
 <li><strong>26H2 の一般提供時</strong>：S-02・S-26 に依拠した未確認事項をすべて見直し、Microsoft Learn の 26H2 ページが公開されたら出典として追加する。</li>
-<li><strong>S-15 の原文確認</strong>：第II編 WUP 区分は要約応答に依拠している。Windows Update ポリシーを設計する際は、必ず S-15 の URL で原文の値域と既定値を確認する。</li>
+<li><strong>S-15 は原文確認済み（2026-09-29）</strong>：第II編 WUP 区分は Policy CSP - Update の原文（Format／Allowed Values／Default Value）と突き合わせて確定した。その際 <code>ConfigureDeadlineForQualityUpdates</code> の既定値を 7 から 1 へ訂正し、<code>EngagedRestartDeadline</code> 系 4 本を追加している。</li>
 </ol>
 
 <h2>5. 扱わなかった領域</h2>
@@ -202,7 +202,7 @@
 
 <footer>
 <p>Windows 11 Enterprise 出典一覧表（W11E-SRC-2026-01 v1.0）／作成日・参照日 2026-09-19。<br>
-全 26 件。Microsoft Learn 23 件、Microsoft 公式ブログ 1 件（本文未取得）、第三者報道 1 件（本文未取得）、検索結果要約 1 件。<br>
+全 26 件。Microsoft Learn 24 件、Microsoft 公式ブログ 1 件、第三者報道 1 件（本文未取得）。<br>
 本文未取得・要約応答の出典に依拠する記述は、第I編・第II編で <span class="tag dt">未確認</span> として明示している。</p>
 </footer>
 

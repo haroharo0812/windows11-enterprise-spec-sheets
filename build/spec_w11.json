@@ -27,7 +27,14 @@
     "k": "改訂",
     "runs": [
      {
-      "t": "v1.1／2026-09-29　MS Learn を再取得し、更新のあった 3 件（S-01・S-08・S-20）を反映。第3章の最新リビジョン（2026-09-22 時点）、第17章の Intune 設定カタログと KB5124010 で修正された既知の問題。ほかの出典 42 件は同日の再取得で変化なし"
+      "t": "v1.1／2026-09-29　MS Learn を再取得し、更新のあった 3 件（S-01・S-08・S-20）を反映。第3章の最新リビジョン（2026-09-22 時点）、第17章の Intune 設定カタログと KB5124010 で修正された既知の問題。あわせて要約でしか得られていなかった S-14・S-15・S-02 の原文を取得し、第14章の Update Policy CSP 表を原文で確定（"
+     },
+     {
+      "code": true,
+      "t": "ConfigureDeadlineForQualityUpdates"
+     },
+     {
+      "t": " の既定値を 7→1 に訂正、EngagedRestart 系 4 本を追加）"
      }
     ]
    },
@@ -5744,7 +5751,21 @@
       {
        "runs": [
         {
-         "t": "x64（AMD／Intel）。Arm64 は追加条件あり（下記） S-14"
+         "t": "Arm64 は "
+        },
+        {
+         "code": true,
+         "t": "HotPatchRestrictions=1"
+        },
+        {
+         "t": " による CHPE の無効化が追加で必要（下記）。"
+        },
+        {
+         "b": true,
+         "t": "原文は x64 を要件として明示していない"
+        },
+        {
+         "t": " S-14"
         }
        ],
        "span": 1,
@@ -6463,7 +6484,7 @@
       {
        "runs": [
         {
-         "t": "セキュリティ上、3 日未満が推奨される"
+         "t": "一時停止は開始日から 35 日間、または開始日を消すまで"
         }
        ],
        "span": 1,
@@ -6735,7 +6756,7 @@
        "runs": [
         {
          "b": true,
-         "t": "7"
+         "t": "1"
         }
        ],
        "span": 1,
@@ -6745,7 +6766,7 @@
       {
        "runs": [
         {
-         "t": "自動インストールまでの日数。0〜1 が推奨"
+         "t": "アクティブ時間を無視して自動インストールするまでの日数。0 にすると即時にダウンロード・インストールする"
         }
        ],
        "span": 1,
@@ -7087,6 +7108,194 @@
        "runs": [
         {
          "code": true,
+         "t": "EngagedRestartDeadline"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2 〜 30"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "14"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "エンゲージ再起動（ユーザーに再起動を促す動作）に移行してから強制再起動までの日数（品質更新）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "EngagedRestartDeadlineForFeatureUpdates"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2 〜 30"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "14"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "同（機能更新）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "EngagedRestartTransitionSchedule"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "0 〜 30"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "7"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "自動再起動からエンゲージ再起動へ移行するまでの日数"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "EngagedRestartSnoozeSchedule"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "1 〜 3"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "3"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "ユーザーが再起動を延期（スヌーズ）できる日数"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "code": true,
          "t": "AllowAutoUpdate"
         },
         {
@@ -7141,38 +7350,47 @@
      "runs": [
       {
        "b": true,
-       "t": "この表の取得方法。"
+       "t": "この表の出所（2026-09-29 更新）。"
       },
       {
-       "t": "Update Policy CSP のページは分量が大きく、取得結果が原文マークダウンではなく"
-      },
-      {
-       "b": true,
-       "t": "要約形式で返った"
-      },
-      {
-       "t": "。したがって上記の数値は原文の逐語ではない。"
+       "t": "調査時は Update Policy CSP のページが要約形式でしか得られなかったため未確認として扱っていたが、"
       },
       {
        "b": true,
-       "t": "設計に用いる前に S-15 の URL で原文を確認すること。"
+       "t": "2026-09-29 に原文を取得し、各ポリシーの Description framework properties（Format／Allowed Values／Default Value）と突き合わせて確定した。"
       },
       {
-       "t": "特に "
+       "t": "その結果 "
       },
       {
        "code": true,
-       "t": "AllowRebootlessUpdates"
+       "t": "ConfigureDeadlineForQualityUpdates"
       },
       {
-       "t": "（Hotpatch の実体となるポリシー）と "
+       "t": " の既定値を "
+      },
+      {
+       "b": true,
+       "t": "7 から 1 へ訂正"
+      },
+      {
+       "t": "し、"
       },
       {
        "code": true,
        "t": "EngagedRestartDeadline"
       },
       {
-       "t": " については、要約応答では値域が得られなかったため、本書では未確認として扱う。"
+       "t": " 系 4 本の値域・既定値を追加した。原文に根拠が無かった 2 件の推奨（品質更新の延期は 3 日未満、期限は 0〜1 日）は削除した。"
+      },
+      {
+       "b": true,
+       "code": true,
+       "t": "AllowRebootlessUpdates"
+      },
+      {
+       "b": true,
+       "t": " は Update Policy CSP のページに掲載が無く、引き続き未確認である。"
       }
      ]
     }

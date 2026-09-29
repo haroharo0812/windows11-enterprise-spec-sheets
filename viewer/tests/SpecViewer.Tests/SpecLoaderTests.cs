@@ -43,7 +43,7 @@ public sealed class SpecLoaderTests(SpecLibraryFixture fixture)
     }
 
     [Theory]
-    [InlineData("W11E-PARAM-2026-01", 443, 18)]
+    [InlineData("W11E-PARAM-2026-01", 446, 18)]
     [InlineData("REG-PARAM-2026-01", 399, 18)]
     public void パラメータシートの行数と区分数が一致する(string code, int rows, int groups)
     {
@@ -87,10 +87,10 @@ public sealed class SpecLoaderTests(SpecLibraryFixture fixture)
         Assert.Equal(5, reg[Confidence.Unconfirmed]);
 
         var w11 = _lib.Sheet("W11E-PARAM-2026-01")!.ConfidenceCounts();
-        Assert.Equal(386, w11[Confidence.Official]);
+        Assert.Equal(410, w11[Confidence.Official]);
         Assert.Equal(26, w11[Confidence.Measured]);
         Assert.Equal(2, w11[Confidence.Estimated]);
-        Assert.Equal(27, w11[Confidence.Unconfirmed]);
+        Assert.Equal(6, w11[Confidence.Unconfirmed]);
     }
 
     [Fact]
@@ -126,12 +126,15 @@ public sealed class SpecLoaderTests(SpecLibraryFixture fixture)
     [Fact]
     public void 本文未取得の出典が明示されている()
     {
+        // 2026-09-29 に S-02・S-14・S-15 の本文を取得したため、
+        // 第I部で本文未取得のまま残るのは第三者報道の S-26 だけになった
         var w11 = _lib.Document("W11E-SRC-2026-01")!;
         var secondHand = w11.Sources.Where(s => s.IsSecondHand).Select(s => s.Id).ToArray();
-        Assert.Contains("S-02", secondHand);
-        Assert.Contains("S-14", secondHand);
-        Assert.Contains("S-15", secondHand);
-        Assert.Contains("S-26", secondHand);
+        Assert.Equal(["S-26"], secondHand);
+
+        // 第II部も R-15 の本文を取得したので、残るのは第三者情報の R-21 だけ
+        var reg = _lib.Document("REG-SRC-2026-01")!;
+        Assert.Equal(["R-21"], reg.Sources.Where(s => s.IsSecondHand).Select(s => s.Id).ToArray());
     }
 
     [Fact]
@@ -210,7 +213,7 @@ public sealed class SpecLoaderTests(SpecLibraryFixture fixture)
     public void 集計値が文書全体で一致する()
     {
         Assert.Equal(52, _lib.TotalChapters);
-        Assert.Equal(842, _lib.TotalParameters);
+        Assert.Equal(845, _lib.TotalParameters);
         Assert.Equal(47, _lib.TotalSources);
     }
 }

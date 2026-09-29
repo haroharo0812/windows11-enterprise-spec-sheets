@@ -25,8 +25,8 @@
   <table>
     <tr><th>文書番号</th><td>W11E-PARAM-2026-01（v1.0）</td></tr>
     <tr><th>作成日</th><td>2026-09-19</td></tr>
-    <tr><th>改訂</th><td>v1.1／2026-09-29　MS Learn の再取得を反映。VER-031〜034（2026-09-22 時点の最新ビルド）、UAC-034・UAC-041 を更新し、UAC-045（Intune 設定カタログ）を追加。443 パラメータ</td></tr>
-    <tr><th>収録件数</th><td>18 区分・443 パラメータ</td></tr>
+    <tr><th>改訂</th><td>v1.1／2026-09-29　MS Learn の再取得を反映。VER-031〜034（2026-09-22 時点の最新ビルド）、UAC-034・UAC-041 を更新し、UAC-045（Intune 設定カタログ）を追加。あわせて S-15・S-14 の原文取得により WUP 区分 19 行と HOT-003／004・LIC-012 を未確認から公式へ（WUP-008 の既定値を 7→1 に訂正、WUP-020〜022 を追加）。446 パラメータ</td></tr>
+    <tr><th>収録件数</th><td>18 区分・446 パラメータ</td></tr>
     <tr><th>列の意味</th><td>ID／パラメータ／既定値／設定可能範囲・上限／単位／適用スコープ／確度／出典（別冊Aの出典 ID）</td></tr>
     <tr><th>凡例</th><td><span class="tag fact">公式</span> 公式文書に原文あり　<span class="tag meas">実機</span> 本機実測　<span class="tag est">推測</span> 公式記載なし・推論　<span class="tag dt">未確認</span> 原文未確認　<span class="tag na">非サポート</span>　「—」該当なし・既定値なし</td></tr>
   </table>
@@ -44,7 +44,7 @@
     <option value="LIC">LIC｜ライセンス・使用権（15）</option>
     <option value="UPD">UPD｜更新・サービシング（16）</option>
     <option value="HOT">HOT｜Hotpatch（27）</option>
-    <option value="WUP">WUP｜Windows Update 制御値（19）</option>
+    <option value="WUP">WUP｜Windows Update 制御値（22）</option>
     <option value="ESU">ESU｜Windows 10 ESU（16）</option>
     <option value="SEC">SEC｜セキュリティ基盤（VBS・CG・LSA）（30）</option>
     <option value="UAC">UAC｜UAC・Administrator protection（45）</option>
@@ -230,7 +230,7 @@
 <tr><td class="id">LIC-009</td><td>BitLocker 有効化のライセンス資格</td><td>—</td><td>Windows Pro／Pro Education／SE、Enterprise E3、Enterprise E5、Education A3、Education A5</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
 <tr><td class="id">LIC-010</td><td>BitLocker 管理のライセンス要件</td><td>—</td><td><strong>有効化のライセンス要件とは異なる</strong>（Microsoft が明記。詳細は BitLocker 構成ガイドを参照）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
 <tr><td class="id">LIC-011</td><td>セキュリティ ベースラインのライセンス資格</td><td>—</td><td>Windows Pro／Pro Education／SE、Enterprise E3／E5、Education A3／A5（<strong>全エディションで利用可</strong>）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-25</td></tr>
-<tr><td class="id">LIC-012</td><td>Hotpatch のライセンス要件</td><td>—</td><td>Windows 11 Enterprise E3／E5、Microsoft 365 F3、Windows 11 Education A3／A5、Microsoft 365 Business Premium、Windows 365 Enterprise のいずれか</td><td>—</td><td>ユーザー</td><td><span class="tag dt">未確認</span></td><td class="src">S-14</td></tr>
+<tr><td class="id">LIC-012</td><td>Hotpatch のライセンス要件</td><td>—</td><td>Windows 11 Enterprise E3／E5、Microsoft 365 F3、Windows 11 Education A3／A5、Microsoft 365 Business Premium、Windows 365 Enterprise のいずれか</td><td>—</td><td>ユーザー</td><td><span class="tag fact">公式</span></td><td class="src">S-14</td></tr>
 <tr><td class="id">LIC-013</td><td>Windows 11 展開時のライセンス条項への同意</td><td>—</td><td><strong>Windows Update クライアント ポリシーまたは WSUS で展開すると、組織のユーザーに代わって新しいライセンス条項に同意したことになる</strong></td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-06</td></tr>
 <tr><td class="id">LIC-014</td><td>App Assure の対象</td><td>—</td><td><strong>150 デバイス超</strong>の対象顧客に無償。2018 年以降 約 <strong>80 万</strong>アプリを評価</td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-06</td></tr>
 <tr><td class="id">LIC-015</td><td>Windows 10 の企業互換性率（App Assure データ）</td><td>—</td><td><strong>99.7% 超</strong>（LOB アプリを含む）</td><td>%</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-06</td></tr>
@@ -256,8 +256,8 @@
 <tr class="grp"><td colspan="8">HOT｜Hotpatch（27 件）</td></tr>
 <tr><td class="id">HOT-001</td><td>Hotpatch 更新の定義</td><td>—</td><td><strong>デバイスの即時再起動を必要とせずインストール・有効化される月次 B リリースのセキュリティ更新</strong></td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
 <tr><td class="id">HOT-002</td><td>Intune での既定状態</td><td>有効</td><td><strong>対象となるすべてのデバイスで既定で有効</strong></td><td>—</td><td>テナント</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
-<tr><td class="id">HOT-003</td><td>OS バージョン要件</td><td>—</td><td>Windows 11 <strong>24H2 以降</strong></td><td>—</td><td>端末</td><td><span class="tag dt">未確認</span></td><td class="src">S-14</td></tr>
-<tr><td class="id">HOT-004</td><td>CPU アーキテクチャ要件</td><td>—</td><td>x64（AMD／Intel）。Arm64 は CHPE 無効化が追加で必要</td><td>—</td><td>端末</td><td><span class="tag dt">未確認</span></td><td class="src">S-14</td></tr>
+<tr><td class="id">HOT-003</td><td>OS バージョン要件</td><td>—</td><td>Windows 11 <strong>24H2 以降</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-14</td></tr>
+<tr><td class="id">HOT-004</td><td>CPU アーキテクチャ要件</td><td>—</td><td>Arm64 では <code>HotPatchRestrictions=1</code> による CHPE の無効化が追加で必要。<strong>CHPE を有効にしたまま Arm64 で対応する予定はない</strong>。CHPE の無効化は Arm64 のみが対象</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-14</td></tr>
 <tr><td class="id">HOT-005</td><td>VBS 要件</td><td>—</td><td><strong>VBS が有効であること（必須）。</strong>無効なデバイスには Hotpatch 更新が提供されない</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
 <tr><td class="id">HOT-006</td><td>Arm64 の CHPE 無効化キー</td><td>未設定</td><td><code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management</code> の <code>HotPatchRestrictions</code>（DWORD）＝<strong>1</strong>（無効化）／0（有効に戻す）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
 <tr><td class="id">HOT-007</td><td>CHPE 無効化設定の永続性</td><td>—</td><td><strong>1 回設定すれば更新をまたいで保持される。</strong>設定後は再起動が必要</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
@@ -282,26 +282,29 @@
 <tr><td class="id">HOT-026</td><td>Hotpatch パッケージのサイズ</td><td>—</td><td>標準の累積更新より<strong>大幅に小さい</strong>（具体的な数値は未記載）</td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
 <tr><td class="id">HOT-027</td><td>他 OS での Hotpatch</td><td>—</td><td>Windows Server 2025 Datacenter Azure Edition（Azure Update Manager／Azure Arc 管理）、Windows 365 でも利用可能。<strong>カレンダー日付はすべての対応 OS で共通</strong></td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
 
-<tr class="grp"><td colspan="8">WUP｜Windows Update 制御値（19 件）</td></tr>
-<tr><td class="id">WUP-001</td><td><code>DeferFeatureUpdatesPeriodInDays</code></td><td>0</td><td>0 〜 <strong>365</strong>（一般提供チャネル）／プレリリースは最大 14</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-002</td><td><code>DeferQualityUpdatesPeriodInDays</code></td><td>0</td><td>0 〜 <strong>30</strong>（セキュリティ上 3 日未満が推奨）</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-003</td><td><code>PauseFeatureUpdatesStartTime</code></td><td>—</td><td>yyyy-mm-dd 形式。<strong>一時停止は開始日から 35 日間</strong></td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-004</td><td><code>PauseQualityUpdatesStartTime</code></td><td>—</td><td>yyyy-mm-dd 形式。<strong>一時停止は開始日から 35 日間</strong></td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-005</td><td><code>ActiveHoursStart</code></td><td><strong>8</strong></td><td>0 〜 23</td><td>時</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-006</td><td><code>ActiveHoursEnd</code></td><td><strong>17</strong></td><td>0 〜 23</td><td>時</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-007</td><td><code>ActiveHoursMaxRange</code></td><td><strong>18</strong></td><td>8 〜 18</td><td>時間</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-008</td><td><code>ConfigureDeadlineForQualityUpdates</code></td><td><strong>7</strong></td><td>0 〜 30（0〜1 が推奨）</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-009</td><td><code>ConfigureDeadlineForFeatureUpdates</code></td><td><strong>2</strong></td><td>0 〜 30</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-010</td><td><code>ConfigureDeadlineGracePeriod</code></td><td><strong>2</strong></td><td>0 〜 7（品質更新）</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-011</td><td><code>ConfigureDeadlineGracePeriodForFeatureUpdates</code></td><td><strong>7</strong></td><td>0 〜 7（機能更新）</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-012</td><td><code>ConfigureDeadlineNoAutoRebootForQualityUpdates</code></td><td>0</td><td>0＝無効／1＝有効（猶予期間終了まで自動再起動を遅延）</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-013</td><td><code>ConfigureDeadlineNoAutoRebootForFeatureUpdates</code></td><td>0</td><td>0＝無効／1＝有効</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-014</td><td><code>ScheduledInstallTime</code></td><td><strong>3</strong></td><td>0 〜 23</td><td>時</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-015</td><td><code>ScheduledInstallDay</code></td><td>0</td><td>0＝毎日／1＝日曜 … 7＝土曜</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-016</td><td><code>AllowAutoUpdate</code>（旧 AUOptions）</td><td><strong>2</strong></td><td>0＝ダウンロード前に通知／1＝自動インストールし再起動スケジュールを通知／2＝自動インストールし再起動（アクティブ時間を尊重）／3＝スケジュール時刻に自動インストールし再起動／4＝ユーザー制御なしで自動インストールし再起動／5＝自動更新を無効化</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-017</td><td><code>SetDisablePauseUXAccess</code></td><td>—</td><td>0＝許可／1＝無効（ユーザーの一時停止 UI へのアクセスを制御）</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
-<tr><td class="id">WUP-018</td><td><code>AllowRebootlessUpdates</code></td><td>—</td><td>Hotpatch の実体となるポリシー。<strong>値域と既定値は原文未確認</strong>（イベント上は true／false）</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-13／S-15</td></tr>
-<tr><td class="id">WUP-019</td><td><code>EngagedRestartDeadline</code> 系</td><td>—</td><td><strong>値域・既定値ともに原文未確認</strong>（レガシ ポリシーとして列挙されるのみ）</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr class="grp"><td colspan="8">WUP｜Windows Update 制御値（22 件）</td></tr>
+<tr><td class="id">WUP-001</td><td><code>DeferFeatureUpdatesPeriodInDays</code></td><td>0</td><td>0 〜 <strong>365</strong>（一般提供チャネル）／プレリリースは最大 14</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-002</td><td><code>DeferQualityUpdatesPeriodInDays</code></td><td>0</td><td>0 〜 <strong>30</strong>。一時停止は開始日から 35 日間</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-003</td><td><code>PauseFeatureUpdatesStartTime</code></td><td>—</td><td>文字列（yyyy-mm-dd。例 2018-10-28）。<strong>一時停止は開始日から 35 日間</strong>、または開始日を消すまで</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-004</td><td><code>PauseQualityUpdatesStartTime</code></td><td>—</td><td>文字列（yyyy-mm-dd）。<strong>一時停止は開始日から 35 日間</strong>、または開始日を消すまで</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-005</td><td><code>ActiveHoursStart</code></td><td><strong>8</strong></td><td>0 〜 23</td><td>時</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-006</td><td><code>ActiveHoursEnd</code></td><td><strong>17</strong></td><td>0 〜 23</td><td>時</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-007</td><td><code>ActiveHoursMaxRange</code></td><td><strong>18</strong></td><td>8 〜 18</td><td>時間</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-008</td><td><code>ConfigureDeadlineForQualityUpdates</code></td><td><strong>1</strong></td><td>0 〜 30。0 にすると即時にダウンロード・インストールする</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-009</td><td><code>ConfigureDeadlineForFeatureUpdates</code></td><td><strong>2</strong></td><td>0 〜 30</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-010</td><td><code>ConfigureDeadlineGracePeriod</code></td><td><strong>2</strong></td><td>0 〜 7（品質更新）</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-011</td><td><code>ConfigureDeadlineGracePeriodForFeatureUpdates</code></td><td><strong>7</strong></td><td>0 〜 7（機能更新）</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-012</td><td><code>ConfigureDeadlineNoAutoRebootForQualityUpdates</code></td><td>0</td><td>0（既定）＝Disabled／1＝Enabled（猶予期間終了まで自動再起動を遅延）</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-013</td><td><code>ConfigureDeadlineNoAutoRebootForFeatureUpdates</code></td><td>0</td><td>0（既定）＝Disabled／1＝Enabled</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-014</td><td><code>ScheduledInstallTime</code></td><td><strong>3</strong></td><td>0 〜 23</td><td>時</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-015</td><td><code>ScheduledInstallDay</code></td><td>0</td><td>0＝毎日／1＝日曜 … 7＝土曜</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-016</td><td><code>AllowAutoUpdate</code>（旧 AUOptions）</td><td><strong>2</strong></td><td>0＝ダウンロード前に通知／1＝自動インストールし再起動スケジュールを通知／2＝自動インストールし再起動（アクティブ時間を尊重）／3＝スケジュール時刻に自動インストールし再起動／4＝ユーザー制御なしで自動インストールし再起動／5＝自動更新を無効化</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-017</td><td><code>SetDisablePauseUXAccess</code></td><td>0</td><td>0（既定）＝Disable／1＝Enable。1 でユーザーの一時停止 UI へのアクセスを無効化する</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-018</td><td><code>AllowRebootlessUpdates</code></td><td>—</td><td>Hotpatch の実体となるポリシー。<strong>Update Policy CSP のページに掲載が無く、値域と既定値を確認できない</strong>（イベント上は true／false）</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-13／S-15</td></tr>
+<tr><td class="id">WUP-019</td><td><code>EngagedRestartDeadline</code></td><td><strong>14</strong></td><td>2 〜 30。エンゲージ再起動に移行してから強制再起動までの日数（品質更新）</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-020</td><td><code>EngagedRestartDeadlineForFeatureUpdates</code></td><td><strong>14</strong></td><td>2 〜 30。同（機能更新）</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-021</td><td><code>EngagedRestartTransitionSchedule</code></td><td><strong>7</strong></td><td>0 〜 30。自動再起動からエンゲージ再起動へ移行するまでの日数</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-022</td><td><code>EngagedRestartSnoozeSchedule</code></td><td><strong>3</strong></td><td>1 〜 3。ユーザーが再起動を延期（スヌーズ）できる日数</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-15</td></tr>
 
 <tr class="grp"><td colspan="8">ESU｜Windows 10 Extended Security Updates（16 件）</td></tr>
 <tr><td class="id">ESU-001</td><td>Windows 10 のサポート終了日</td><td>—</td><td><strong>2025-10-14</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
