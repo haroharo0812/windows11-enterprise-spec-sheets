@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SpecViewer.App</RootNamespace>
+    <AssemblyName>SpecViewer</AssemblyName>
+    <Product>Windows 11 Enterprise／レジストリ 調査結果ビューアー</Product>
+    <AssemblyTitle>調査結果ビューアー</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <Company>Windows 11 Enterprise 技術調査</Company>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationDefaultFont>Yu Gothic UI, 9.75pt</ApplicationDefaultFont>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <SatelliteResourceLanguages>ja;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SpecViewer.Core\SpecViewer.Core.csproj" />
+  </ItemGroup>
+
+  <!-- ウィンドウ・タスクバーでも同じアイコンを使うため、実体も埋め込む -->
+  <ItemGroup>
+    <EmbeddedResource Include="app.ico" LogicalName="SpecViewer.app.ico" />
+  </ItemGroup>
+
+  <!-- 調査結果の中間データ（HTML から抽出した JSON）を exe と一緒に配る -->
+  <ItemGroup>
+    <Content Include="..\..\..\build\*.json"
+             Exclude="..\..\..\build\package*.json"
+             Link="data\%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
