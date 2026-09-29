@@ -24,10 +24,18 @@
     ]
    },
    {
+    "k": "改訂",
+    "runs": [
+     {
+      "t": "v1.1／2026-09-29　MS Learn の再取得を反映。VER-031〜034（2026-09-22 時点の最新ビルド）、UAC-034・UAC-041 を更新し、UAC-045（Intune 設定カタログ）を追加。443 パラメータ"
+     }
+    ]
+   },
+   {
     "k": "収録件数",
     "runs": [
      {
-      "t": "18 区分・442 パラメータ"
+      "t": "18 区分・443 パラメータ"
      }
     ]
    },
@@ -140,7 +148,7 @@
   {
    "code": "UAC",
    "name": "UAC・Administrator protection",
-   "count": 44
+   "count": 45
   },
   {
    "code": "BDE",
@@ -4224,10 +4232,10 @@
      ]
     },
     {
-     "text": "2026-09-14 時点の最新ビルド（26H1）",
+     "text": "2026-09-22 時点の最新ビルド（26H1）",
      "runs": [
       {
-       "t": "2026-09-14 時点の最新ビルド（26H1）"
+       "t": "2026-09-22 時点の最新ビルド（26H1）"
       }
      ]
     },
@@ -4240,10 +4248,10 @@
      ]
     },
     {
-     "text": "28000.2956（KB5129194、2026-09 OOB）",
+     "text": "28000.3086（KB5124006、2026-09 D）",
      "runs": [
       {
-       "t": "28000.2956（KB5129194、2026-09 OOB）"
+       "t": "28000.3086（KB5124006、2026-09 D）"
       }
      ]
     },
@@ -4294,10 +4302,10 @@
      ]
     },
     {
-     "text": "2026-09-14 時点の最新ビルド（25H2）",
+     "text": "2026-09-22 時点の最新ビルド（25H2）",
      "runs": [
       {
-       "t": "2026-09-14 時点の最新ビルド（25H2）"
+       "t": "2026-09-22 時点の最新ビルド（25H2）"
       }
      ]
     },
@@ -4310,10 +4318,10 @@
      ]
     },
     {
-     "text": "26200.9457（KB5129195、2026-09 OOB）",
+     "text": "26200.9550（KB5124010、2026-09 D）",
      "runs": [
       {
-       "t": "26200.9457（KB5129195、2026-09 OOB）"
+       "t": "26200.9550（KB5124010、2026-09 D）"
       }
      ]
     },
@@ -4364,10 +4372,10 @@
      ]
     },
     {
-     "text": "2026-09-14 時点の最新ビルド（24H2・LTSC 2024）",
+     "text": "2026-09-22 時点の最新ビルド（24H2・LTSC 2024）",
      "runs": [
       {
-       "t": "2026-09-14 時点の最新ビルド（24H2・LTSC 2024）"
+       "t": "2026-09-22 時点の最新ビルド（24H2・LTSC 2024）"
       }
      ]
     },
@@ -4380,10 +4388,10 @@
      ]
     },
     {
-     "text": "26100.9457（KB5129195、2026-09 OOB）",
+     "text": "26100.9550（KB5124010、2026-09 D）",
      "runs": [
       {
-       "t": "26100.9457（KB5129195、2026-09 OOB）"
+       "t": "26100.9550（KB5124010、2026-09 D）"
       }
      ]
     },
@@ -4434,10 +4442,10 @@
      ]
     },
     {
-     "text": "2026-09-14 時点の最新ビルド（23H2）",
+     "text": "2026-09-22 時点の最新ビルド（23H2）",
      "runs": [
       {
-       "t": "2026-09-14 時点の最新ビルド（23H2）"
+       "t": "2026-09-22 時点の最新ビルド（23H2）"
       }
      ]
     },
@@ -21761,17 +21769,17 @@
      ]
     },
     {
-     "text": "Windows 365 Cloud PC／AVD セッション ホスト／Hyper-V または WSL を必要とするデバイス／プロファイル間で Edge 拡張機能・共有ファイルにアクセスできないアプリ",
+     "text": "Windows 365 Cloud PC（Enterprise／Flex／Business）／AVD セッション ホスト／Hyper-V または WSL を必要とするデバイス／プロファイル間で共有ファイルにアクセスするアプリ",
      "runs": [
       {
-       "t": "Windows 365 Cloud PC／AVD セッション ホスト／"
+       "t": "Windows 365 Cloud PC（Enterprise／Flex／Business）／AVD セッション ホスト／"
       },
       {
        "b": true,
        "t": "Hyper-V または WSL を必要とするデバイス"
       },
       {
-       "t": "／プロファイル間で Edge 拡張機能・共有ファイルにアクセスできないアプリ"
+       "t": "／プロファイル間で共有ファイルにアクセスするアプリ"
       }
      ]
     },
@@ -22277,8 +22285,15 @@
      ]
     },
     {
-     "text": "AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\<App name> を手動で辿る",
+     "text": "KB5124010（2026-09-22）で修正済み。解消しない場合は AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\<App name> を手動で辿る",
      "runs": [
+      {
+       "b": true,
+       "t": "KB5124010（2026-09-22）で修正済み"
+      },
+      {
+       "t": "。解消しない場合は "
+      },
       {
        "code": true,
        "t": "AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\<App name>"
@@ -22474,6 +22489,83 @@
      "runs": [
       {
        "t": "—"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "grp": "UAC",
+   "cells": [
+    {
+     "text": "UAC-045",
+     "runs": [
+      {
+       "t": "UAC-045"
+      }
+     ]
+    },
+    {
+     "text": "Administrator protection の Intune 設定カタログ",
+     "runs": [
+      {
+       "t": "Administrator protection の Intune 設定カタログ"
+      }
+     ]
+    },
+    {
+     "text": "—",
+     "runs": [
+      {
+       "t": "—"
+      }
+     ]
+    },
+    {
+     "text": "設定カタログ ポリシーのカテゴリ Local Policies Security Options にある「User Account Control Type Of Admin Approval Mode」「User Account Control Behavior Of the Elevation Prompt for Administrator Protection」で構成（プレビュー）",
+     "runs": [
+      {
+       "t": "設定カタログ ポリシーのカテゴリ "
+      },
+      {
+       "b": true,
+       "t": "Local Policies Security Options"
+      },
+      {
+       "t": " にある「User Account Control Type Of Admin Approval Mode」「User Account Control Behavior Of the Elevation Prompt for Administrator Protection」で構成（プレビュー）"
+      }
+     ]
+    },
+    {
+     "text": "—",
+     "runs": [
+      {
+       "t": "—"
+      }
+     ]
+    },
+    {
+     "text": "端末",
+     "runs": [
+      {
+       "t": "端末"
+      }
+     ]
+    },
+    {
+     "text": "公式",
+     "runs": [
+      {
+       "t": "【公式】",
+       "badge": "fact"
+      }
+     ]
+    },
+    {
+     "text": "S-20",
+     "runs": [
+      {
+       "t": "S-20"
       }
      ]
     }

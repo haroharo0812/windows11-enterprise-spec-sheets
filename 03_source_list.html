@@ -25,6 +25,7 @@
   <table>
     <tr><th>文書番号</th><td>W11E-SRC-2026-01（v1.0）</td></tr>
     <tr><th>作成日・参照日</th><td>2026-09-19（すべての出典の参照日）</td></tr>
+    <tr><th>改訂</th><td>v1.1／2026-09-29　ビューアーの「最新情報の取得」で 45 件を再取得。S-01・S-08・S-20 の文書更新日を更新（再参照日 2026-09-29）。残り 42 件は記事日付・本文とも変化なし</td></tr>
     <tr><th>収録件数</th><td>26 件（Microsoft Learn 23 件／Microsoft 公式ブログ 1 件／第三者報道 1 件／検索結果要約 1 件）</td></tr>
     <tr><th>用途</th><td>第I編・第II編の各記述の一次情報への追跡、および定期的な値の再確認</td></tr>
   </table>
@@ -56,7 +57,7 @@
 <th style="width:56px">ID</th><th style="width:250px">原題</th><th style="width:100px">文書更新日</th><th style="width:100px">取得方法</th><th>URL／主な参照箇所</th>
 </tr></thead>
 <tbody>
-<tr><td class="id">S-01</td><td>Windows 11 - release information</td><td>2026-09-14<br>（更新 2026-09-18）</td><td>本文取得</td>
+<tr><td class="id">S-01</td><td>Windows 11 - release information</td><td>2026-09-22<br>（更新 2026-09-23）</td><td>本文取得</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/release-health/windows11-release-information</a><br>現行 4 バージョン（26H1／25H2／24H2／23H2）のビルド・提供開始日・エディション別更新終了日、LTSC 2024 の期間と「Enterprise LTSC に延長サポートなし」の注記、26H1 の位置づけと IoT Enterprise 非対応、リリース履歴（B／D／OOB の呼称と 2025-10 以降の全リビジョン）、サポート期間 24／36 か月の原則、Graph の Windows Updates API</td></tr>
 <tr><td class="id">S-02</td><td>Get ready for Windows 11, version 26H2（Windows IT Pro Blog）</td><td>2026<br>（正確な日付未確認）</td><td><strong>検索結果のみ<br>（本文未取得）</strong></td>
 <td><a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/get-ready-for-windows-11-version-26h2/4529367" target="_blank" rel="noopener">techcommunity.microsoft.com/blog/windows-itpro-blog/get-ready-for-windows-11-version-26h2/4529367</a><br>26H2 の存在と一般提供が 2026 年内に予定されていること。<strong>本文を取得していないため、第I編では 26H2 の仕様を未確認として扱っている</strong></td></tr>
@@ -123,7 +124,7 @@
 <td><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works</a><br>2 トークン方式と <code>explorer.exe</code> からのトークン継承、整合性レベル、資格情報プロンプトと同意プロンプト、<strong>昇格プロンプトの色分け（灰色／黄色）</strong>、セキュア デスクトップ、<strong>Windows Server 2019 以降はセキュア デスクトップに貼り付け不可</strong></td></tr>
 <tr><td class="id">S-19</td><td>User Account Control settings and configuration</td><td>2026-05-14<br>（更新 2026-05-15）</td><td>本文取得</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/settings-and-configuration" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/settings-and-configuration</a><br>UAC 全 10 設定の説明と既定値、GPO パスと既定値表、LocalPoliciesSecurityOptions CSP 名、<strong>レジストリ値 11 種の名前・値・既定値</strong>、UIAccess の「安全な場所」3 か所、署名検証は設定によらず常に適用される旨</td></tr>
-<tr><td class="id">S-20</td><td>Administrator protection</td><td>2026-08-27<br>（更新 2026-08-27）</td><td>本文取得</td>
+<tr><td class="id">S-20</td><td>Administrator protection</td><td>2026-09-23<br>（更新 2026-09-23）</td><td>本文取得</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/</a><br><strong>KB5120998 での提供開始と既定オフ</strong>、対応エディション 4 種と非対応環境（W365／AVD／Server）、ジャストインタイム昇格・プロファイル分離・自動昇格なし・Windows Hello 統合、Intune／GPO／CSP／Windows セキュリティの各構成、<strong>ETW イベント 15031／15032 と記録内容</strong>、<strong>有効化してはいけないケース（Hyper-V／WSL を含む）</strong>、SSO・ネットワーク ドライブ・プロファイル分離の制約、リモート昇格の 2 ポリシー</td></tr>
 <tr><td class="id">S-21</td><td>BitLocker Overview</td><td>2026-08-24<br>（更新 2026-08-24）</td><td>本文取得</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/</a><br>対応エディションとライセンス資格、<strong>有効化と管理でライセンス要件が異なる旨</strong>、TPM 1.2 以降・TCG 準拠ファームウェア・UEFI 必須、パーティション要件（350 MB／250 MB・FAT32／NTFS）、パスワード オプションが既定無効である理由、<strong>24H2 での DMA・HSTI／モダン スタンバイ要件の撤廃</strong>、クリア キーの削除条件（Entra／AD DS／MSA／ローカルのみ）、<strong>既定 XTS-AES 128 ビットと ESP による制御</strong>、<code>PreventDeviceEncryption</code>、オフ後は自動再有効化されない旨、<code>msinfo32</code> での確認</td></tr>
@@ -144,7 +145,7 @@
 <th style="width:56px">ID</th><th style="width:250px">原題</th><th style="width:100px">文書更新日</th><th style="width:100px">取得方法</th><th>URL／主な参照箇所</th>
 </tr></thead>
 <tbody>
-<tr><td class="id">S-08</td><td>Deprecated features in the Windows client</td><td>2026-08-25<br>（更新 2026-08-27）</td><td>本文取得</td>
+<tr><td class="id">S-08</td><td>Deprecated features in the Windows client</td><td>2026-09-23<br>（更新 2026-09-23）</td><td>本文取得</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/deprecated-features</a><br>非推奨機能の全表（約 60 行）。特に WMIC（2026-08 更新の記載を含む）、PowerShell 2.0、DirectAccess、NTLM、VBScript、MDOP（2026-04-14）、SRP、MSDT、Steps Recorder、WebDAV、リモート メールスロット、Computer Browser、TLS 1.0／1.1、RSA 2048 ビット未満、レガシ コンソール モード、ダイナミック ディスク、SIB、音声認識、Adobe Type1、3D Viewer、レガシ Web View、デバイス メタデータ、LPR／LPD、Location History、VBS エンクレーブ、NPLogonNotify／<code>EnableMPRNotifications</code>、Wi-Fi WEP／TKIP、IPv4/6 移行技術、<code>wusa.exe /uninstall /quiet</code>、RSS による追跡方法</td></tr>
 <tr><td class="id">S-10</td><td>Manage Recall for Windows clients</td><td>2025-12-10<br>（更新 2025-12-10）</td><td>本文取得</td>
 <td><a href="https://learn.microsoft.com/en-us/windows/client-management/manage-recall" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/client-management/manage-recall</a><br><strong>管理対象デバイスでの既定無効・削除</strong>、「管理対象の商用デバイス」の定義、システム要件（40 TOPS／16 GB／8 論理プロセッサ／256 GB／Secured-core／50 GB・25 GB）、<strong>ストレージ割り当て既定値（25／75／150 GB）とポリシー値（10〜150 GB）・保持期間（30〜180 日）</strong>、ポリシー 8 種と Enterprise・Education 限定の範囲、DLP 統合（Purview のみ・ウィンドウ単位）、EEA のエクスポート、対応ブラウザー、既定フィルターされる RDP クライアント、<code>Enable-WindowsOptionalFeature</code> による手動展開、<strong>Click to Do ポリシーが Recall 内に影響しない旨</strong>、BYOD の考慮 4 点、<code>ms-recall</code>、<code>WDA_EXCLUDEFROMCAPTURE</code>、最適化言語 6 種（日本語を含む）</td></tr>

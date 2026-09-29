@@ -25,6 +25,7 @@
   <table>
     <tr><th>文書番号</th><td>W11E-SPEC-2026-01（v1.0）</td></tr>
     <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>改訂</th><td>v1.1／2026-09-29　MS Learn を再取得し、更新のあった 3 件（S-01・S-08・S-20）を反映。第3章の最新リビジョン（2026-09-22 時点）、第17章の Intune 設定カタログと KB5124010 で修正された既知の問題。ほかの出典 42 件は同日の再取得で変化なし</td></tr>
     <tr><th>構成</th><td>全 26 章</td></tr>
     <tr><th>出典</th><td>別冊A 出典一覧表（W11E-SRC-2026-01）の S-01 〜 S-26。各記述の末尾に出典 ID を付す</td></tr>
     <tr><th>凡例</th><td><span class="tag fact">公式</span> 公式文書に原文あり　<span class="tag meas">実機確認</span> 本機（26H2 / 26300.9457）での実測　<span class="tag est">推測</span> 公式記載なし・推論　<span class="tag na">非サポート</span>　<span class="tag dt">非推奨／削除</span></td></tr>
@@ -158,13 +159,13 @@
 <table class="tbl">
 <thead><tr>
 <th style="width:74px">バージョン</th><th style="width:96px">OS ビルド</th><th style="width:110px">提供開始日</th>
-<th style="width:150px">サービス オプション</th><th style="width:120px">最新リビジョン<br>（2026-09-14 時点）</th><th>位置づけ</th>
+<th style="width:150px">サービス オプション</th><th style="width:120px">最新リビジョン<br>（2026-09-22 時点）</th><th>位置づけ</th>
 </tr></thead>
 <tbody>
 <tr><td>26H2</td><td>26300</td><td>未定（RP は 2026-08-27）</td><td>一般提供チャネル（予定）</td><td>—</td><td>次期年次更新。<strong>調査基準日時点で一般提供前</strong> S-02／S-26</td></tr>
-<tr><td>26H1</td><td>28000</td><td>2026-02-10</td><td>一般提供チャネル</td><td>28000.2956</td><td><strong>新規ハードウェア専用の特別リリース</strong>。Windows Update では提供されない S-01／S-05</td></tr>
-<tr><td>25H2</td><td>26200</td><td>2025-09-30</td><td>一般提供チャネル</td><td>26200.9457</td><td><strong>企業展開の推奨バージョン</strong> S-01／S-05</td></tr>
-<tr><td>24H2</td><td>26100</td><td>2024-10-01</td><td>一般提供チャネル＋LTSC</td><td>26100.9457</td><td>Enterprise LTSC 2024 の基盤。企業展開の推奨バージョン S-01／S-05</td></tr>
+<tr><td>26H1</td><td>28000</td><td>2026-02-10</td><td>一般提供チャネル</td><td>28000.3086</td><td><strong>新規ハードウェア専用の特別リリース</strong>。Windows Update では提供されない S-01／S-05</td></tr>
+<tr><td>25H2</td><td>26200</td><td>2025-09-30</td><td>一般提供チャネル</td><td>26200.9550</td><td><strong>企業展開の推奨バージョン</strong> S-01／S-05</td></tr>
+<tr><td>24H2</td><td>26100</td><td>2024-10-01</td><td>一般提供チャネル＋LTSC</td><td>26100.9550</td><td>Enterprise LTSC 2024 の基盤。企業展開の推奨バージョン S-01／S-05</td></tr>
 <tr><td>23H2</td><td>22631</td><td>2023-10-31</td><td>一般提供チャネル</td><td>22631.7584</td><td>Home／Pro は提供終了。Enterprise のみ継続 S-01</td></tr>
 <tr><td>22H2</td><td>22621</td><td>2022-09-20</td><td>—</td><td>—</td><td>2025-10-14 に Enterprise も終了済み S-04</td></tr>
 <tr><td>21H2</td><td>22000</td><td>2021-10-04</td><td>—</td><td>—</td><td>2024-10-08 に Enterprise も終了済み S-04</td></tr>
@@ -798,6 +799,7 @@
 <tr><td>レジストリ</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</code> の <code>TypeOfAdminApprovalMode</code> を <strong>2</strong> に設定（1＝従来の管理者承認モード）<span class="tag est">値の定義は公式ページに数値の明記がなく、CSP／GPO の選択肢と実機値からの整理</span></td></tr>
 <tr><td>GPO</td><td>コンピューターの構成 → Windows の設定 → セキュリティの設定 → ローカル ポリシー → セキュリティ オプション →「ユーザー アカウント制御: 管理者承認モードの種類を構成する」→「Administrator protection による管理者承認モード」</td></tr>
 <tr><td>CSP／Intune</td><td>LocalPoliciesSecurityOptions CSP の <code>UserAccountControl_TypeOfAdminApprovalMode</code>（有効化）と <code>UserAccountControl_BehaviorOfTheElevationPromptForAdministratorProtection</code>（プロンプト種別）</td></tr>
+<tr><td>Intune 設定カタログ</td><td>設定カタログ ポリシーを作成し、カテゴリ <strong>Local Policies Security Options</strong> の「User Account Control Type Of Admin Approval Mode」「User Account Control Behavior Of the Elevation Prompt for Administrator Protection」を構成してデバイス／ユーザーのセキュリティ グループに割り当てる（プレビュー）</td></tr>
 <tr><td>Windows セキュリティ アプリ</td><td>アカウントの保護 → Administrator protection のトグル（プレビュー）</td></tr>
 </tbody>
 </table>
@@ -817,9 +819,14 @@
 <li>Windows 365 Cloud PC（Enterprise／Flex／Business）</li>
 <li>Azure Virtual Desktop セッション ホスト</li>
 <li><strong>Hyper-V または WSL を必要とするデバイス</strong></li>
-<li>プロファイルをまたいだ Edge 拡張機能・共有ファイルにアクセスできないアプリを使用している場合（WebView2 を内部利用するインストーラーが「Microsoft Edge がデータ ディレクトリを読み書きできません」を表示する例が挙げられている）</li>
+<li>プロファイルをまたいだ共有ファイルにアクセスするアプリを使用している場合</li>
 </ul>
-<p><strong>その他の運用上の制約。</strong>昇格アプリに標準セッションの SSO 資格情報が引き継がれない（昇格セッション内で再認証が必要）／昇格アプリからネットワーク ドライブ・リソースにアクセスできない／通常プロファイルと昇格プロファイルの間でアプリの設定データが引き継がれない／「最上位の特権で実行」するタスク スケジューラやスクリプトは <strong>ローカル SYSTEM または専用サービス アカウントを使うよう設計し直す必要がある</strong>／リモート ログオン（Windows 365・AVD）、ローミング プロファイル、バックアップ管理者はサポートされない／一部アプリはインストール後にスタート メニューにアイコンが出ず、<code>AppData\Roaming\Microsoft\Windows\Start Menu\Programs\&lt;App name&gt;</code> を手動で辿る必要がある。</p>
+<p><strong>既知の問題のうち次の 2 件は <code>KB5124010</code>（2026-09-22）で修正された。</strong>解消しない場合の回避策のみが残る。S-20</p>
+<ul>
+<li>インストールしたアプリのアイコンがスタート メニューに出ない（解消しない場合は <code>AppData\Roaming\Microsoft\Windows\Start Menu\Programs\&lt;App name&gt;</code> を手動で辿る）</li>
+<li>Edge 拡張機能を使うアプリが通常起動でも昇格を求める（解消しない場合は Administrator protection を無効化する）</li>
+</ul>
+<p><strong>その他の運用上の制約。</strong>昇格アプリに標準セッションの SSO 資格情報が引き継がれない（昇格セッション内で再認証が必要）／昇格アプリからネットワーク ドライブ・リソースにアクセスできない／通常プロファイルと昇格プロファイルの間でアプリの設定データが引き継がれない／「最上位の特権で実行」するタスク スケジューラやスクリプトは <strong>ローカル SYSTEM または専用サービス アカウントを使うよう設計し直す必要がある</strong>／リモート ログオン（Windows 365・AVD）、ローミング プロファイル、バックアップ管理者はサポートされない。</p>
 </div>
 
 <h2 id="c18"><span class="num">18.</span>BitLocker・デバイス暗号化・Personal Data Encryption</h2>
