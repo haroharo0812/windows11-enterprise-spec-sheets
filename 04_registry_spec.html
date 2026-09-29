@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第III編 レジストリ技術仕様書 — Windows レジストリ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊A 出典一覧表</a>
+  <a href="04_registry_spec.html" class="current">第III編 レジストリ技術仕様書</a>
+  <a href="05_registry_parameter_sheet.html">第IV編 レジストリ パラメータシート</a>
+  <a href="06_registry_source_list.html">別冊B レジストリ出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT III / REGISTRY TECHNICAL SPECIFICATION</p>
+  <h1>Windows レジストリ<br>技術仕様書</h1>
+  <table>
+    <tr><th>文書番号</th><td>REG-SPEC-2026-01（v1.0）</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>構成</th><td>全 26 章</td></tr>
+    <tr><th>対象</th><td><code>regedit.exe</code> で参照できるレジストリ階層の全体構造、キー・値・型・上限・アクセス権、リダイレクトと仮想化、主要キーの意味、編集・バックアップ手段</td></tr>
+    <tr><th>出典</th><td>別冊B 出典一覧表（REG-SRC-2026-01）の R-01 〜 R-21</td></tr>
+    <tr><th>実機検証</th><td>Windows 11 Pro 26H2（10.0.26300.9457）1 台。非昇格の <code>reg query</code> ／ PowerShell による実測</td></tr>
+    <tr><th>凡例</th><td><span class="tag fact">公式</span> 公式文書に原文あり　<span class="tag meas">実機確認</span> 本機での実測　<span class="tag est">推測</span> 公式記載なし・推論</td></tr>
+  </table>
+</div>
+
+<div class="warn">
+<p><strong>警告（Microsoft 公式文書の記載）。</strong>「レジストリ エディターの使用またはその他の方法でレジストリを誤って変更すると、深刻な問題が発生する可能性があります。これらの問題により、オペレーティング システムの再インストールが必要になる場合があります。Microsoft はこれらの問題を解決できることを保証できません。<strong>レジストリの変更は自己責任で行ってください。</strong>」R-11</p>
+<p>本書はレジストリ<strong>仕様の説明</strong>を目的とする。記載した値は変更を推奨するものではない。</p>
+</div>
+
+<div class="note">
+<p><strong>本書における確度の扱い。</strong>レジストリは、その全量が Microsoft によって公開されているわけではない。API リファレンス（Win32 SysInfo）とトラブルシューティング文書で体系的に文書化されているのは、構造・型・上限・アクセス権・リダイレクト・仮想化といった<strong>基盤部分</strong>と、ごく一部の個別キーに限られる。個々の製品機能が使う無数のキーは、機能別の文書に散在するか、まったく文書化されていない。</p>
+<p>そのため本書では、<strong>推論で補った箇所をすべて <span class="tag est">推測</span> と明示する。</strong>第25章に推測箇所を一覧化し、それぞれについて「なぜ推測なのか」「どう検証すればよいか」を示した。</p>
+</div>
+
+<div class="toc">
+<h2>目次</h2>
+<ol>
+<li><a href="#r1">本書の範囲と確度の区分</a></li>
+<li><a href="#r2">レジストリの定義と全体構造</a></li>
+<li><a href="#r3">ルートキー（定義済みキー）</a></li>
+<li><a href="#r4">ハイブとその支援ファイル</a></li>
+<li><a href="#r5">ファイル形式（standard／latest）と拡張子</a></li>
+<li><a href="#r6">値の型</a></li>
+<li><a href="#r7">サイズ上限と格納上限</a></li>
+<li><a href="#r8">アクセス権とセキュリティ</a></li>
+<li><a href="#r9">WOW64 レジストリ リダイレクト</a></li>
+<li><a href="#r10">リダイレクト対象キーと共有キーの一覧</a></li>
+<li><a href="#r11">レジストリ仮想化（VirtualStore）</a></li>
+<li><a href="#r12">シンボリックリンク</a></li>
+<li><a href="#r13">HKEY_LOCAL_MACHINE\SYSTEM の構造</a></li>
+<li><a href="#r14">ControlSet と Select キー</a></li>
+<li><a href="#r15">CurrentControlSet\Control の主要キー</a></li>
+<li><a href="#r16">CurrentControlSet\Services の構造と値</a></li>
+<li><a href="#r17">HKEY_LOCAL_MACHINE\SOFTWARE の構造</a></li>
+<li><a href="#r18">Windows NT\CurrentVersion の値</a></li>
+<li><a href="#r19">ポリシー キーの体系</a></li>
+<li><a href="#r20">HKEY_CURRENT_USER と HKEY_USERS</a></li>
+<li><a href="#r21">HKEY_CLASSES_ROOT のマージ ビュー</a></li>
+<li><a href="#r22">自動起動に関わるキー</a></li>
+<li><a href="#r23">regedit.exe の機能と操作</a></li>
+<li><a href="#r24">reg.exe・.reg ファイル・PowerShell・API</a></li>
+<li><a href="#r25">バックアップと復元／推測箇所の一覧</a></li>
+<li><a href="#r26">制約事項・落とし穴・未確認事項</a></li>
+</ol>
+</div>
+
+<h2 id="r1"><span class="num">1.</span>本書の範囲と確度の区分</h2>
+
+<h3>1.1 対象</h3>
+<p>本書は、<code>regedit.exe</code>（レジストリ エディター）で実際に参照できる階層をそのまま辿れる構成で、Windows レジストリの仕様を整理したものである。対象は Windows 11（26H2 相当）であるが、レジストリの基盤仕様は Windows NT 系列で長く安定しており、本書に記載した構造・型・上限・アクセス権は Windows 10／Windows Server にも共通する。</p>
+
+<h3>1.2 確度の三区分</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:120px">区分</th><th style="width:250px">意味</th><th>本書での扱い</th></tr></thead>
+<tbody>
+<tr><td><span class="tag fact">公式</span></td><td>Microsoft 公式文書に原文の記載がある</td><td>別冊Bの出典 ID を付す。原文の値をそのまま記載する</td></tr>
+<tr><td><span class="tag meas">実機確認</span></td><td>本機（26H2）で実際に読み取った値</td><td>出典 ID は付けず「—」とする。<strong>本機 1 台の観測であり、一般的な既定値とは限らない</strong></td></tr>
+<tr><td><span class="tag est">推測</span></td><td>公式記載がなく、実測でも確定できない</td><td>推論の根拠を併記する。<strong>設計・実装の根拠には使わない</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>1.3 レジストリの「公開されていない部分」について</h3>
+<p>Microsoft は、レジストリの<strong>基盤仕様</strong>（ルートキー、ハイブ、値の型、サイズ上限、アクセス権、WOW64 リダイレクト、仮想化）を Win32 の SysInfo／WinProg64 リファレンスで体系的に文書化している。一方で、次の領域は<strong>体系的な公式文書が存在しない</strong>。</p>
+<ul>
+<li><code>HKLM\SYSTEM\CurrentControlSet\Control</code> 配下の多数のサブキー（本機では 100 以上）の個別の意味</li>
+<li><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion</code> 配下の多数のサブキー（本機では 173）の個別の意味</li>
+<li><code>HKCU</code> 配下の各アプリケーション・シェル設定の意味</li>
+<li>OS の内部実装が使う値（<code>ProductPolicy</code>、<code>DigitalProductId</code> など）の構造</li>
+<li>ハイブ ファイルのバイナリ形式（<code>regf</code> 形式）の仕様</li>
+</ul>
+<p>これらについては、本書では<strong>実機で観測できた事実</strong>と<strong>公式文書が部分的に言及している範囲</strong>のみを記載し、それ以外は推測として明示するか、未確認として扱う。</p>
+
+<h2 id="r2"><span class="num">2.</span>レジストリの定義と全体構造</h2>
+
+<h3>2.1 定義</h3>
+<p>Microsoft は『Microsoft Computer Dictionary』第 5 版の定義を引用して、レジストリを「<strong>1 人以上のユーザー、アプリケーション、ハードウェア デバイスのためにシステムを構成するのに必要な情報を格納するために使用される、中央階層データベース</strong>」としている。R-11</p>
+<p>レジストリには、Windows が動作中に継続的に参照する情報が格納される。具体的には、各ユーザーのプロファイル、コンピューターにインストールされているアプリケーションとそれぞれが作成できるドキュメントの種類、フォルダーとアプリケーション アイコンのプロパティ シート設定、システム上に存在するハードウェア、使用されているポートである。R-11</p>
+<p>レジストリは、Windows 3.x と MS-DOS の構成ファイル（Autoexec.bat、Config.sys）およびテキスト ベースの .ini ファイルの大半を置き換えたものである。R-11</p>
+
+<h3>2.2 階層の構成要素</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:150px">要素</th><th style="width:150px">英語表記</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td>ルートキー／定義済みキー</td><td>predefined key</td><td>常に開いている最上位のハンドル。<code>HKEY_</code> で始まる。アプリケーションはこのハンドルをレジストリへのエントリ ポイントとして使用する R-02</td></tr>
+<tr><td>キー／サブキー</td><td>key / subkey</td><td>値を格納するコンテナー。ファイル システムのフォルダーに相当する</td></tr>
+<tr><td>値</td><td>value</td><td>「値の名前」「型」「データ」の 3 要素からなる。ファイル システムのファイルに相当する</td></tr>
+<tr><td>既定の値</td><td>(Default)</td><td>各キーが持つ名前のない値。<code>regedit.exe</code> では「(既定)」と表示される <span class="tag est">推測</span>（名称表示は実機観測、仕様としての公式定義は本調査では未確認）</td></tr>
+<tr><td>ハイブ</td><td>hive</td><td>キー・サブキー・値の論理的なグループで、<strong>データのバックアップを含む支援ファイルのセットを持つ</strong>もの R-01</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.3 本機で観測した最上位構造</h3>
+<p>非昇格の PowerShell で列挙できた最上位キーは次のとおり。<span class="tag meas">実機確認</span></p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:200px">ルートキー</th><th>直下のサブキー（本機での観測値）</th></tr></thead>
+<tbody>
+<tr><td><code>HKEY_LOCAL_MACHINE</code></td><td><code>HARDWARE</code>, <code>SAM</code>, <code>SOFTWARE</code>, <code>SYSTEM</code><br><strong>※ <code>SECURITY</code> と <code>BCD00000000</code> は非昇格では列挙できなかった</strong>（<code>SECURITY</code> は既定で SYSTEM のみにアクセスが許可されるため）<span class="tag est">理由は推測</span></td></tr>
+<tr><td><code>HKEY_CURRENT_USER</code></td><td><code>AppEvents</code>, <code>Console</code>, <code>Control Panel</code>, <code>Environment</code>, <code>EUDC</code>, <code>Keyboard Layout</code>, <code>Microsoft</code>, <code>Network</code>, <code>PersistentPropertyBag</code>, <code>Printers</code>, <code>Software</code>, <code>System</code>, <code>Uninstall</code>, <code>Volatile Environment</code></td></tr>
+<tr><td><code>HKEY_USERS</code></td><td><code>.DEFAULT</code>, <code>S-1-5-18</code>, <code>S-1-5-19</code>, <code>S-1-5-20</code>, <code>S-1-5-21-…-1004</code>, <code>S-1-5-21-…-1004_Classes</code>, サービス アカウントの SID とその <code>_Classes</code></td></tr>
+<tr><td><code>HKEY_LOCAL_MACHINE\HARDWARE</code></td><td><code>ACPI</code>, <code>DESCRIPTION</code>, <code>DEVICEMAP</code>, <code>UEFI</code>, <code>RESOURCEMAP</code></td></tr>
+<tr><td><code>HKEY_LOCAL_MACHINE\SYSTEM</code></td><td><code>ActivationBroker</code>, <code>ControlSet001</code>, <code>DriverDatabase</code>, <code>HardwareConfig</code>, <code>Input</code>, <code>Keyboard Layout</code>, <code>Maps</code>, <code>MountedDevices</code>, <code>ResourceManager</code>, <code>ResourcePolicyStore</code>, <code>Select</code>, <code>Setup</code>, <code>Software</code>, <code>State</code>, <code>WaaS</code>, <code>WPA</code>, <code>CurrentControlSet</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="r3"><span class="num">3.</span>ルートキー（定義済みキー）</h2>
+
+<p>システムは常に開いている「定義済みキー（predefined key）」を定義している。アプリケーションがレジストリにデータを追加するには、まずキーを開く必要があり、キーを開くには既に開いている別のキーへのハンドルを渡す必要がある。定義済みキーはそのエントリ ポイントとして機能する。R-02</p>
+
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:240px">ハンドル</th><th>説明（公式文書の内容）</th></tr></thead>
+<tbody>
+<tr><td><code>HKEY_CLASSES_ROOT</code><br>（HKCR）</td><td>このキーに従属するレジストリ エントリは、<strong>ドキュメントの種類（クラス）とそれに関連付けられたプロパティ</strong>を定義する。シェルと COM アプリケーションがこのキーの情報を使う。Windows 3.1 の登録データベースとの後方互換性（DDE と OLE のサポート情報）も提供する。ファイル ビューアーと UI 拡張は OLE クラス識別子をここに格納し、インプロセス サーバーもここに登録される。<strong>サービス、または異なるユーザーを偽装するアプリケーションでは使用してはならない</strong> R-02</td></tr>
+<tr><td><code>HKEY_CURRENT_CONFIG</code><br>（HKCC）</td><td>ローカル コンピューター システムの<strong>現在のハードウェア プロファイル</strong>に関する情報を含む。現在のハードウェア構成と標準構成の<strong>差分のみ</strong>を記述する。標準構成の情報は <code>HKEY_LOCAL_MACHINE</code> の <code>Software</code> と <code>System</code> に格納される。<strong><code>HKEY_LOCAL_MACHINE\System\CurrentControlSet\Hardware Profiles\Current</code> のエイリアス</strong> R-02</td></tr>
+<tr><td><code>HKEY_CURRENT_USER</code><br>（HKCU）</td><td>現在のユーザーの<strong>設定（環境変数、プログラム グループのデータ、色、プリンター、ネットワーク接続、アプリケーション設定）</strong>を定義する。<code>HKEY_USERS</code> 内の現在のユーザーのブランチにマップされる。<strong><code>HKEY_CURRENT_USER\Software\Classes</code> を除くすべてのエントリが、ローミング ユーザー プロファイルのユーザー別レジストリ部分に含まれる</strong>。ローミング対象から除外したいエントリは <code>HKEY_CURRENT_USER_LOCAL_SETTINGS</code> に格納する R-02</td></tr>
+<tr><td><code>HKEY_CURRENT_USER_LOCAL_SETTINGS</code></td><td>現在のユーザーの設定のうち<strong>マシン ローカルのもの</strong>を定義する。<strong>ローミング ユーザー プロファイルに含まれない。</strong>Windows 7／Windows Server 2008 R2 以降でサポート R-02</td></tr>
+<tr><td><code>HKEY_LOCAL_MACHINE</code><br>（HKLM）</td><td>コンピューターの<strong>物理的な状態</strong>（バス種別、システム メモリ、インストールされたハードウェアとソフトウェア）を定義する。現在の構成データ、<strong>プラグ アンド プレイ情報（<code>Enum</code> ブランチ。システムに接続されたことのあるすべてのハードウェアの完全な一覧を含む）</strong>、ネットワーク ログオン設定、ネットワーク セキュリティ情報、ソフトウェア関連情報などを含む R-02</td></tr>
+<tr><td><code>HKEY_PERFORMANCE_DATA</code></td><td>パフォーマンス データへのアクセスを提供する。<strong>データは実際にはレジストリに格納されていない。</strong>レジストリ関数の呼び出しによって、システムがソースからデータを収集する R-02</td></tr>
+<tr><td><code>HKEY_PERFORMANCE_NLSTEXT</code></td><td>カウンターを説明するテキスト文字列を<strong>実行地域のローカル言語</strong>で参照する。<strong>Regedit.exe と Regedt32.exe からは利用できない</strong> R-02</td></tr>
+<tr><td><code>HKEY_PERFORMANCE_TEXT</code></td><td>カウンターを説明するテキスト文字列を<strong>米国英語</strong>で参照する。<strong>Regedit.exe と Regedt32.exe からは利用できない</strong> R-02</td></tr>
+<tr><td><code>HKEY_USERS</code><br>（HKU）</td><td>ローカル コンピューター上の<strong>新規ユーザーの既定のユーザー構成</strong>と、<strong>現在のユーザーのユーザー構成</strong>を定義する。R-02／R-11 では「コンピューター上でアクティブに読み込まれているすべてのユーザー プロファイル」を含むとされる</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>3.1 regedit.exe に表示されるルートキー</h3>
+<p><code>regedit.exe</code> のナビゲーション ウィンドウには、上記のうち次の 5 つのみが表示される。<span class="tag meas">実機確認</span></p>
+<ul>
+<li><code>HKEY_CLASSES_ROOT</code></li>
+<li><code>HKEY_CURRENT_USER</code></li>
+<li><code>HKEY_LOCAL_MACHINE</code></li>
+<li><code>HKEY_USERS</code></li>
+<li><code>HKEY_CURRENT_CONFIG</code></li>
+</ul>
+<p><code>HKEY_PERFORMANCE_DATA</code>／<code>HKEY_PERFORMANCE_TEXT</code>／<code>HKEY_PERFORMANCE_NLSTEXT</code> は API 専用であり、<strong>Regedit.exe と Regedt32.exe からは利用できない</strong>ことが公式に明記されている。<code>HKEY_CURRENT_USER_LOCAL_SETTINGS</code> についても regedit の最上位には現れない。R-02</p>
+
+<h3>3.2 HKCU のマッピングに関する重要な仕様</h3>
+<div class="warn">
+<p><strong>HKCU のマッピングはプロセスごとに、初回参照時に確定する。</strong>公式文書は次のように明記している。R-02</p>
+<ul>
+<li><code>HKEY_CURRENT_USER</code> と <code>HKEY_USERS</code> のマッピングは<strong>プロセス単位</strong>であり、プロセスが最初に <code>HKEY_CURRENT_USER</code> を参照したときに確立される</li>
+<li>マッピングは、<strong>最初に <code>HKEY_CURRENT_USER</code> を参照したスレッドのセキュリティ コンテキスト</strong>に基づく</li>
+<li>そのセキュリティ コンテキストが <code>HKEY_USERS</code> にハイブを読み込んでいない場合、マッピングは <strong><code>HKEY_USERS\.Default</code></strong> に対して確立される</li>
+<li><strong>いったん確立されたマッピングは、スレッドのセキュリティ コンテキストが変わっても持続する</strong></li>
+</ul>
+<p>このため、サービスやユーザーを偽装するアプリケーションでは <code>HKEY_CURRENT_USER</code> を直接使用せず、<strong><code>RegOpenCurrentUser</code> 関数を呼び出す</strong>必要がある。R-02</p>
+</div>
+
+<h3>3.3 定義済みハンドルのスレッド安全性</h3>
+<p>公式文書は「<strong>定義済みハンドルはスレッド セーフではない。あるスレッドで定義済みハンドルを閉じると、そのハンドルを使用している他のすべてのスレッドに影響する</strong>」と明記している。R-02</p>
+<p>また、<code>RegOverridePredefKey</code> 関数により定義済みキーを別のキーにマップできる（インストーラーが DLL の登録内容を検査する用途）。<code>RegDisablePredefinedCache</code>／<code>RegDisablePredefinedCacheEx</code> によりハンドル キャッシュを無効化でき、<strong>偽装を使用するサービスは定義済みハンドルを使う前に <code>RegDisablePredefinedCacheEx</code> を呼び出すべき</strong>とされる。R-02</p>
+
+<h2 id="r4"><span class="num">4.</span>ハイブとその支援ファイル</h2>
+
+<h3>4.1 ハイブの定義</h3>
+<p>ハイブとは、「<strong>レジストリ内のキー、サブキー、値の論理的なグループで、オペレーティング システムの起動時またはユーザーのログオン時にメモリに読み込まれる支援ファイルのセットを持つもの</strong>」である。R-01</p>
+<p>新しいユーザーがコンピューターにログオンするたびに、<strong>そのユーザー用の新しいハイブがユーザー プロファイル用の個別ファイルとともに作成される</strong>。これを<strong>ユーザー プロファイル ハイブ</strong>と呼ぶ。ユーザーのハイブには、そのユーザーのアプリケーション設定、デスクトップ、環境、ネットワーク接続、プリンターに関するレジストリ情報が含まれ、<code>HKEY_USERS</code> キーの下に配置される。R-01</p>
+
+<h3>4.2 標準ハイブと支援ファイル</h3>
+<p>ハイブの支援ファイルの大半は <code>%SystemRoot%\System32\Config</code> ディレクトリにある。これらのファイルはユーザーがログオンするたびに更新される。R-01</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:300px">レジストリ ハイブ</th><th>支援ファイル</th></tr></thead>
+<tbody>
+<tr><td><code>HKEY_CURRENT_CONFIG</code></td><td>System, System.alt, System.log, System.sav</td></tr>
+<tr><td><code>HKEY_CURRENT_USER</code></td><td><strong>Ntuser.dat, Ntuser.dat.log</strong></td></tr>
+<tr><td><code>HKEY_LOCAL_MACHINE\SAM</code></td><td>Sam, Sam.log, Sam.sav</td></tr>
+<tr><td><code>HKEY_LOCAL_MACHINE\Security</code></td><td>Security, Security.log, Security.sav</td></tr>
+<tr><td><code>HKEY_LOCAL_MACHINE\Software</code></td><td>Software, Software.log, Software.sav</td></tr>
+<tr><td><code>HKEY_LOCAL_MACHINE\System</code></td><td>System, System.alt, System.log, System.sav</td></tr>
+<tr><td><code>HKEY_USERS\.DEFAULT</code></td><td>Default, Default.log, Default.sav</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-01。なお R-11（トラブルシューティング文書）では <code>HKEY_CURRENT_CONFIG</code> の支援ファイルとして「System, System.alt, System.log, System.sav, <strong>Ntuser.dat, Ntuser.dat.log</strong>」が挙げられており、R-01 と記載が一致しない。<strong>2 つの公式文書の間に差異がある</strong>点に留意が必要である。</p>
+
+<h3>4.3 ファイル拡張子の意味</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:120px">拡張子</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><strong>（なし）</strong></td><td>ハイブ データの完全なコピー</td></tr>
+<tr><td><code>.alt</code></td><td>重要な <code>HKEY_LOCAL_MACHINE\System</code> ハイブのバックアップ コピー。<strong><code>.alt</code> ファイルを持つのは System キーのみ</strong></td></tr>
+<tr><td><code>.log</code></td><td>ハイブ内のキーと値エントリへの<strong>変更のトランザクション ログ</strong></td></tr>
+<tr><td><code>.sav</code></td><td>ハイブのバックアップ コピー。Windows Server 2003／XP／2000 では、セットアップのテキスト モード段階の終了時点のハイブ ファイルのコピー。グラフィックス モード段階が失敗した場合、<code>.sav</code> ファイルからハイブ データを復元する</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-01。</p>
+
+<h3>4.4 本機で観測した hivelist</h3>
+<p><code>HKLM\SYSTEM\CurrentControlSet\Control\hivelist</code> は、<strong>読み込まれているすべてのハイブとそのバッキング ファイルの対応</strong>を保持する。本機での観測値は次のとおり。<span class="tag meas">実機確認</span></p>
+
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:400px">内部パス（値の名前）</th><th>バッキング ファイル（値のデータ）</th></tr></thead>
+<tbody>
+<tr><td class="k">\REGISTRY\MACHINE\HARDWARE</td><td><strong>（空）</strong>＝揮発性。ファイルによる裏付けを持たず、起動のたびに構築される</td></tr>
+<tr><td class="k">\REGISTRY\MACHINE\SOFTWARE</td><td>\Device\HarddiskVolume3\Windows\System32\config\SOFTWARE</td></tr>
+<tr><td class="k">\REGISTRY\MACHINE\SYSTEM</td><td>\Device\HarddiskVolume3\Windows\System32\config\SYSTEM</td></tr>
+<tr><td class="k">\REGISTRY\MACHINE\SECURITY</td><td>\Device\HarddiskVolume3\Windows\System32\config\SECURITY</td></tr>
+<tr><td class="k">\REGISTRY\MACHINE\SAM</td><td>\Device\HarddiskVolume3\Windows\System32\config\SAM</td></tr>
+<tr><td class="k">\REGISTRY\USER\.DEFAULT</td><td>\Device\HarddiskVolume3\Windows\System32\config\DEFAULT</td></tr>
+<tr><td class="k">\REGISTRY\USER\S-1-5-19</td><td>\Device\HarddiskVolume3\Windows\ServiceProfiles\<strong>LocalService</strong>\NTUSER.DAT</td></tr>
+<tr><td class="k">\REGISTRY\USER\S-1-5-20</td><td>\Device\HarddiskVolume3\Windows\ServiceProfiles\<strong>NetworkService</strong>\NTUSER.DAT</td></tr>
+<tr><td class="k">\REGISTRY\MACHINE\WindowsAppLockerCache</td><td>\Device\HarddiskVolume3\Windows\System32\<strong>AppLocker\AppCache.dat</strong></td></tr>
+<tr><td class="k">\REGISTRY\USER\S-1-5-80-…（サービス SID）</td><td>各サービス プロファイルの NTUSER.DAT</td></tr>
+<tr><td class="k">\REGISTRY\USER\S-1-5-80-…_Classes</td><td>各サービス プロファイルの <strong>AppData\Local\Microsoft\Windows\UsrClass.dat</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+<p><strong>hivelist から読み取れること。</strong></p>
+<ul>
+<li><code>\REGISTRY\MACHINE\HARDWARE</code> のバッキング ファイルが空であることは、<strong>HARDWARE ハイブが揮発性（volatile）で、起動のたびにハードウェア検出結果から再構築される</strong>ことを示す。<span class="tag est">解釈は推測</span></li>
+<li><code>S-1-5-19</code> が LocalService、<code>S-1-5-20</code> が NetworkService に対応することが、ファイル パスから確認できる</li>
+<li><strong>AppLocker のキャッシュが独立したハイブとして読み込まれている</strong>（<code>WindowsAppLockerCache</code> → <code>AppCache.dat</code>）。これは公式文書に記載のない観測事実である</li>
+<li>ユーザー クラス（<code>_Classes</code>）が別ファイル <code>UsrClass.dat</code> として分離されている</li>
+</ul>
+</div>
+
+<h2 id="r5"><span class="num">5.</span>ファイル形式（standard／latest）と拡張子</h2>
+
+<h3>5.1 2 つのファイル形式</h3>
+<p>レジストリ ファイルには <strong>standard（標準）</strong>と <strong>latest（最新）</strong>の 2 つの形式がある。R-01／R-10</p>
+<ul>
+<li><strong>standard 形式</strong>：Windows 2000 がサポートする唯一の形式。後方互換性のため、それ以降の Windows でもサポートされる。<code>RegSaveKey</code> は standard 形式でファイルを作成する</li>
+<li><strong>latest 形式</strong>：Windows XP 以降でサポート。<strong>この形式で作成したレジストリ ファイルは Windows 2000 では読み込めない</strong></li>
+<li><code>RegSaveKeyEx</code> は <code>REG_STANDARD_FORMAT</code> または <code>REG_LATEST_FORMAT</code> を指定して、どちらの形式でも保存できる。<strong>したがって standard 形式のファイルを latest 形式に変換する用途にも使える</strong> R-10</li>
+</ul>
+
+<h3>5.2 latest 形式をサポートする Windows でも standard 形式のままのハイブ</h3>
+<p>公式文書は「latest 形式をサポートする Windows のバージョンでも、<strong>次のハイブは引き続き standard 形式を使用する</strong>」と明記している。R-01</p>
+<ul>
+<li><code>HKEY_CURRENT_USER</code></li>
+<li><code>HKEY_LOCAL_MACHINE\SAM</code></li>
+<li><code>HKEY_LOCAL_MACHINE\Security</code></li>
+<li><code>HKEY_USERS\.DEFAULT</code></li>
+</ul>
+<p>それ以外のすべてのハイブは latest 形式を使用する。R-01</p>
+
+<div class="note">
+<p><strong>この仕様が意味すること。</strong>値のサイズ上限は形式によって異なる（第7章）。latest 形式では「利用可能なメモリ」、standard 形式では「1 MB」である。上記 4 つのハイブ（<strong>HKCU を含む</strong>）は standard 形式であるため、<strong>HKCU 配下の値には 1 MB の上限が適用される</strong>と読める。<span class="tag est">この帰結は推測</span>：Microsoft がこの 2 つの記述を明示的に結び付けて説明している文書は本調査では確認できなかった。</p>
+</div>
+
+<h3>5.3 ファイルの保存と読み込み</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:200px">API</th><th>動作</th></tr></thead>
+<tbody>
+<tr><td><code>RegSaveKey</code></td><td>キーとそのサブキー・値をレジストリ ファイルに保存する。<strong>standard 形式</strong>で作成する</td></tr>
+<tr><td><code>RegSaveKeyEx</code></td><td>同上。<code>REG_STANDARD_FORMAT</code>／<code>REG_LATEST_FORMAT</code> を指定できる</td></tr>
+<tr><td><code>RegLoadKey</code></td><td>指定ファイルから <code>HKEY_USERS</code> または <code>HKEY_LOCAL_MACHINE</code> 配下の指定サブキーにデータを読み込む。<strong>サブキーが存在しない場合は作成する。</strong>呼び出し後は <code>RegUnLoadKey</code> で元の状態に戻せる</td></tr>
+<tr><td><code>RegReplaceKey</code></td><td>キーとそのすべてのサブキー・値を、指定ファイルのデータで置き換える。<strong>新しいデータは次回システム起動時に有効になる</strong></td></tr>
+<tr><td><code>RegRestoreKey</code></td><td>指定ファイルから指定キーにデータを読み込む。<strong>指定キー以下のサブキーと値を、ファイル内のトップレベル キー以下のもので置き換える</strong></td></tr>
+<tr><td><code>RegConnectRegistry</code></td><td>別のコンピューターの定義済みレジストリ ハンドルへの接続を確立する。<strong>適切なアクセス許可が必要</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-10。<code>RegSaveKey</code>／<code>RegSaveKeyEx</code> はファイルを<strong>アーカイブ属性付き</strong>で作成する。ローカル キーの場合はプロセスの現在のディレクトリに、<strong>リモート キーの場合は <code>%systemroot%\system32</code> ディレクトリ</strong>に作成される。R-10</p>
+
+<h2 id="r6"><span class="num">6.</span>値の型</h2>
+
+<h3>6.1 winnt.h で定義される値の型</h3>
+<p>レジストリ値は複数の形式でデータを格納できる。<code>RegSetValueEx</code> で格納する際に型を指定し、<code>RegQueryValueEx</code> で取得する際にはこの型でデータの種類が示される。R-03</p>
+
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:230px">値の型</th><th style="width:140px">regedit での表示</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><code>REG_BINARY</code></td><td>バイナリ値</td><td>任意の形式のバイナリ データ。R-11 では「生のバイナリ データ。ほとんどのハードウェア コンポーネント情報がバイナリ データとして格納され、レジストリ エディターでは 16 進形式で表示される」</td></tr>
+<tr><td><code>REG_DWORD</code></td><td>DWORD (32 ビット) 値</td><td>32 ビットの数値。R-11 では「4 バイト長（32 ビット整数）の数値で表されるデータ。デバイス ドライバーとサービスの多くのパラメーターがこの型で、2 進・16 進・10 進形式で表示される」</td></tr>
+<tr><td><code>REG_DWORD_LITTLE_ENDIAN</code></td><td>—</td><td>リトル エンディアン形式の 32 ビット数値。<strong>Windows はリトル エンディアン アーキテクチャ向けに設計されているため、Windows ヘッダー ファイルでは <code>REG_DWORD</code> として定義されている</strong></td></tr>
+<tr><td><code>REG_DWORD_BIG_ENDIAN</code></td><td>—</td><td>ビッグ エンディアン形式の 32 ビット数値。一部の UNIX システムがビッグ エンディアン アーキテクチャをサポートする</td></tr>
+<tr><td><code>REG_EXPAND_SZ</code></td><td>展開可能な文字列値</td><td>環境変数への未展開の参照（例：<code>%PATH%</code>）を含む null 終端文字列。<strong>展開するには <code>ExpandEnvironmentStrings</code> 関数を使用する</strong></td></tr>
+<tr><td><code>REG_LINK</code></td><td>—</td><td><code>RegCreateKeyEx</code> を <code>REG_OPTION_CREATE_LINK</code> 付きで呼び出して作成された<strong>シンボリックリンクのターゲット パス</strong>を含む null 終端 Unicode 文字列</td></tr>
+<tr><td><code>REG_MULTI_SZ</code></td><td>複数行文字列値</td><td>null 終端文字列の並びで、<strong>空文字列で終端される</strong>。例：<code>String1\0String2\0String3\0LastString\0\0</code>。<strong>長さの計算に最後の終端文字を含める必要がある</strong></td></tr>
+<tr><td><code>REG_NONE</code></td><td>—</td><td>定義された値の型がない。R-11 では「レジストリ エディターでは 16 進形式のバイナリ値として表示される」</td></tr>
+<tr><td><code>REG_QWORD</code></td><td>QWORD (64 ビット) 値</td><td>64 ビットの数値。R-11 では「Windows 2000 で導入され、レジストリ エディターではバイナリ値として表示される」</td></tr>
+<tr><td><code>REG_QWORD_LITTLE_ENDIAN</code></td><td>—</td><td>リトル エンディアン形式の 64 ビット数値。<strong>Windows ヘッダー ファイルでは <code>REG_QWORD</code> として定義されている</strong></td></tr>
+<tr><td><code>REG_SZ</code></td><td>文字列値</td><td>null 終端文字列。Unicode または ANSI（呼び出す関数により決まる）</td></tr>
+<tr><td><code>REG_RESOURCE_LIST</code></td><td>バイナリ値</td><td>ハードウェア デバイス ドライバー、またはそれが制御する物理デバイスが使用する<strong>リソース一覧</strong>を格納する入れ子配列。システムが検出して <code>\ResourceMap</code> ツリーに書き込む R-11</td></tr>
+<tr><td><code>REG_RESOURCE_REQUIREMENTS_LIST</code></td><td>バイナリ値</td><td>デバイス ドライバー、またはそれが制御する物理デバイスが<strong>使用しうるハードウェア リソースの候補一覧</strong>を格納する入れ子配列。システムはこの一覧のサブセットを <code>\ResourceMap</code> ツリーに書き込む R-11</td></tr>
+<tr><td><code>REG_FULL_RESOURCE_DESCRIPTOR</code></td><td>バイナリ値</td><td>物理ハードウェア デバイスが使用する<strong>リソース一覧</strong>を格納する入れ子配列。システムが検出して <code>\HardwareDescription</code> ツリーに書き込む R-11</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>6.2 文字列値の扱いに関する注意</h3>
+<p>公式文書は次の点を明記している。R-03</p>
+<ul>
+<li><code>REG_SZ</code>／<code>REG_MULTI_SZ</code>／<code>REG_EXPAND_SZ</code> のデータは、<strong>適切な終端 null 文字とともに格納されているとは限らない</strong>。読み取り時には、使用前に文字列が正しく終端されていることを確認しなければならない。さもなければバッファーを上書きする可能性がある</li>
+<li><strong><code>REG_MULTI_SZ</code> 文字列は終端 null 文字を 2 つ持つべきである</strong></li>
+<li>書き込み時には終端 null を含む長さを指定する必要がある。<strong><code>strlen</code> は終端 null を数えないため、<code>strlen(string) + 1</code> とする</strong></li>
+<li><code>REG_MULTI_SZ</code> は長さ 0 の文字列で終わるため、<strong>並びの中に長さ 0 の文字列を含めることはできない</strong>。空の並びは <code>\0</code> と定義される</li>
+</ul>
+
+<h3>6.3 本機で観測した型の分布</h3>
+<p><code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion</code> の 32 個の値について型を列挙した結果、<strong>String（REG_SZ）21 個、DWord 6 個、Binary 2 個、QWord 1 個</strong>という分布であった（<code>SystemRoot</code> ほか）。<code>InstallTime</code> が <code>REG_QWORD</code>、<code>InstallDate</code> が <code>REG_DWORD</code> である点など、<strong>同種の情報でも型が異なる例</strong>が観測できる。<span class="tag meas">実機確認</span></p>
+<p>また <code>HKLM\SYSTEM\CurrentControlSet\Control</code> の <code>EarlyStartServices</code>／<code>PreshutdownOrder</code> は <code>REG_MULTI_SZ</code>、<code>HKLM\SYSTEM\Setup</code> の <code>CloneTag</code>／<code>UPGOldOsPieces</code> も <code>REG_MULTI_SZ</code> であった。<span class="tag meas">実機確認</span></p>
+
+<h2 id="r7"><span class="num">7.</span>サイズ上限と格納上限</h2>
+
+<h3>7.1 レジストリ要素のサイズ上限</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:150px">レジストリ要素</th><th>サイズ上限</th></tr></thead>
+<tbody>
+<tr><td><strong>キー名</strong></td><td><strong>255 文字。</strong>キー名には、<code>HKEY_LOCAL_MACHINE</code> などのベース キーから始まる<strong>レジストリ内の絶対パスが含まれる</strong></td></tr>
+<tr><td><strong>値の名前</strong></td><td><strong>16,383 文字。</strong>Windows 2000 では 260 ANSI 文字または 16,383 Unicode 文字</td></tr>
+<tr><td><strong>値</strong></td><td><strong>利用可能なメモリ（latest 形式）／1 MB（standard 形式）</strong></td></tr>
+<tr><td><strong>ツリー</strong></td><td><strong>512 階層の深さ。</strong>1 回のレジストリ API 呼び出しで作成できるのは <strong>32 階層</strong>まで</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-04。</p>
+
+<div class="warn">
+<p><strong>キー名 255 文字は「絶対パス全体」。</strong>公式文書は「キー名にはレジストリ内のキーの絶対パスが含まれ、常にベース キー（例：<code>HKEY_LOCAL_MACHINE</code>）から始まる」と明記している。<strong>個々のキー名の断片が 255 文字までという意味ではない。</strong>深い階層に長い名前のキーを作る設計では、この制限に早く到達する。R-04</p>
+</div>
+
+<h3>7.2 1 キーあたりの値の合計サイズ</h3>
+<div class="warn">
+<p><strong>1 つのキーが持つすべての値の合計サイズには 64K の制限がある。</strong>R-11 は「There is a 64K limit for the total size of all values of a key.」と明記している。R-04（API リファレンス）にはこの記載がなく、<strong>2 つの公式文書で扱いが異なる</strong>。多数の値を 1 つのキーにまとめる設計では、この制限を考慮する必要がある。</p>
+</div>
+
+<h3>7.3 値のサイズに関するガイドライン</h3>
+<ul>
+<li><strong>2,048 バイトを超える長い値はファイルに格納し、そのファイルの場所をレジストリに格納すべきである。</strong>これによりレジストリが効率的に動作する R-04</li>
+<li>ファイルの場所は値の名前にも値のデータにもできる。文字列中の各バックスラッシュは、エスケープ文字としてもう 1 つのバックスラッシュを前置する必要がある（例：<code>"C:\\mydir\\myfile"</code>）R-04</li>
+<li>ファイルの場所をキー名にすることもできるが、<strong>255 文字の制限内であり、かつキー名に使用できないバックスラッシュを含まない場合に限る</strong> R-04</li>
+<li>一般に、<strong>1〜2 KB を超えるデータはファイルとして格納し、レジストリのキーで参照すべき</strong>である。大きなデータをレジストリに重複して持たせず、ファイルとして保存して参照する。<strong>実行可能なバイナリ コードをレジストリに格納してはならない</strong> R-05</li>
+<li>値エントリはキーよりもはるかに少ないレジストリ領域しか使わない。領域を節約するには、類似データを構造体にまとめて 1 つの値として格納すべきである R-05</li>
+</ul>
+
+<h3>7.4 ハイブのサイズ上限</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:280px">対象</th><th>上限</th></tr></thead>
+<tbody>
+<tr><td>レジストリ ハイブの最大サイズ（System ハイブを除く）</td><td><strong>2 GB</strong></td></tr>
+<tr><td>System ハイブの最大サイズ（x86）</td><td><strong>物理メモリの 50%、最大 400 MB</strong></td></tr>
+<tr><td>System ハイブの最大サイズ（<strong>x64</strong>）</td><td><strong>物理メモリの 50%、最大 1.5 GB</strong></td></tr>
+<tr><td>System ハイブの最大サイズ（Itanium）</td><td>物理メモリの 50%、最大 1 GB</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-05。また「<strong>レジストリ ファイルのビューはページ プール メモリにマップされる</strong>」と明記されている（Windows Server 2008 32 ビット／Vista SP1 32 ビット以前はコンピューターのキャッシュ アドレス空間にマップされ、レジストリ データのサイズにかかわらず 4 MB を超えて課金されなかった）。R-05</p>
+
+<h3>7.5 RegistrySizeLimit（Windows 2000 の仕様）</h3>
+<p><code>RegistrySizeLimit</code> は、すべてのアプリケーションのレジストリ データが消費できるページ プールの最大量を定める値で、<code>HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control</code> に置かれる。既定はページ プールの 25%（ページ プール既定 32 MB のため 8 MB）で、最小 4 MB、最大は <code>PagedPoolSize</code> の約 80% に強制される。R-05</p>
+<div class="note">
+<p><strong>現行 Windows での位置づけ。</strong>R-05 はこの説明を「Windows 2000」の見出しの下に置いている。<strong>現行の Windows 11 で <code>RegistrySizeLimit</code> が同じ意味を持つかどうかは、本調査では確認できなかった。</strong>本機でも <code>RegistrySizeLimit</code> は設定されていない。<span class="tag est">推測</span>：現行 Windows ではハイブごとの 2 GB／System ハイブの物理メモリ比例上限が実効的な制限であり、<code>RegistrySizeLimit</code> は歴史的な値と考えられるが、公式に「廃止された」とする記載は確認できていない。</p>
+</div>
+
+<h2 id="r8"><span class="num">8.</span>アクセス権とセキュリティ</h2>
+
+<h3>8.1 セキュリティ記述子</h3>
+<p>Windows のセキュリティ モデルにより、レジストリ キーへのアクセスを制御できる。R-06</p>
+<ul>
+<li><code>RegCreateKeyEx</code> または <code>RegSetKeySecurity</code> でセキュリティ記述子を指定できる</li>
+<li><strong><code>NULL</code> を指定した場合、キーには既定のセキュリティ記述子が与えられる。既定のセキュリティ記述子の ACL は、<code>直接の親キー</code>から継承される</strong></li>
+<li>取得には <code>RegGetKeySecurity</code>、<code>GetNamedSecurityInfo</code>、<code>GetSecurityInfo</code> を使う</li>
+</ul>
+
+<h3>8.2 標準アクセス権</h3>
+<p>レジストリ キーで有効な標準アクセス権は <strong>DELETE、READ_CONTROL、WRITE_DAC、WRITE_OWNER</strong> である。<strong>レジストリ キーは SYNCHRONIZE 標準アクセス権をサポートしない。</strong>R-06</p>
+
+<h3>8.3 固有アクセス権</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:280px">値</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>KEY_ALL_ACCESS</code> (0xF003F)</td><td><code>STANDARD_RIGHTS_REQUIRED</code>、<code>KEY_QUERY_VALUE</code>、<code>KEY_SET_VALUE</code>、<code>KEY_CREATE_SUB_KEY</code>、<code>KEY_ENUMERATE_SUB_KEYS</code>、<code>KEY_NOTIFY</code>、<code>KEY_CREATE_LINK</code> の組み合わせ</td></tr>
+<tr><td><code>KEY_CREATE_LINK</code> (0x0020)</td><td><strong>システム用に予約されている</strong></td></tr>
+<tr><td><code>KEY_CREATE_SUB_KEY</code> (0x0004)</td><td>レジストリ キーのサブキーを作成するために必要</td></tr>
+<tr><td><code>KEY_ENUMERATE_SUB_KEYS</code> (0x0008)</td><td>レジストリ キーのサブキーを列挙するために必要</td></tr>
+<tr><td><code>KEY_EXECUTE</code> (0x20019)</td><td><code>KEY_READ</code> と等価</td></tr>
+<tr><td><code>KEY_NOTIFY</code> (0x0010)</td><td>レジストリ キーまたはそのサブキーの変更通知を要求するために必要</td></tr>
+<tr><td><code>KEY_QUERY_VALUE</code> (0x0001)</td><td>レジストリ キーの値を照会するために必要</td></tr>
+<tr><td><code>KEY_READ</code> (0x20019)</td><td><code>STANDARD_RIGHTS_READ</code>、<code>KEY_QUERY_VALUE</code>、<code>KEY_ENUMERATE_SUB_KEYS</code>、<code>KEY_NOTIFY</code> の組み合わせ</td></tr>
+<tr><td><code>KEY_SET_VALUE</code> (0x0002)</td><td>レジストリ値を作成・削除・設定するために必要</td></tr>
+<tr><td><code>KEY_WOW64_32KEY</code> (0x0200)</td><td>64 ビット Windows 上のアプリケーションが <strong>32 ビット レジストリ ビュー</strong>で動作すべきことを示す。32 ビット Windows では無視される。<strong>他のフラグと OR 演算で組み合わせる必要がある</strong></td></tr>
+<tr><td><code>KEY_WOW64_64KEY</code> (0x0100)</td><td>同じく <strong>64 ビット レジストリ ビュー</strong>で動作すべきことを示す</td></tr>
+<tr><td><code>KEY_WRITE</code> (0x20006)</td><td><code>STANDARD_RIGHTS_WRITE</code>、<code>KEY_SET_VALUE</code>、<code>KEY_CREATE_SUB_KEY</code> の組み合わせ</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-06。</p>
+
+<h3>8.4 アクセスできないキーへの対処</h3>
+<p><code>RegOpenKeyEx</code> 呼び出し時、システムは要求されたアクセス権をキーのセキュリティ記述子と照合する。適切なアクセス権がない場合、オープン操作は失敗する。<strong>管理者がキーへのアクセスを必要とする場合の解決策は、<code>SE_TAKE_OWNERSHIP_NAME</code> 特権を有効にして <code>WRITE_OWNER</code> アクセスでキーを開くこと</strong>である。R-06</p>
+<p>キーの SACL（システム アクセス制御リスト）を読み書きするには <code>ACCESS_SYSTEM_SECURITY</code> アクセス権を要求する。R-06</p>
+<p>現在のアクセス権を GUI で確認するには、レジストリ エディターで対象キーに移動し、<strong>［編集］メニュー →［アクセス許可］</strong>を選択する。R-06</p>
+
+<h2 id="r9"><span class="num">9.</span>WOW64 レジストリ リダイレクト</h2>
+
+<h3>9.1 リダイレクターの役割</h3>
+<p>レジストリ リダイレクターは、WOW64 上でレジストリの特定部分について<strong>32 ビット アプリケーションと 64 ビット アプリケーションに別々の論理ビューを提供する</strong>ことで両者を分離する。32 ビットと 64 ビットのレジストリ呼び出しをそれぞれの論理ビューに傍受し、対応する物理レジストリの位置にマップする。<strong>この処理はアプリケーションに対して透過的である。</strong>R-08</p>
+<p><strong>Windows 10 on ARM</strong> では、x86 アプリケーション用の 32 ビット論理ビューに加えて、<strong>32 ビット ARM アプリケーション用の別の論理ビュー</strong>が存在する。R-08</p>
+
+<h3>9.2 物理的な格納場所</h3>
+<ul>
+<li>リダイレクトされるキーは <strong><code>Wow6432Node</code></strong> 配下の物理的な位置にマップされる。例：<code>HKEY_LOCAL_MACHINE\Software</code> → <code>HKEY_LOCAL_MACHINE\Software\Wow6432Node</code></li>
+<li><strong>Windows 10 on ARM</strong>：リダイレクトされる 32 ビット ARM キーは <strong><code>WowAA32Node</code></strong> 配下にマップされる</li>
+<li>公式文書は「<strong>リダイレクトされるキーの物理的な位置はシステムによって予約されているものと見なすべきであり、アプリケーションはこの位置に直接アクセスすべきではない。この位置は変更される可能性がある</strong>」と明記している R-08</li>
+</ul>
+<p>本機では <code>HKLM\SOFTWARE\WOW6432Node</code> の存在を確認した。<span class="tag meas">実機確認</span></p>
+
+<h3>9.3 レジストリ リフレクションの廃止</h3>
+<div class="warn">
+<p><strong>レジストリ リフレクション（32／64 ビット ビュー間でキーと値を同期する仕組み）は、Windows 7 および Windows Server 2008 R2 以降で削除されている。</strong>R-08／R-09 現行の Windows では、リダイレクトされたキーは<strong>完全に独立した 2 つの物理コピー</strong>として存在し、一方への書き込みは他方に反映されない。Windows Vista／Server 2008 以前の動作を前提とした設計は成立しない。</p>
+</div>
+
+<h3>9.4 文字列の自動置換</h3>
+<p>WOW64 は、32 ビット アプリケーションが <code>REG_SZ</code> または <code>REG_EXPAND_SZ</code> のデータとして <code>%ProgramFiles%</code> または <code>%commonprogramfiles%</code> を書き込む操作を傍受し、<strong><code>%ProgramFiles(x86)%</code>／<code>%commonprogramfiles(x86)%</code> に置き換える</strong>。置換が行われるのは次のすべてを満たす場合に限られる。R-08</p>
+<ol>
+<li>文字列が <code>%ProgramFiles%</code> または <code>%commonprogramfiles%</code> で<strong>始まる</strong>こと。空白や <code>%</code> 以外の文字で始まる場合は置換されない</li>
+<li><strong>大文字小文字が完全に一致する</strong>こと。文字列比較は大文字小文字を区別する。例：<code>%CommonProgramFiles%</code> は置換されない</li>
+<li>文字列が <strong><code>MAX_PATH*2+15</code> 文字</strong>を超えないこと</li>
+<li>キーが <code>KEY_WOW64_64KEY</code> で開かれて<strong>いない</strong>こと（Windows 7／Server 2008 R2 以降でこのフラグが置換に影響するようになった）</li>
+</ol>
+<p>さらに、<code>system32</code> を含む <code>REG_SZ</code>／<code>REG_EXPAND_SZ</code> のキーは <strong><code>syswow64</code></strong> に置換される。文字列は <code>%windir%\system32</code> を指すか、その配下のパスで始まる必要がある。<strong>この比較は大文字小文字を区別せず、環境変数はパス照合の前に展開される</strong>（<code>%windir%\system32</code>、<code>%SystemRoot%\system32</code>、<code>C:\windows\system32</code> のいずれも置換される）。<strong>ただしこのパッチは、Windows 7 より前にリフレクトされていたキーにのみ適用される。</strong>R-08</p>
+
+<h2 id="r10"><span class="num">10.</span>リダイレクト対象キーと共有キーの一覧</h2>
+
+<h3>10.1 判定の原則</h3>
+<p>公式文書は「<strong>この表のキーのサブキーは、特に記載がない限り親キーの動作を継承する。キーがこの表に親を持たない場合、そのキーは共有（shared）である</strong>」と明記している。R-09</p>
+
+<h3>10.2 主要キーの扱い（Windows 7／Server 2008 R2 以降）</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:420px">キー</th><th style="width:130px">現行の扱い</th><th>Vista／Server 2008 以前</th></tr></thead>
+<tbody>
+<tr><td class="k">HKEY_LOCAL_MACHINE</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k"><strong>HKEY_LOCAL_MACHINE\SOFTWARE</strong></td><td><strong>リダイレクト</strong></td><td>リダイレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Classes</td><td>共有</td><td>リダイレクト＋リフレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Appid</td><td>共有</td><td>リダイレクト＋リフレクト（<code>DllSurrogate</code>／<code>DllSurrogateExecutable</code> が空文字列の場合はリフレクトされない）</td></tr>
+<tr><td class="k"><strong>HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID</strong></td><td><strong>リダイレクト</strong></td><td>リダイレクト＋リフレクト（InprocServer32／InprocHandler32 を指定しない CLSID のみ）</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Classes\DirectShow</td><td>リダイレクト</td><td>リダイレクト＋リフレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Classes\HCP</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k"><strong>HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Interface</strong></td><td><strong>リダイレクト</strong></td><td>リダイレクト＋リフレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Media Type</td><td>リダイレクト</td><td>リダイレクト＋リフレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Classes\MediaFoundation</td><td>リダイレクト</td><td>リダイレクト＋リフレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Clients</td><td>共有</td><td>リダイレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\COM3</td><td>共有</td><td>リダイレクト＋リフレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\EventSystem</td><td>共有</td><td>リダイレクト＋リフレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\OLE</td><td>共有</td><td>リダイレクト＋リフレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\RPC</td><td>共有</td><td>リダイレクト＋リフレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths</td><td>共有</td><td>リダイレクト</td></tr>
+<tr><td class="k"><strong>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Group Policy</strong></td><td><strong>共有</strong></td><td>共有</td></tr>
+<tr><td class="k"><strong>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies</strong></td><td><strong>共有</strong></td><td>共有</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Setup</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options</td><td>共有</td><td>リダイレクト</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Print</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Time Zones</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Console</td><td>共有</td><td>リダイレクト</td></tr>
+<tr><td class="k"><strong>HKEY_LOCAL_MACHINE\SOFTWARE\Policies</strong></td><td><strong>共有</strong></td><td>共有</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\RegisteredApplications</td><td>共有</td><td>共有（Vista で追加）</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\Calais\Current／Readers／Services</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\EnterpriseCertificates／SystemCertificates</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Driver Signing／Non-Driver Signing</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k">HKEY_CURRENT_USER</td><td>共有</td><td>共有</td></tr>
+<tr><td class="k"><strong>HKEY_CURRENT_USER\SOFTWARE</strong></td><td><strong>共有</strong></td><td>共有</td></tr>
+<tr><td class="k">HKEY_CURRENT_USER\SOFTWARE\Classes</td><td>共有</td><td>リダイレクト＋リフレクト</td></tr>
+<tr><td class="k"><strong>HKEY_CURRENT_USER\SOFTWARE\Classes\CLSID</strong></td><td><strong>リダイレクト</strong></td><td>リダイレクト＋リフレクト</td></tr>
+<tr><td class="k">HKEY_CURRENT_USER\SOFTWARE\Classes\Interface／DirectShow／Media Type／MediaFoundation</td><td>リダイレクト</td><td>リダイレクト＋リフレクト</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-09（抜粋。全量は第IV編 W64 区分に収録）。</p>
+
+<div class="note">
+<p><strong>実務上の要点。</strong></p>
+<ul>
+<li><strong><code>HKEY_CURRENT_USER\SOFTWARE</code> は共有である。</strong>HKLM\SOFTWARE と異なり、HKCU\SOFTWARE 直下にはリダイレクトが発生しない。32 ビット アプリと 64 ビット アプリは同じ場所を読み書きする</li>
+<li><strong>ポリシー キー（<code>HKLM\SOFTWARE\Policies</code>、<code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies</code>、<code>Group Policy</code>）はすべて共有である。</strong>ポリシー設定が 32／64 ビットで分裂することはない</li>
+<li><code>HKLM\SOFTWARE\Classes</code> は現行では共有だが、<strong><code>CLSID</code>／<code>Interface</code>／<code>DirectShow</code>／<code>Media Type</code>／<code>MediaFoundation</code> はリダイレクトされる</strong>。COM コンポーネントの登録が 32／64 ビットで分かれるのはこのため</li>
+</ul>
+</div>
+
+<h3>10.3 WOW64 のシンボリックリンク</h3>
+<p>WOW64 は、<code>Wow6432Node</code> を含むハードコードされたレジストリ パスを使う既存アプリケーションとの互換性のためだけに、次のシンボリックリンクを定義している。<strong>新しいアプリケーションはレジストリ キー パスに <code>Wow6432Node</code> を使用すべきではない。</strong>R-09</p>
+<ul>
+<li><code>HKLM\SOFTWARE\Wow6432Node\Classes</code> → <code>HKLM\SOFTWARE\Classes\Wow6432Node</code></li>
+<li><code>HKLM\SOFTWARE\Classes\Wow6432Node\AppId</code> → <code>HKLM\SOFTWARE\Classes\AppId</code></li>
+<li><code>HKLM\SOFTWARE\Classes\Wow6432Node\PROTOCOLS</code> → <code>HKLM\SOFTWARE\Classes\PROTOCOLS</code></li>
+<li><code>HKLM\SOFTWARE\Classes\Wow6432Node\Typelib</code> → <code>HKLM\SOFTWARE\Classes\Typelib</code></li>
+</ul>
+<p>1 つ目のリンクのみ Vista／Server 2008／XP／Server 2003 にも存在し、<strong>残りの 3 つは Windows 7／Server 2008 R2 で追加された</strong>。R-09</p>
+
+<h3>10.4 HKCU と HKCR のリンク関係</h3>
+<p>公式文書は次の関係を明記している。R-09</p>
+<ul>
+<li><strong><code>HKEY_CURRENT_USER</code> は <code>HKEY_USERS\[SID]</code> へのシンボリックリンク</strong>（SID は現在のユーザーのセキュリティ ID）</li>
+<li><strong><code>HKEY_USERS\[SID]\SOFTWARE\Classes</code> は <code>HKEY_USERS\[SID]_Classes</code> へのシンボリックリンク</strong></li>
+<li><code>HKEY_CLASSES_ROOT</code> は <code>HKLM\SOFTWARE\Classes</code> と <code>HKCU\SOFTWARE\Classes</code> の<strong>マージ ビュー</strong>。これらのパス内でリダイレクトされるキーは、<code>HKEY_CLASSES_ROOT</code> でも事実上リダイレクトされる</li>
+</ul>
+<p>本機の HKU 列挙でも、各ユーザー SID に対応する <code>_Classes</code> キーが存在することを確認した。<span class="tag meas">実機確認</span></p>
+
+<h2 id="r11"><span class="num">11.</span>レジストリ仮想化（VirtualStore）</h2>
+
+<h3>11.1 定義と位置づけ</h3>
+<p>レジストリ仮想化は、<strong>グローバルな影響を持つレジストリ書き込み操作をユーザー別の場所へリダイレクトする</strong>アプリケーション互換性技術である。Windows Vista 以降でサポートされ、リダイレクトはアプリケーションに対して透過的である。R-07</p>
+<div class="warn">
+<p><strong>Microsoft は仮想化を「暫定的な互換性技術」と位置づけている。</strong>「この形式の仮想化は暫定的なアプリケーション互換性技術であり、<strong>Microsoft はより多くのアプリケーションが互換性を持つようになるにつれて、将来のバージョンの Windows オペレーティング システムからこれを削除する意向である</strong>。したがって、アプリケーションがレジストリ仮想化の動作に依存しないことが重要である。」R-07</p>
+</div>
+
+<h3>11.2 仮想ストアの場所</h3>
+<p><code>HKEY_LOCAL_MACHINE\Software</code> への操作は、ユーザーのプロファイル内の<strong>仮想ストア</strong>にリダイレクトされる。R-07</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:200px">元の場所</th><th>リダイレクト先</th></tr></thead>
+<tbody>
+<tr><td><code>HKEY_LOCAL_MACHINE\Software\<em>AppKey1</em></code></td><td><code>HKEY_USERS\&lt;User SID&gt;_Classes\VirtualStore\Machine\Software\<em>AppKey1</em></code></td></tr>
+</tbody>
+</table>
+</div>
+<p>本機では <code>HKCU:\Software\Classes\VirtualStore</code> が存在し、その配下に次の階層が観測された。<span class="tag meas">実機確認</span></p>
+<ul>
+<li><code>VirtualStore\MACHINE\SOFTWARE\WOW6432Node\LINE Corporation\LineCall</code></li>
+<li><code>VirtualStore\MACHINE\SOFTWARE\WOW6432Node\Microsoft\DirectDraw\MostRecentApplication</code></li>
+</ul>
+<p>いずれも <strong>32 ビット アプリケーション（<code>WOW6432Node</code> 配下）によるもの</strong>であり、仮想化が 32 ビット プロセス限定であるという公式仕様と整合する。</p>
+
+<h3>11.3 仮想化の 3 つの形態</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:180px">形態</th><th>動作</th></tr></thead>
+<tbody>
+<tr><td><strong>Open 仮想化</strong></td><td>呼び出し元がキーへの書き込みアクセス権を持たずにキーを開こうとした場合、<strong>その呼び出し元に許可される最大のアクセス権でキーが開かれる</strong>。<code>REG_KEY_DONT_SILENT_FAIL</code> が設定されている場合は操作が失敗し、キーは開かれない</td></tr>
+<tr><td><strong>Write 仮想化</strong></td><td>呼び出し元が書き込みアクセス権を持たずに値の書き込みやサブキーの作成を行った場合、<strong>その値は仮想ストアに書き込まれる</strong></td></tr>
+<tr><td><strong>Read 仮想化</strong></td><td>仮想化されたキーを読み取ると、レジストリは<strong>仮想ストアの値とグローバル ストアの値をマージしたビュー</strong>を返す。<strong>仮想値が存在する場合、グローバル値より優先される</strong>。仮想ストアから値を削除すると、以後はグローバル ストアの値が返される</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-07。</p>
+
+<h3>11.4 仮想化が有効な条件・無効な条件</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:130px">区分</th><th>条件</th></tr></thead>
+<tbody>
+<tr><td><strong>有効</strong></td><td>
+<ul style="margin:0">
+<li><strong>32 ビットの対話型プロセス</strong></li>
+<li><code>HKEY_LOCAL_MACHINE\Software</code> 配下のキー</li>
+<li><strong>管理者が書き込めるキー</strong>（管理者が書き込めないキーは、以前の Windows でも管理者として実行してさえ失敗していたため）</li>
+</ul>
+</td></tr>
+<tr><td><strong>無効</strong></td><td>
+<ul style="margin:0">
+<li><strong>64 ビット プロセス</strong></li>
+<li><strong>サービスなど、対話型でないプロセス</strong></li>
+<li><strong>ユーザーを偽装するプロセス</strong>（偽装中の操作は仮想化されない）</li>
+<li>ドライバーなどのカーネル モード プロセス</li>
+<li><strong>マニフェストに <code>requestedExecutionLevel</code> を指定しているプロセス</strong></li>
+<li><strong><code>HKLM\Software\Classes</code>、<code>HKLM\Software\Microsoft\Windows</code>、<code>HKLM\Software\Microsoft\Windows NT</code> のキーとサブキー</strong></li>
+</ul>
+</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-07。</p>
+
+<div class="warn">
+<p><strong>IPC としてレジストリを使う場合の落とし穴（公式文書が明記）。</strong>「サービス（または仮想化が有効でない他のプロセス）とアプリケーションの間でレジストリをプロセス間通信（IPC）の仕組みとして使用すると、キーが仮想化されている場合に正しく動作しない。たとえば、ウイルス対策サービスがアプリケーションによって設定された値に基づいて定義ファイルを更新する場合、<strong>サービスはグローバル ストアから読み取るがアプリケーションは仮想ストアに書き込むため、サービスは定義ファイルを決して更新しない</strong>。」R-07</p>
+</div>
+
+<h3>11.5 仮想化の制御フラグ</h3>
+<p>マニフェストの <code>requestedExecutionLevel</code> によるアプリケーション単位の制御に加えて、管理者は <code>HKEY_LOCAL_MACHINE\Software</code> 配下のキーについて<strong>キー単位</strong>で仮想化を有効・無効にできる。<code>Reg.exe</code> の <code>FLAGS</code> オプションを使う。R-07</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:250px">フラグ</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>REG_KEY_DONT_SILENT_FAIL</code></td><td><strong>Open 仮想化を無効にする。</strong>設定されている場合、仮想化が有効なキーでオープン操作が失敗しても、レジストリはキーの再オープンを試みない。クリアされている場合、レジストリは要求されたアクセスの代わりに <code>MAXIMUM_ALLOWED</code> アクセスでキーの再オープンを試みる</td></tr>
+<tr><td><code>REG_KEY_DONT_VIRTUALIZE</code></td><td><strong>Write 仮想化を無効にする。</strong>設定されている場合、呼び出し元が親キーへの十分なアクセス権を持たずにキー作成・値設定を行うと、レジストリは操作を失敗させる。クリアされている場合、レジストリは仮想ストアへの書き込みを試みる。<strong>呼び出し元は親キーに <code>KEY_READ</code> 権が必要</strong></td></tr>
+<tr><td><code>REG_KEY_RECURSE_FLAG</code></td><td>設定されている場合、レジストリ仮想化フラグが<strong>親キーから伝播する</strong>。クリアされている場合は伝播しない。<strong>このフラグの変更は、変更後に作成される新しい子孫キーにのみ影響する。既存の子孫キーのフラグを設定・クリアするものではない</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>確認コマンドの例（公式文書に掲載）：</p>
+<pre style="background:#f5f7fa;border:1px solid #d7dee7;padding:12px 14px;font-family:Consolas,monospace;font-size:12.5px;overflow-x:auto">C:\&gt;reg flags HKLM\Software\AppKey1 QUERY
+
+HKEY_LOCAL_MACHINE\Software\AppKey1
+
+        REG_KEY_DONT_VIRTUALIZE: CLEAR
+        REG_KEY_DONT_SILENT_FAIL: CLEAR
+        REG_KEY_RECURSE_FLAG: CLEAR
+
+The operation completed successfully.</pre>
+
+<h3>11.6 仮想化の監査</h3>
+<p>「<strong>仮想化されているキーで監査が有効になっている場合は常に、通常の監査イベントに加えて、そのキーが仮想化されていることを示す新しい仮想化監査イベントが生成される。</strong>管理者はこの情報を使ってシステム上の仮想化の状態を監視できる。」R-07</p>
+
+<h2 id="r12"><span class="num">12.</span>シンボリックリンク</h2>
+
+<h3>12.1 公式文書で確認できる事項</h3>
+<p>レジストリ シンボリックリンクについて、Microsoft の公式リファレンスから確認できるのは次の範囲である。</p>
+<ul>
+<li><code>REG_LINK</code> は「<code>RegCreateKeyEx</code> 関数を <strong><code>REG_OPTION_CREATE_LINK</code></strong> 付きで呼び出して作成されたシンボリックリンクの<strong>ターゲット パス</strong>を含む null 終端 Unicode 文字列」である R-03</li>
+<li>R-11 は <code>REG_LINK</code> を「シンボリックリンクを指定する Unicode 文字列」と説明する</li>
+<li>WOW64 は互換性のために 4 つのシンボリックリンクを定義している（第10.3節）R-09</li>
+<li><code>HKEY_CURRENT_USER</code> は <code>HKEY_USERS\[SID]</code> へのシンボリックリンク、<code>HKEY_USERS\[SID]\SOFTWARE\Classes</code> は <code>HKEY_USERS\[SID]_Classes</code> へのシンボリックリンクである R-09</li>
+<li><code>HKEY_CURRENT_CONFIG</code> は <code>HKLM\System\CurrentControlSet\Hardware Profiles\Current</code> の<strong>エイリアス</strong>である R-02</li>
+</ul>
+
+<h3>12.2 公式文書で確認できなかった事項</h3>
+<div class="warn">
+<p><strong>次の事項は、本調査では Microsoft 公式文書上の原文を確認できなかった。</strong>いずれも <span class="tag est">推測</span> として扱い、実装の根拠には使用しないこと。</p>
+<ol>
+<li><strong>リンクのターゲットが <code>SymbolicLinkValue</code> という名前の <code>REG_LINK</code> 値として保存されること。</strong>R-03 は「<code>REG_LINK</code> はターゲット パスを含む文字列である」とのみ述べ、値の名前には言及していない</li>
+<li><strong>ターゲット パスが <code>\Registry\</code> で始まる絶対パスでなければならないこと</strong></li>
+<li><strong>リンクが同一ハイブ内を指さなければならないという制限。</strong>この制限は MS10-020 によって、信頼されないハイブ（現在のユーザーのハイブなど）から信頼されるシステム ハイブへのリンク作成を防ぐために導入されたとされる</li>
+<li><strong>揮発性（volatile）のリンクと非揮発性のリンクの扱いの違い</strong></li>
+<li><strong><code>regedit.exe</code> がシンボリックリンクをどう表示するか</strong>（リンク先の内容をそのまま表示するのか、リンクであることを示すのか）</li>
+</ol>
+<p>これらは第三者の技術記事・セキュリティ研究で広く述べられている事項だが、<strong>Microsoft が統合的に解説した公式ページを本調査では特定できなかった</strong>。R-21</p>
+</div>
+
+<h3>12.3 実務上の注意</h3>
+<p>シンボリックリンクは <code>regedit.exe</code> 上では通常のキーと区別しにくい。そのため、次の 2 点に注意が必要である。<span class="tag est">推測（実機での挙動観察と公式のリンク定義からの整理）</span></p>
+<ul>
+<li><code>HKCU</code> 配下を編集したつもりが、実体は <code>HKU\&lt;SID&gt;</code> を編集している（第10.4節のとおり HKCU 自体がリンクであるため）</li>
+<li><code>HKCU\Software\Classes</code> を編集したつもりが、実体は <code>HKU\&lt;SID&gt;_Classes</code>（バッキング ファイルは <code>UsrClass.dat</code>）を編集している</li>
+</ul>
+<p>本機の hivelist で <code>_Classes</code> が独立したハイブとして <code>UsrClass.dat</code> に裏付けられていることを確認しており、この 2 点目は実機で裏が取れている。<span class="tag meas">実機確認</span></p>
+
+<h2 id="r13"><span class="num">13.</span>HKEY_LOCAL_MACHINE\SYSTEM の構造</h2>
+
+<h3>13.1 本機で観測した SYSTEM 直下のサブキー</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:210px">サブキー</th><th>内容（本書による整理）</th><th style="width:76px">確度</th></tr></thead>
+<tbody>
+<tr><td><code>ControlSet001</code></td><td>実体としてのコントロール セット。番号付きで複数存在しうる</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>CurrentControlSet</code></td><td><code>Select\Current</code> が指す <code>ControlSetNNN</code> へのリンク。<strong>実行中のシステムが参照する構成</strong></td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>Select</code></td><td>どのコントロール セットが現在／既定／失敗／最後に正常かを保持（第14章）</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>Setup</code></td><td>セットアップの状態、アップグレード情報、Sysprep 関連</td><td><span class="tag meas">実機</span></td></tr>
+<tr><td><code>MountedDevices</code></td><td>マウント済みボリュームとドライブ文字の対応</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>DriverDatabase</code></td><td>ドライバー ストアのデータベース</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>HardwareConfig</code></td><td>ハードウェア構成 ID ごとの情報</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>WPA</code></td><td>Windows Product Activation 関連</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>WaaS</code></td><td>Windows as a Service（更新）関連</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>ActivationBroker</code>／<code>Input</code>／<code>Keyboard Layout</code>／<code>Maps</code>／<code>ResourceManager</code>／<code>ResourcePolicyStore</code>／<code>Software</code>／<code>State</code></td><td>いずれも公式の体系的な説明を確認できなかった</td><td><span class="tag est">推測</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>本機では <code>ControlSet001</code> のみが存在した（<code>ControlSet002</code> は存在しない）。<span class="tag meas">実機確認</span></p>
+
+<h3>13.2 HKLM\SYSTEM\Setup の観測値</h3>
+<p>本機の <code>HKLM\SYSTEM\Setup</code> には次の値が存在した。展開・キッティングの状態判定に使われるものが多い。<span class="tag meas">実機確認</span></p>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:230px">値の名前</th><th style="width:120px">型</th><th>本機の値と読み取れること</th></tr></thead>
+<tbody>
+<tr><td><code>SystemSetupInProgress</code></td><td>REG_DWORD</td><td><code>0x0</code>＝セットアップ中でない</td></tr>
+<tr><td><code>OOBEInProgress</code></td><td>REG_DWORD</td><td><code>0x0</code>＝OOBE 実行中でない</td></tr>
+<tr><td><code>SetupType</code></td><td>REG_DWORD</td><td><code>0x0</code></td></tr>
+<tr><td><code>SetupPhase</code></td><td>REG_DWORD</td><td><code>0x0</code></td></tr>
+<tr><td><code>CmdLine</code></td><td>REG_SZ</td><td>空（セットアップ時に実行するコマンド）</td></tr>
+<tr><td><code>RespecializeCmdLine</code></td><td>REG_SZ</td><td><code>Sysprep\sysprep.exe /respecialize /quiet</code></td></tr>
+<tr><td><code>SystemPartition</code></td><td>REG_SZ</td><td><code>\Device\HarddiskVolume1</code></td></tr>
+<tr><td><code>CloneTag</code></td><td>REG_MULTI_SZ</td><td><code>Mon Apr 01 07:29:24 2024</code>＝<strong>イメージの複製（Sysprep）時刻</strong>と考えられる <span class="tag est">解釈は推測</span></td></tr>
+<tr><td><code>Upgrade</code></td><td>REG_DWORD</td><td><code>0x0</code></td></tr>
+<tr><td><code>RollbackActive</code></td><td>REG_DWORD</td><td><code>0x0</code></td></tr>
+<tr><td><code>UninstallSourceVersion</code></td><td>REG_SZ</td><td><code>10.0.26200</code>＝<strong>26H2 に更新する前のバージョンが 25H2 であったこと</strong>を示す</td></tr>
+<tr><td><code>UninstallSourceGUID</code></td><td>REG_SZ</td><td><code>{6AEFB5AF-17D1-1223-8988-DFEA435AD59F}</code></td></tr>
+<tr><td><code>UPGOldOsPieces</code></td><td>REG_MULTI_SZ</td><td><code>WINDOWS</code>, <code>Program Files</code>, <code>Program Files (x86)</code>, <code>Users</code>, <code>ProgramData</code>, <code>inetpub</code>, <code>SkyDriveTemp</code>, <code>$WinREAgent</code>＝<strong>Windows.old に退避される対象</strong>と考えられる <span class="tag est">解釈は推測</span></td></tr>
+<tr><td><code>RemoveWindowsOld</code></td><td>REG_DWORD</td><td><code>0x0</code></td></tr>
+<tr><td><code>WorkingDirectory</code></td><td>REG_SZ</td><td><code>C:\WINDOWS\Panther</code></td></tr>
+<tr><td><code>HypervisorLaunchTypeReflect</code></td><td>REG_DWORD</td><td><code>0x1</code></td></tr>
+<tr><td><code>LastMigrationScope</code></td><td>REG_DWORD</td><td><code>0x5</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="r14"><span class="num">14.</span>ControlSet と Select キー</h2>
+
+<h3>14.1 Select キーの値</h3>
+<p><code>HKLM\SYSTEM\Select</code> は、どの <code>ControlSetNNN</code> がどの役割を持つかを示す 4 つの DWORD を持つ。本機の観測値は次のとおり。<span class="tag meas">実機確認</span></p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:180px">値の名前</th><th style="width:100px">本機の値</th><th>意味</th><th style="width:76px">確度</th></tr></thead>
+<tbody>
+<tr><td><code>Current</code></td><td><code>0x1</code></td><td>現在使用中のコントロール セット番号。<code>CurrentControlSet</code> はこの番号の <code>ControlSetNNN</code> を指す</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>Default</code></td><td><code>0x1</code></td><td>次回起動時に既定で使用されるコントロール セット番号</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>Failed</code></td><td><code>0x0</code></td><td>起動に失敗したコントロール セット番号（0＝なし）</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>LastKnownGood</code></td><td><code>0x1</code></td><td>「前回正常起動時の構成」として使用されるコントロール セット番号</td><td><span class="tag est">推測</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+<p><strong>Select キーの 4 値の意味は公式に文書化されていない。</strong>本調査では、これら 4 つの値の定義を記載した Microsoft の現行ページを特定できなかった。上表の「意味」欄は、値の名前・観測値・Windows の LastKnownGood 機能に関する一般的な動作からの<strong>推測</strong>である。設計の根拠には使わないこと。</p>
+<p><strong>検証方法</strong>：テスト機で <code>ControlSet002</code> が生成される状況（ドライバー障害後の LastKnownGood 起動など）を作り、<code>Select</code> 配下の値の変化を観測する。</p>
+</div>
+
+<h3>14.2 CurrentControlSet の位置づけ</h3>
+<p><code>CurrentControlSet</code> は実体を持たず、<code>Select\Current</code> が指す <code>ControlSetNNN</code> を参照する。<strong>本機では <code>ControlSet001</code> が存在し、<code>Select\Current = 1</code> であったため、<code>CurrentControlSet</code> は <code>ControlSet001</code> を指している。</strong><span class="tag meas">実機確認</span></p>
+<p>実務上の意味は次のとおり。<span class="tag est">推測</span></p>
+<ul>
+<li>稼働中のシステムを変更する場合は <code>CurrentControlSet</code> を編集する</li>
+<li>オフラインのハイブ（回復環境など）をマウントして編集する場合、<code>CurrentControlSet</code> は存在しないため、<code>Select\Current</code> を読んで対応する <code>ControlSetNNN</code> を編集する必要がある</li>
+</ul>
+
+<h2 id="r15"><span class="num">15.</span>CurrentControlSet\Control の主要キー</h2>
+
+<h3>15.1 Control 直下の値（本機の観測）</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:230px">値の名前</th><th style="width:110px">型</th><th>本機の値</th></tr></thead>
+<tbody>
+<tr><td><code>SystemStartOptions</code></td><td>REG_SZ</td><td><code>FLIGHTSIGNING  NOEXECUTE=OPTIN  HYPERVISORLAUNCHTYPE=AUTO  FVEBOOT=2666496  NOVGA</code><br><strong><code>FLIGHTSIGNING</code> は Insider ビルドを示す</strong></td></tr>
+<tr><td><code>EarlyStartServices</code></td><td>REG_MULTI_SZ</td><td><code>RpcSs</code>, <code>Power</code>, <code>BrokerInfrastructure</code>, <code>SystemEventsBroker</code>, <code>DcomLaunch</code>, <code>RpcEpMapper</code>, <code>LSM</code>, <code>AppIdSvc</code></td></tr>
+<tr><td><code>PreshutdownOrder</code></td><td>REG_MULTI_SZ</td><td><code>DeviceInstall</code>, <code>UsoSvc</code>, <code>wuauserv</code>, <code>dosvc</code>, <code>gpsvc</code>, <code>trustedinstaller</code></td></tr>
+<tr><td><code>WaitToKillServiceTimeout</code></td><td>REG_SZ</td><td><code>5000</code>（ミリ秒）</td></tr>
+<tr><td><code>SvcHostSplitThresholdInKB</code></td><td>REG_DWORD</td><td><code>0x380000</code> ＝ 3,670,016 KB ＝ 約 3.5 GB。<strong>この値未満の物理メモリでは svchost が分割されない</strong>とされる <span class="tag est">解釈は推測</span></td></tr>
+<tr><td><code>BootDriverFlags</code></td><td>REG_DWORD</td><td><code>0x1c</code></td></tr>
+<tr><td><code>SystemBootDevice</code></td><td>REG_SZ</td><td><code>multi(0)disk(0)rdisk(0)partition(3)</code></td></tr>
+<tr><td><code>FirmwareBootDevice</code></td><td>REG_SZ</td><td><code>multi(0)disk(0)rdisk(0)partition(1)</code></td></tr>
+<tr><td><code>SystemBootDriveLetter</code></td><td>REG_DWORD</td><td><code>0x43</code> ＝ ASCII の <code>C</code></td></tr>
+<tr><td><code>LastBootSucceeded</code></td><td>REG_DWORD</td><td><code>0x1</code></td></tr>
+<tr><td><code>DirtyShutdownCount</code></td><td>REG_DWORD</td><td><code>0xe</code> ＝ 14（異常終了の累積回数と考えられる） <span class="tag est">解釈は推測</span></td></tr>
+<tr><td><code>CurrentUser</code></td><td>REG_SZ</td><td><code>USERNAME</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>すべて <span class="tag meas">実機確認</span>。<strong>これらの値の意味を体系的に説明した Microsoft の公式ページは確認できなかった</strong>ため、「本機の値」欄の解釈はいずれも推測である。</p>
+
+<h3>15.2 Control 配下の主要サブキー</h3>
+<p>本機では <code>Control</code> 直下に 100 を超えるサブキーが存在した。そのうち、本書の他章または公式文書で扱われているものを整理する。<span class="tag meas">実機確認（存在のみ）</span></p>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:230px">サブキー</th><th>本書での扱い・内容</th><th style="width:76px">確度</th></tr></thead>
+<tbody>
+<tr><td><code>Lsa</code></td><td>LSA の構成。<code>RunAsPPL</code>／<code>LsaCfgFlags</code>／<code>NoLMHash</code> ほか（第I編 16 章）</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>DeviceGuard</code></td><td>VBS／HVCI／Credential Guard の構成。<code>Scenarios</code> サブキーを持つ</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>SecureBoot\State</code></td><td><code>UEFISecureBootEnabled</code></td><td><span class="tag meas">実機</span></td></tr>
+<tr><td><code>BitLocker</code></td><td><code>PreventDeviceEncryption</code>（第I編 18.5）</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>Session Manager</code></td><td>起動時の処理、ヒープ、保護モード。<code>Memory Management</code> サブキーを持つ</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>Session Manager\Memory Management</code></td><td>メモリ管理。<code>HotPatchRestrictions</code>（第I編 13.2）、32 ビット向けの 5 つの制限キー（R-14）</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>Session Manager\Configuration Manager</code></td><td><code>EnablePeriodicBackup</code>（第25章）</td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td><code>FileSystem</code></td><td>NTFS の動作。<code>LongPathsEnabled</code>／<code>NtfsDisable8dot3NameCreation</code> ほか</td><td><span class="tag meas">実機</span></td></tr>
+<tr><td><code>CrashControl</code></td><td>クラッシュ ダンプの設定</td><td><span class="tag meas">実機</span></td></tr>
+<tr><td><code>hivelist</code></td><td>読み込み済みハイブとバッキング ファイルの対応（第4.4節）</td><td><span class="tag meas">実機</span></td></tr>
+<tr><td><code>ProductOptions</code></td><td><code>ProductType</code>＝<code>WinNT</code>（クライアント OS を示す）、<code>ProductPolicy</code>（大きなバイナリ）</td><td><span class="tag meas">実機</span></td></tr>
+<tr><td><code>Class</code>／<code>DeviceClasses</code>／<code>CoDeviceInstallers</code></td><td>デバイス クラスとインストーラー</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>ComputerName</code></td><td>コンピューター名（<code>ActiveComputerName</code> と <code>ComputerName</code> の 2 系統）</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>SafeBoot</code></td><td>セーフ モードで起動するサービス・ドライバーの一覧（<code>Minimal</code>／<code>Network</code>）</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>Print</code>／<code>Nls</code>／<code>Power</code>／<code>Cryptography</code>／<code>Network</code>／<code>Terminal Server</code> ほか多数</td><td>それぞれの機能領域の構成。公式の体系的説明は確認できなかった</td><td><span class="tag est">推測</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>15.3 Session Manager 直下の値（本機の観測）</h3>
+<p>本機の <code>Control\Session Manager</code> には次の 21 個の値が存在した。<span class="tag meas">実機確認</span></p>
+<p><code>AutoChkTimeout</code>, <code>BootExecute</code>, <code>BootShell</code>, <code>CriticalSectionTimeout</code>, <code>ExcludeFromKnownDlls</code>, <code>GlobalFlag</code>, <code>GlobalFlag2</code>, <code>HeapDeCommitFreeBlockThreshold</code>, <code>HeapDeCommitTotalFreeThreshold</code>, <code>HeapSegmentCommit</code>, <code>HeapSegmentReserve</code>, <code>InitConsoleFlags</code>, <code>NumberOfInitialSessions</code>, <code>ObjectDirectories</code>, <code>ProcessorControl</code>, <code>ProtectionMode</code>, <code>ResourceTimeoutCount</code>, <code>RunLevelExecute</code>, <code>RunLevelValidate</code>, <code>AutoChkSkipSystemPartition</code>, <code>SetupExecute</code></p>
+<p>このうち <code>ProtectionMode</code> は本機で <code>1</code> であった。<strong>これらの値の意味を体系的に説明した現行の公式ページは確認できなかった。</strong><span class="tag est">名称からの推測に留まる</span></p>
+
+<h3>15.4 32 ビット向けメモリ管理キー（公式）</h3>
+<p><code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management</code> 配下に<strong>明示的に作成する</strong>必要がある 5 つのキー。<strong>すべて <code>REG_DWORD</code> 型で、値域は 0 〜 2,048 MB、既定は 0（制限なし）。</strong>値は次のシステム VA 割り当て境界（PAE 有効時 2 MB、無効時 4 MB）に自動的に切り上げられる。R-14</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">キー</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><code>NonPagedPoolLimit</code></td><td>非ページ プールが使用できるシステム VA 空間の最大量。<strong>条件によってはこの上限をわずかに超える場合がある</strong></td></tr>
+<tr><td><code>PagedPoolLimit</code></td><td>ページ プールが使用できるシステム VA 空間の最大量</td></tr>
+<tr><td><code>SessionSpaceLimit</code></td><td>セッション空間の割り当てが使用できるシステム VA 空間の最大量</td></tr>
+<tr><td><code>SystemCacheLimit</code></td><td>システム キャッシュが使用できるシステム VA 空間の最大量。<strong>条件によってはこの上限をわずかに超える場合がある</strong></td></tr>
+<tr><td><code>SystemPtesLimit</code></td><td>I/O マッピングなど、システム PTE を消費するリソースが使用できるシステム VA 空間の最大量</td></tr>
+</tbody>
+</table>
+</div>
+<div class="warn">
+<p><strong>これらは 64 ビット システムでは効果がない。</strong>「64 ビット システムのシステム VA 空間は断片化による枯渇の対象にならないため、これらのキーは 64 ビット システムでは効果がない」と公式に明記されている。R-14 現行の Windows 11 はすべて 64 ビットであるため、<strong>実運用でこれらのキーを設定する意味はない。</strong></p>
+</div>
+
+<h2 id="r16"><span class="num">16.</span>CurrentControlSet\Services の構造と値</h2>
+
+<h3>16.1 位置づけ</h3>
+<p><code>HKLM\SYSTEM\CurrentControlSet\Services</code> ツリーは、<strong>システム上の各サービスに関する情報を格納する</strong>。各ドライバーは <code>HKLM\SYSTEM\CurrentControlSet\Services\<em>DriverName</em></code> という形式のキーを持つ。PnP マネージャーは、ドライバーの <code>DriverEntry</code> ルーチンを呼び出す際に、このパスを <code>RegistryPath</code> パラメーターで渡す。R-13</p>
+<p>本機では <strong>813 個</strong>のサービス／ドライバー キーが存在した。<span class="tag meas">実機確認</span></p>
+
+<h3>16.2 Start 値</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:120px">値</th><th style="width:140px">名称</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>0x0</code></td><td>Boot</td><td>ブート ローダーによって読み込まれる</td></tr>
+<tr><td><code>0x1</code></td><td>System</td><td>I/O サブシステムによって読み込まれる</td></tr>
+<tr><td><code>0x2</code></td><td>Automatic</td><td>システム起動時にサービス コントロール マネージャーによって自動的に読み込まれる</td></tr>
+<tr><td><code>0x3</code></td><td>Demand</td><td>デバイスに必要な場合、PnP によって自動的に読み込まれる</td></tr>
+<tr><td><code>0x4</code></td><td>Disabled</td><td><strong>サービスは無効で、読み込まれない</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-13。</p>
+
+<h3>16.3 Type 値</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:120px">値</th><th style="width:180px">名称</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>0x1</code></td><td>Kernel driver</td><td>デバイス ドライバー</td></tr>
+<tr><td><code>0x2</code></td><td>File system driver</td><td>ファイル システム ドライバー</td></tr>
+<tr><td><code>0x10</code>（10 進 16）</td><td>Win32 own process</td><td>独自のプロセスで実行される Win32 プログラム</td></tr>
+<tr><td><code>0x20</code>（10 進 32）</td><td>Win32 share process</td><td>他のサービスとプロセスを共有する Win32 プログラム</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-13。<strong>公式文書は「これらの値の組み合わせにできる」と明記している。</strong></p>
+
+<h3>16.4 ErrorControl 値</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:120px">値</th><th style="width:140px">名称</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>0x0</code></td><td>Ignore</td><td>エラーは無視され、起動が続行される</td></tr>
+<tr><td><code>0x1</code></td><td>Normal</td><td>エラーが記録され、メッセージ ボックスが表示される場合があるが、起動は続行される</td></tr>
+<tr><td><code>0x2</code></td><td>Severe</td><td>エラーが記録され、<strong>システムは「前回正常起動時の構成」で再起動される</strong></td></tr>
+<tr><td><code>0x3</code></td><td>Critical</td><td>エラーが記録され、システムは「前回正常起動時の構成」での再起動を試みる。<strong>これも失敗した場合、起動は失敗し、システムは停止する</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-13。</p>
+
+<h3>16.5 その他の共通値</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:180px">値の名前</th><th>意味</th><th style="width:76px">確度</th></tr></thead>
+<tbody>
+<tr><td><code>ImagePath</code></td><td>サービス バイナリへのパス。ドライバーの INF の <code>ServiceBinary</code> エントリから Windows が作成する</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>DisplayName</code></td><td>サービスのフレンドリ名</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>Description</code></td><td>サービスの説明</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>ObjectName</code></td><td>サービスが実行されるアカウント（<code>LocalSystem</code>、<code>NT AUTHORITY\NetworkService</code> など）</td><td><span class="tag meas">実機</span></td></tr>
+<tr><td><code>Group</code></td><td>サービスが属する読み込み順序グループ</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>DependOnService</code></td><td>依存するサービスの一覧（<code>REG_MULTI_SZ</code>）</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>Tag</code></td><td>グループ内での読み込み順序</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>DelayedAutoStart</code></td><td>遅延自動開始の指定</td><td><span class="tag est">推測</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>16.6 サブキー</h3>
+<ul>
+<li><strong><code>Parameters</code></strong>：ドライバー固有のデータを格納するキー。一部の種類のドライバーでは、システムが特定の値エントリを探す。INF の <code>AddReg</code> ディレクティブで値を追加できる。実行時にアクセスするには、WDM ドライバーは <code>IoOpenDriverRegistryKey</code> に <code>DriverRegKeyParameters</code> を指定し、WDF ドライバーは <code>WdfDriverOpenParametersRegistryKey</code> を使う R-13</li>
+<li><strong><code>Performance</code></strong>：任意のパフォーマンス監視の情報を指定するキー。ドライバーのパフォーマンス DLL の名前と、その DLL がエクスポートする特定の関数名を指定する R-13</li>
+</ul>
+
+<h3>16.7 本機で観測したサービス定義の例</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:110px">サービス</th><th style="width:70px">Type</th><th style="width:70px">Start</th><th style="width:100px">ErrorControl</th><th>ImagePath／ObjectName</th></tr></thead>
+<tbody>
+<tr><td><code>ACPI</code></td><td>1（カーネル）</td><td><strong>0（Boot）</strong></td><td><strong>3（Critical）</strong></td><td><code>System32\drivers\ACPI.sys</code></td></tr>
+<tr><td><code>disk</code></td><td>1（カーネル）</td><td><strong>0（Boot）</strong></td><td>1（Normal）</td><td><code>System32\drivers\disk.sys</code></td></tr>
+<tr><td><code>Winmgmt</code></td><td>32（共有プロセス）</td><td>2（Automatic）</td><td><strong>0（Ignore）</strong></td><td><code>svchost.exe -k netsvcs -p</code>／<code>localSystem</code></td></tr>
+<tr><td><code>Dnscache</code></td><td>16（独自プロセス）</td><td>2（Automatic）</td><td>1（Normal）</td><td><code>svchost.exe -k NetworkService -p</code>／<code>NT AUTHORITY\NetworkService</code></td></tr>
+<tr><td><code>wuauserv</code></td><td>32（共有プロセス）</td><td><strong>3（Demand）</strong></td><td>1（Normal）</td><td><code>svchost.exe -k netsvcs -p</code>／<code>LocalSystem</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>すべて <span class="tag meas">実機確認</span>。<strong><code>ACPI</code> のみ <code>ErrorControl=3（Critical）</code></strong> である点、<strong><code>Winmgmt</code>（WMI）が <code>ErrorControl=0（Ignore）</code></strong> である点、<strong>Windows Update（<code>wuauserv</code>）が <code>Start=3（Demand）</code></strong> である点が観測できる。</p>
+
+<div class="note">
+<p><strong><code>Dnscache</code> の <code>Type=16</code> について。</strong><code>Type=16</code>（<code>0x10</code>、Win32 own process）でありながら <code>ImagePath</code> が <code>svchost.exe -k NetworkService -p</code> である。公式文書の定義では「独自のプロセスで実行される Win32 プログラム」だが、実際には svchost の分離により単独プロセスとして動作する構成と考えられる。<span class="tag est">解釈は推測</span></p>
+</div>
+
+<h2 id="r17"><span class="num">17.</span>HKEY_LOCAL_MACHINE\SOFTWARE の構造</h2>
+
+<h3>17.1 主要な階層</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:330px">キー</th><th>内容</th><th style="width:76px">確度</th></tr></thead>
+<tbody>
+<tr><td class="k">HKLM\SOFTWARE\Classes</td><td>ファイルの関連付け、COM クラス登録。<code>HKEY_CLASSES_ROOT</code> のマージ元（コンピューター全体の既定）</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion</td><td>Windows シェル・機能の構成。<strong>本機では 173 個のサブキー</strong></td><td><span class="tag meas">実機</span></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion</td><td>OS バージョン情報、Winlogon、ProfileList、IFEO、Fonts など（第18章）</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Policies</td><td><strong>グループ ポリシーによるコンピューター ポリシー</strong>（第19章）。WOW64 では<strong>共有</strong></td><td><span class="tag fact">公式</span></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies</td><td>レガシなポリシー配置。WOW64 では<strong>共有</strong></td><td><span class="tag fact">公式</span></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</td><td>インストール済みプログラムの一覧（アンインストール情報）。<strong>本機では 279 個のサブキー</strong></td><td><span class="tag meas">実機</span></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\WOW6432Node</td><td><strong>32 ビット アプリケーション用のリダイレクト先</strong>（第9章）。<code>Uninstall</code> 配下は本機で 223 個</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\RegisteredApplications</td><td>既定のプログラム設定に登録されたアプリケーション。WOW64 では共有</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run</td><td>すべてのユーザーに対する自動起動（第22章）</td><td><span class="tag meas">実機</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>17.2 32 ビット／64 ビットのアンインストール情報の分裂</h3>
+<p>本機では次の 2 か所にアンインストール情報が存在した。<span class="tag meas">実機確認</span></p>
+<ul>
+<li><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</code> — <strong>279 個</strong>（64 ビット アプリ）</li>
+<li><code>HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall</code> — <strong>223 個</strong>（32 ビット アプリ）</li>
+</ul>
+<div class="warn">
+<p><strong>資産管理で踏みやすい落とし穴。</strong>インストール済みソフトウェアをレジストリから棚卸しする場合、<strong>この 2 か所の両方を読む必要がある</strong>。本機では 64 ビット側だけを読むと 223 件（44%）を見落とす。さらに、ユーザー単位のインストールは <code>HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</code> にあるため、<strong>合計 3 か所</strong>を確認する必要がある。<span class="tag est">3 か所目の必要性は一般的な動作からの推測</span></p>
+</div>
+
+<h2 id="r18"><span class="num">18.</span>Windows NT\CurrentVersion の値</h2>
+
+<h3>18.1 本機で観測した全 32 値</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:230px">値の名前</th><th style="width:100px">型</th><th>本機の値と注意点</th></tr></thead>
+<tbody>
+<tr><td><code>ProductName</code></td><td>REG_SZ</td><td><strong>「Windows 10 Pro」</strong>。<span class="tag na">26H2 でも更新されない</span></td></tr>
+<tr><td><code>CurrentVersion</code></td><td>REG_SZ</td><td><strong><code>6.3</code></strong>。<span class="tag na">Windows 8.1 の値のまま</span></td></tr>
+<tr><td><code>ReleaseId</code></td><td>REG_SZ</td><td><strong><code>2009</code></strong>。<span class="tag na">Windows 10 20H2 の値のまま</span></td></tr>
+<tr><td><code>DisplayVersion</code></td><td>REG_SZ</td><td><strong><code>26H2</code></strong>。<strong>バージョン判定にはこれを使う</strong></td></tr>
+<tr><td><code>CurrentBuild</code></td><td>REG_SZ</td><td><strong><code>26300</code></strong>。<strong>バージョン判定にはこれを使う</strong></td></tr>
+<tr><td><code>CurrentBuildNumber</code></td><td>REG_SZ</td><td><code>26300</code>（<code>CurrentBuild</code> と同値）</td></tr>
+<tr><td><code>CurrentMajorVersionNumber</code></td><td>REG_DWORD</td><td><code>0xa</code> ＝ 10</td></tr>
+<tr><td><code>CurrentMinorVersionNumber</code></td><td>REG_DWORD</td><td><code>0x0</code></td></tr>
+<tr><td><code>UBR</code></td><td>REG_DWORD</td><td><strong><code>0x24f1</code> ＝ 9457</strong>（Update Build Revision）</td></tr>
+<tr><td><code>BaseBuildRevisionNumber</code></td><td>REG_DWORD</td><td><code>0x1</code></td></tr>
+<tr><td><code>LCUVer</code></td><td>REG_SZ</td><td><strong><code>10.0.26100.9457</code></strong>。<span class="tag na">26H2 でも 26100 系のまま</span></td></tr>
+<tr><td><code>BuildLab</code></td><td>REG_SZ</td><td><strong><code>26100.ge_release.240331-1435</code></strong>。<span class="tag na">同上</span></td></tr>
+<tr><td><code>BuildLabEx</code></td><td>REG_SZ</td><td><code>26100.1.amd64fre.ge_release.240331-1435</code></td></tr>
+<tr><td><code>BuildBranch</code></td><td>REG_SZ</td><td><code>ge_release</code></td></tr>
+<tr><td><code>BuildGUID</code></td><td>REG_SZ</td><td><code>ffffffff-ffff-ffff-ffff-ffffffffffff</code>（実質的に未設定）</td></tr>
+<tr><td><code>EditionID</code></td><td>REG_SZ</td><td><code>Professional</code></td></tr>
+<tr><td><code>CompositionEditionID</code></td><td>REG_SZ</td><td><strong><code>Enterprise</code></strong>。<code>EditionID</code> と一致しない</td></tr>
+<tr><td><code>EditionSubManufacturer</code>／<code>EditionSubstring</code>／<code>EditionSubVersion</code></td><td>REG_SZ</td><td>いずれも空文字列</td></tr>
+<tr><td><code>InstallationType</code></td><td>REG_SZ</td><td><code>Client</code></td></tr>
+<tr><td><code>CurrentType</code></td><td>REG_SZ</td><td><code>Multiprocessor Free</code></td></tr>
+<tr><td><code>SystemRoot</code></td><td>REG_SZ</td><td><code>C:\WINDOWS</code></td></tr>
+<tr><td><code>PathName</code></td><td>REG_SZ</td><td><code>C:\Windows</code>（<code>SystemRoot</code> と大文字小文字が異なる）</td></tr>
+<tr><td><code>InstallDate</code></td><td>REG_DWORD</td><td><code>0x68d93568</code>（UNIX 時刻と考えられる） <span class="tag est">解釈は推測</span></td></tr>
+<tr><td><code>InstallTime</code></td><td>REG_QWORD</td><td><code>0x1dc307a3d3e9869</code>（FILETIME と考えられる） <span class="tag est">解釈は推測</span></td></tr>
+<tr><td><code>SoftwareType</code></td><td>REG_SZ</td><td><code>System</code></td></tr>
+<tr><td><code>PendingInstall</code></td><td>REG_DWORD</td><td><code>0x0</code></td></tr>
+<tr><td><code>ProductId</code></td><td>REG_SZ</td><td>製品 ID（本書では伏せる）</td></tr>
+<tr><td><code>DigitalProductId</code></td><td>REG_BINARY</td><td>約 164 バイトのバイナリ。<strong>構造は公開されていない</strong></td></tr>
+<tr><td><code>DigitalProductId4</code></td><td>REG_BINARY</td><td>約 1,272 バイトのバイナリ。<strong>構造は公開されていない</strong>。<code>Volume:MAK</code> の文字列が UTF-16 で含まれることが観測できる</td></tr>
+<tr><td><code>RegisteredOwner</code></td><td>REG_SZ</td><td>登録ユーザー名</td></tr>
+</tbody>
+</table>
+</div>
+<p>すべて <span class="tag meas">実機確認</span>。</p>
+
+<div class="warn">
+<p><strong>バージョン判定における最大の落とし穴。</strong>本機（Windows 11 26H2）で、次の 4 つの値は<strong>すべて実態と異なる</strong>。</p>
+<ul>
+<li><code>ProductName</code> ＝ <strong>「Windows 10 Pro」</strong>（Windows 11 ではない）</li>
+<li><code>CurrentVersion</code> ＝ <strong><code>6.3</code></strong>（Windows 8.1 の値）</li>
+<li><code>ReleaseId</code> ＝ <strong><code>2009</code></strong>（Windows 10 20H2 の値）</li>
+<li><code>BuildLab</code>／<code>LCUVer</code> ＝ <strong><code>26100</code> 系</strong>（実際のビルドは 26300）</li>
+</ul>
+<p>資産管理・インベントリ・条件分岐スクリプトでこれらを使うと誤判定する。<strong>正しくは <code>CurrentBuild</code>（26300／26200／26100／22631）と <code>DisplayVersion</code>（26H2／25H2／24H2／23H2）、および <code>CurrentMajorVersionNumber</code>（10）を使う。</strong></p>
+<p><span class="tag est">推測</span>：<code>ProductName</code> と <code>CurrentVersion</code> が古い値で固定されているのは、これらを読んで動作を分岐する既存アプリケーションとの互換性を保つためと考えられる。<strong>Microsoft がこの設計意図を明記した公式文書は本調査では確認できなかった。</strong></p>
+</div>
+
+<h3>18.2 Winlogon の値（本機の観測）</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:230px">値の名前</th><th style="width:150px">本機の値</th><th>意味</th><th style="width:76px">確度</th></tr></thead>
+<tbody>
+<tr><td><code>Shell</code></td><td><code>explorer.exe</code></td><td>ログオン後に起動されるシェル</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>Userinit</code></td><td><code>C:\WINDOWS\system32\userinit.exe,</code></td><td>ログオン時に実行されるプロセス（<strong>末尾のカンマに注意</strong>）</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>AutoRestartShell</code></td><td><code>1</code></td><td>シェルが異常終了した場合に自動再起動する</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>CachedLogonsCount</code></td><td><code>10</code></td><td>キャッシュされるログオン数</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>PasswordExpiryWarning</code></td><td><code>5</code></td><td>パスワード期限の警告日数</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>ScRemoveOption</code></td><td><code>0</code></td><td>スマート カード取り外し時の動作（0＝何もしない）</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>ReportBootOk</code></td><td><code>1</code></td><td>起動成功の報告</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>LegalNoticeCaption</code></td><td>空文字列</td><td>ログオン前に表示する法的通知のタイトル</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>VMApplet</code></td><td><code>SystemPropertiesPerformance.exe /pagefile</code></td><td>仮想メモリ設定アプレット</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>AutoAdminLogon</code></td><td><strong>未設定</strong></td><td>自動ログオンの有無</td><td><span class="tag est">推測</span></td></tr>
+<tr><td><code>DefaultUserName</code></td><td><strong>未設定</strong></td><td>自動ログオン時の既定ユーザー名</td><td><span class="tag est">推測</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>値自体は <span class="tag meas">実機確認</span>。<strong>「意味」欄は、これらの値を体系的に説明した現行の Microsoft 公式ページを本調査では特定できなかったため、すべて推測である。</strong>Winlogon の各値は個別のセキュリティ ポリシー文書やトラブルシューティング記事に断片的に現れるが、一覧としての公式リファレンスは確認できなかった。</p>
+
+<h2 id="r19"><span class="num">19.</span>ポリシー キーの体系</h2>
+
+<h3>19.1 ポリシーと環境設定の違い</h3>
+<p>レジストリには、<strong>グループ ポリシー／MDM によって設定される「ポリシー」</strong>と、<strong>アプリケーションやユーザーが設定する「環境設定（preference）」</strong>が混在する。両者の違いは、<strong>格納場所と、ポリシーが解除されたときの挙動</strong>にある。<span class="tag est">この整理自体は本書による推測。Microsoft が両者を対比して説明した現行ページは確認できなかった</span></p>
+
+<h3>19.2 本機で観測したポリシー キーの配置</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:360px">キー</th><th>本機の直下サブキー</th></tr></thead>
+<tbody>
+<tr><td class="k">HKLM\SOFTWARE\Policies</td><td><code>Adobe</code>, <code>Microsoft</code></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Policies\Microsoft</td><td><code>cloud</code>, <code>Cryptography</code>, <strong><code>FVE</code></strong>（BitLocker）, <code>MSDeploy</code>, <code>office</code>, <code>PeerDist</code>, <code>Peernet</code>, <code>SystemCertificates</code>, <strong><code>TPM</code></strong>, <strong><code>Windows</code></strong>, <strong><code>Windows Advanced Threat Protection</code></strong>, <strong><code>Windows Defender</code></strong>, <code>Windows NT</code></td></tr>
+<tr><td class="k">HKCU\SOFTWARE\Policies</td><td><code>Microsoft</code>, <code>Poltest</code>, <code>Power</code></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies</td><td><code>ActiveDesktop</code>, <code>Attachments</code>, <strong><code>DataCollection</code></strong>, <strong><code>Explorer</code></strong>, <code>Ext</code>, <code>NonEnum</code>, <code>Servicing</code>, <strong><code>System</code></strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>すべて <span class="tag meas">実機確認</span>。</p>
+
+<h3>19.3 4 つのポリシー配置の使い分け</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:60px">#</th><th style="width:330px">配置</th><th>本書による整理</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><code>HKLM\SOFTWARE\Policies\…</code></td><td><strong>コンピューター ポリシーの標準的な配置。</strong>グループ ポリシーの適用解除で削除される「真のポリシー」領域</td></tr>
+<tr><td class="num">2</td><td><code>HKCU\SOFTWARE\Policies\…</code></td><td><strong>ユーザー ポリシーの標準的な配置</strong></td></tr>
+<tr><td class="num">3</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\…</code></td><td><strong>レガシな配置。</strong>UAC（<code>System</code> サブキー）、テレメトリ（<code>DataCollection</code>）、エクスプローラー制限（<code>Explorer</code>）など、現在も現役で使われる設定を含む</td></tr>
+<tr><td class="num">4</td><td><code>HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\…</code></td><td>同じくレガシなユーザー側の配置</td></tr>
+</tbody>
+</table>
+</div>
+<p>3 と 4 の位置づけ（「レガシ」という表現、真のポリシーか否か）は <span class="tag est">推測</span> である。ただし、<strong>UAC の全設定が 3 の <code>System</code> サブキーに置かれることは公式に明記されている</strong>（R-17）ため、「レガシ＝使われていない」という意味ではない。</p>
+
+<h3>19.4 WOW64 におけるポリシー キーの扱い</h3>
+<p>第10.2節のとおり、<strong>次の 3 つのキーはすべて「共有（shared）」</strong>であり、32／64 ビットで分裂しない。R-09</p>
+<ul>
+<li><code>HKLM\SOFTWARE\Policies</code></li>
+<li><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies</code></li>
+<li><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Group Policy</code></li>
+</ul>
+<p>これは実務上重要である。<strong>ポリシーを <code>WOW6432Node</code> 配下に書く必要はなく、書いても意図した効果を持たない</strong>と考えられる。<span class="tag est">後半は推測</span></p>
+
+<h3>19.5 本書で扱った公式文書化済みのポリシー値</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:380px">キー</th><th style="width:200px">値</th><th style="width:76px">出典</th></tr></thead>
+<tbody>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</td><td>UAC の 11 値（第I編 17.2）</td><td>R-17</td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard</td><td><code>LsaCfgFlags</code></td><td>R-16</td></tr>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard</td><td><code>EnableVirtualizationBasedSecurity</code>／<code>RequirePlatformSecurityFeatures</code></td><td>R-16</td></tr>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Control\Lsa</td><td><code>LsaCfgFlags</code></td><td>R-16</td></tr>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Control\BitLocker</td><td><code>PreventDeviceEncryption</code></td><td>R-18</td></tr>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management</td><td><code>HotPatchRestrictions</code></td><td>R-19</td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows Defender</td><td><code>InstallLocation</code>（Recall の DLP プロバイダー指定に使われる）</td><td>R-20</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="r20"><span class="num">20.</span>HKEY_CURRENT_USER と HKEY_USERS</h2>
+
+<h3>20.1 本機で観測した HKU の構成</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:300px">キー</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>HKU\.DEFAULT</code></td><td>新規ユーザーの既定構成。バッキング ファイルは <code>…\config\DEFAULT</code>。<strong>standard 形式</strong>のハイブ</td></tr>
+<tr><td><code>HKU\S-1-5-18</code></td><td><strong>LocalSystem</strong>。hivelist には現れなかったが HKU には列挙された（<code>.DEFAULT</code> と同じハイブを指すと考えられる） <span class="tag est">推測</span></td></tr>
+<tr><td><code>HKU\S-1-5-19</code></td><td><strong>LocalService</strong>。<code>Windows\ServiceProfiles\LocalService\NTUSER.DAT</code></td></tr>
+<tr><td><code>HKU\S-1-5-20</code></td><td><strong>NetworkService</strong>。<code>Windows\ServiceProfiles\NetworkService\NTUSER.DAT</code></td></tr>
+<tr><td><code>HKU\S-1-5-21-…-1004</code></td><td>対話ユーザー。<code>HKEY_CURRENT_USER</code> がここへのシンボリックリンクとなる</td></tr>
+<tr><td><code>HKU\S-1-5-21-…-1004_Classes</code></td><td>同ユーザーのクラス登録。<code>UsrClass.dat</code> が実体。<code>HKCU\Software\Classes</code> からリンクされる</td></tr>
+<tr><td><code>HKU\S-1-5-80-…</code>（2 組）</td><td><strong>サービス SID</strong>（本機では SQL Server 関連のサービス プロファイル）。それぞれ <code>_Classes</code> も存在</td></tr>
+</tbody>
+</table>
+</div>
+<p>すべて <span class="tag meas">実機確認</span>。</p>
+
+<h3>20.2 HKCU 直下の構成（本機）</h3>
+<p><code>AppEvents</code>, <code>Console</code>, <code>Control Panel</code>, <code>Environment</code>, <code>EUDC</code>, <code>Keyboard Layout</code>, <code>Microsoft</code>, <code>Network</code>, <code>PersistentPropertyBag</code>, <code>Printers</code>, <code>Software</code>, <code>System</code>, <code>Uninstall</code>, <code>Volatile Environment</code>（14 個）<span class="tag meas">実機確認</span></p>
+<p>このうち <code>Volatile Environment</code> は、ログオン セッション固有の環境変数（<code>USERPROFILE</code>、<code>LOGONSERVER</code> など）を保持する揮発性キーと考えられる。<span class="tag est">推測</span></p>
+
+<h3>20.3 ローミングに関する公式の仕様</h3>
+<p>公式文書は次を明記している。R-02</p>
+<ul>
+<li><strong><code>HKEY_CURRENT_USER\Software\Classes</code> を除く <code>HKEY_CURRENT_USER</code> のすべてのエントリが、ローミング ユーザー プロファイルのユーザー別レジストリ部分に含まれる</strong></li>
+<li>ローミング対象から除外したいエントリは <code>HKEY_CURRENT_USER_LOCAL_SETTINGS</code> に格納する</li>
+</ul>
+<p>つまり、<strong><code>HKCU\Software\Classes</code>（実体は <code>UsrClass.dat</code>）はローミングしない</strong>。ローミング プロファイル環境でファイル関連付けが持ち回れないのはこのためと考えられる。<span class="tag est">後半は推測</span></p>
+
+<h2 id="r21"><span class="num">21.</span>HKEY_CLASSES_ROOT のマージ ビュー</h2>
+
+<h3>21.1 マージの仕組み</h3>
+<p><code>HKEY_CLASSES_ROOT</code> は <code>HKEY_LOCAL_MACHINE\Software\Classes</code> と <code>HKEY_CURRENT_USER\Software\Classes</code> の<strong>マージ ビュー</strong>である。R-09／R-11</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:320px">操作</th><th>実際の動作</th></tr></thead>
+<tbody>
+<tr><td>読み取り</td><td>2 つのソースの情報をマージしたビューが返される。<strong><code>HKCU\Software\Classes</code> の設定が既定設定を上書きし、対話ユーザーにのみ適用される</strong></td></tr>
+<tr><td><code>HKCR</code> への書き込み（キーが <code>HKCU\Software\Classes</code> に<strong>存在しない</strong>場合）</td><td><strong><code>HKLM\Software\Classes</code> に格納される</strong></td></tr>
+<tr><td><code>HKCR</code> への書き込み（キーが <code>HKCU\Software\Classes</code> に<strong>既に存在する</strong>場合）</td><td><strong><code>HKCU\Software\Classes</code> に格納される</strong></td></tr>
+<tr><td>対話ユーザーの設定を変更したい</td><td><code>HKCR</code> ではなく <strong><code>HKCU\Software\Classes</code></strong> を直接変更する</td></tr>
+<tr><td>既定設定を変更したい</td><td><code>HKCR</code> ではなく <strong><code>HKLM\Software\Classes</code></strong> を直接変更する</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-11。</p>
+
+<div class="warn">
+<p><strong>HKCR への書き込み先が状況によって変わる。</strong>上表のとおり、<code>HKCR</code> に値を書いた結果がどちらのハイブに入るかは、<strong>そのキーが既に <code>HKCU\Software\Classes</code> に存在するかどうか</strong>で決まる。スクリプトやインストーラーが <code>HKCR</code> に直接書き込む設計は、<strong>結果が予測しにくい</strong>。Microsoft も「変更したい対象に応じて <code>HKLM\Software\Classes</code> または <code>HKCU\Software\Classes</code> を直接変更すること」を求めている。R-11</p>
+</div>
+
+<h3>21.2 WOW64 との関係</h3>
+<p>「<code>HKEY_CLASSES_ROOT</code> は <code>HKLM\SOFTWARE\Classes</code> と <code>HKCU\SOFTWARE\Classes</code> のマージ ビューである。<strong>これらのレジストリ パス内のリダイレクトされたキーは、<code>HKEY_CLASSES_ROOT</code> でも事実上リダイレクトされる。</strong>」R-09</p>
+<p>したがって <code>HKCR\CLSID</code>、<code>HKCR\Interface</code> などは 32／64 ビットで別々の内容を返す。<strong>32 ビット プロセスから見える <code>HKCR\CLSID</code> と 64 ビット プロセスから見える <code>HKCR\CLSID</code> は異なる。</strong></p>
+<p>本機では <code>HKCR:</code> ドライブを PowerShell から列挙できなかった（<code>HKCR:</code> は既定の PSDrive ではないため）。<code>reg query HKCR</code> または <code>New-PSDrive</code> での明示的なマウントが必要である。<span class="tag meas">実機確認</span></p>
+
+<h2 id="r22"><span class="num">22.</span>自動起動に関わるキー</h2>
+
+<h3>22.1 Run／RunOnce キー</h3>
+<p>自動起動に使われる代表的なキーは次の 4 つである。</p>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:420px">キー</th><th>対象</th><th style="width:76px">確度</th></tr></thead>
+<tbody>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run</td><td>すべてのユーザー、ログオンのたびに実行</td><td><span class="tag meas">実機</span></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce</td><td>すべてのユーザー、1 回のみ実行</td><td><span class="tag est">推測</span></td></tr>
+<tr><td class="k">HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run</td><td>現在のユーザー、ログオンのたびに実行</td><td><span class="tag meas">実機</span></td></tr>
+<tr><td class="k">HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce</td><td>現在のユーザー、1 回のみ実行</td><td><span class="tag est">推測</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+<p><strong>Run／RunOnce の公式リファレンスを特定できなかった。</strong>本調査では、これらのキーを体系的に説明した Microsoft の現行ページ（<code>/windows/win32/sysinfo/run-and-runonce-registry-keys</code>）が HTTP 404 を返し、代替の正規 URL を特定できなかった。したがって次の事項は<strong>すべて推測</strong>であり、実装の根拠には使わないこと。</p>
+<ul>
+<li>実行順序（HKLM\Run → HKCU\Run など）</li>
+<li><code>RunOnce</code> の値が実行後に削除されること</li>
+<li>値の名前に <code>!</code> を前置すると実行失敗時に削除しない、<code>*</code> を前置するとセーフ モードでも実行される、といった接頭辞の仕様</li>
+<li><code>RunOnceEx</code> の動作</li>
+<li>セーフ モードでの <code>Run</code> の扱い</li>
+</ul>
+<p><strong>検証方法</strong>：テスト機で <code>RunOnce</code> に値を作成し、再起動後に値が消えるかを確認する。接頭辞の挙動も同様に実測で確認する。</p>
+</div>
+
+<h3>22.2 本機で観測した Run キーの内容</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:300px">キー</th><th>値の名前（本機）</th></tr></thead>
+<tbody>
+<tr><td class="k">HKLM\…\CurrentVersion\Run</td><td><code>SecurityHealth</code>（1 件のみ）</td></tr>
+<tr><td class="k">HKCU\…\CurrentVersion\Run</td><td><code>GoogleDriveFS</code>, <code>Adobe Acrobat Synchronizer</code>, <code>BingWallpaperDaemon</code>, <code>MicrosoftEdgeAutoLaunch_…</code>, <code>ai.mainfunc.genspark.claw.beta</code>, <code>OneDrive</code>, <code>Microsoft.Lists</code>, <code>Docker Desktop</code>, <code>Amazon Music Helper</code>, <code>Amazon Music</code>（10 件）</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="tag meas">実機確認</span>。<strong>HKLM 側が 1 件、HKCU 側が 10 件</strong>であり、現代の Windows ではユーザー単位の自動起動が主流であることが観測できる。</p>
+
+<h3>22.3 その他の自動実行に関わるキー</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:420px">キー</th><th>内容</th><th style="width:76px">確度</th></tr></thead>
+<tbody>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon</td><td><code>Shell</code>／<code>Userinit</code>。<strong>ログオン時に実行されるプロセスを指定する</strong>（第18.2節）</td><td><span class="tag meas">実機</span></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options</td><td>実行ファイル名ごとのデバッガー指定など。<strong>WOW64 では共有</strong>（R-09 に記載あり）</td><td><span class="tag fact">公式</span>（存在のみ）</td></tr>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\BootExecute</td><td>セッション マネージャーが起動時に実行するネイティブ アプリケーション（<code>autocheck autochk *</code> など）</td><td><span class="tag est">推測</span></td></tr>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\SetupExecute</td><td>セットアップ時に実行されるもの</td><td><span class="tag est">推測</span></td></tr>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Services（Start=0/1/2）</td><td>サービス・ドライバーとしての自動起動（第16章）</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Control\EarlyStartServices</td><td>本機では <code>RpcSs</code> ほか 8 サービス。<strong>早期に開始されるサービスの一覧</strong>と考えられる</td><td><span class="tag est">推測</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="r23"><span class="num">23.</span>regedit.exe の機能と操作</h2>
+
+<h3>23.1 レジストリ エディターでできること</h3>
+<p>公式文書は、レジストリ エディターで次の操作ができるとしている。R-11</p>
+<ul>
+<li>サブツリー、キー、サブキー、値を探す</li>
+<li>サブキーまたは値を追加する</li>
+<li>値を変更する</li>
+<li>サブキーまたは値を削除する</li>
+<li>サブキーまたは値の名前を変更する</li>
+</ul>
+<p>ナビゲーション領域にはフォルダーが表示され、<strong>各フォルダーはローカル コンピューター上の定義済みキーを表す</strong>。R-11</p>
+
+<h3>23.2 リモート コンピューターへの接続</h3>
+<div class="warn">
+<p><strong>リモート コンピューターのレジストリにアクセスした場合、表示される定義済みキーは 2 つだけである。</strong>公式文書は「When you access the registry of a remote computer, only two predefined keys appear: <strong>HKEY_USERS and HKEY_LOCAL_MACHINE</strong>」と明記している。R-11</p>
+<p>つまり、リモート接続では <code>HKEY_CLASSES_ROOT</code>、<code>HKEY_CURRENT_USER</code>、<code>HKEY_CURRENT_CONFIG</code> は表示されない。これらはいずれも他のキーへのリンク／マージ ビューであるため、リモートでは成立しないと考えられる。<span class="tag est">理由は推測</span></p>
+</div>
+
+<h3>23.3 アクセス許可の確認</h3>
+<p>キーの現在のアクセス権を確認するには、対象キーに移動して<strong>［編集］メニュー →［アクセス許可］</strong>を選択する。R-06</p>
+
+<h3>23.4 本機で観測した regedit 関連のキー</h3>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:420px">キー／値</th><th>本機の値</th></tr></thead>
+<tbody>
+<tr><td class="k">HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit\LastKey</td><td><code>コンピューター\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\Consent</code><br><strong>前回 regedit を閉じたときに選択していたキーが日本語表記の「コンピューター\」付きで保存される</strong></td></tr>
+<tr><td class="k">HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit\Favorites</td><td><strong>存在しない</strong>（お気に入りを登録していないため）</td></tr>
+</tbody>
+</table>
+</div>
+<p><span class="tag meas">実機確認</span>。<strong>これらのキーの仕様を記載した Microsoft の公式ページは確認できなかった。</strong>「お気に入り」機能自体は regedit の［お気に入り］メニューとして存在する。<span class="tag est">Favorites キーが当該メニューの保存先であることは推測</span></p>
+
+<h3>23.5 regedit で表示・操作できないもの</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:320px">対象</th><th>理由</th><th style="width:76px">確度</th></tr></thead>
+<tbody>
+<tr><td><code>HKEY_PERFORMANCE_TEXT</code>／<code>HKEY_PERFORMANCE_NLSTEXT</code></td><td><strong>「Regedit.exe と Regedt32.exe からは利用できない」と公式に明記</strong></td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>HKEY_PERFORMANCE_DATA</code></td><td>データが実際にはレジストリに格納されていない（API 呼び出しで収集される）</td><td><span class="tag fact">公式</span></td></tr>
+<tr><td><code>HKEY_CURRENT_USER_LOCAL_SETTINGS</code></td><td>regedit の最上位に現れない</td><td><span class="tag meas">実機</span></td></tr>
+<tr><td><code>HKLM\SECURITY</code> の内容</td><td>既定の ACL により、管理者であっても所有権を取得しない限り読み取れない</td><td><span class="tag est">推測</span></td></tr>
+<tr><td>揮発性キーとシンボリックリンクの区別</td><td>regedit の UI は両者を通常のキーと区別して表示しない</td><td><span class="tag est">推測</span></td></tr>
+<tr><td>仮想化フラグ（<code>REG_KEY_DONT_VIRTUALIZE</code> 等）</td><td>regedit では確認・変更できず、<code>reg flags</code> を使う</td><td><span class="tag fact">公式</span>（R-07 が reg.exe を案内）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="r24"><span class="num">24.</span>reg.exe・.reg ファイル・PowerShell・API</h2>
+
+<h3>24.1 レジストリを変更する手段</h3>
+<p>公式文書は、管理者がレジストリを変更する手段として次を挙げている。R-11</p>
+<ol>
+<li><strong>Windows のユーザー インターフェイス</strong>（推奨。「システム設定の変更には、レジストリを手動で編集するのではなく Windows のユーザー インターフェイスを使うことを推奨する」）</li>
+<li><strong>レジストリ エディター</strong>（Regedit.exe または Regedt32.exe）</li>
+<li><strong>グループ ポリシー</strong>（<code>gpedit.msc</code>、Active Directory ユーザーとコンピューター）</li>
+<li><strong>システム ポリシー</strong></li>
+<li><strong>登録エントリ（.reg）ファイル</strong></li>
+<li><strong>Windows Script Host</strong>（VBScript／JScript の <code>RegDelete</code>／<code>RegRead</code>／<code>RegWrite</code> メソッド）</li>
+<li><strong>WMI</strong>（および <code>Wmic.exe</code>）</li>
+<li><strong>コンソール レジストリ ツール（Reg.exe）</strong></li>
+</ol>
+<div class="warn">
+<p><strong>この一覧の注意点。</strong>R-11 は <code>Wmic.exe</code> を手段として案内しているが、<strong>WMIC は 2026-08 に Windows 11 24H2 以降から削除済み</strong>である（第I編 第25章、S-08／S-24）。またシステム ポリシー（.pol の旧仕組み）と Windows Script Host（VBScript）も現在は推奨されない（VBScript は非推奨）。<strong>公式文書の内容が現行の製品状態に追随していない例</strong>として留意する必要がある。</p>
+</div>
+
+<h3>24.2 reg.exe のサブコマンド</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:140px">サブコマンド</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><code>reg add</code></td><td>レジストリに新しいサブキーまたはエントリを追加する</td></tr>
+<tr><td><code>reg compare</code></td><td>指定したレジストリ サブキーまたはエントリを比較する</td></tr>
+<tr><td><code>reg copy</code></td><td>レジストリ エントリを、ローカルまたはリモート コンピューター上の指定した場所にコピーする</td></tr>
+<tr><td><code>reg delete</code></td><td>レジストリからサブキーまたはエントリを削除する</td></tr>
+<tr><td><code>reg export</code></td><td>ローカル コンピューターの指定サブキー・エントリ・値をファイルにコピーする（他サーバーへの転送用）</td></tr>
+<tr><td><code>reg import</code></td><td>エクスポート済みのレジストリ サブキー・エントリ・値を含むファイルの内容を、ローカル コンピューターのレジストリにコピーする</td></tr>
+<tr><td><code>reg load</code></td><td>保存済みのサブキーとエントリを、レジストリ内の別のサブキーに書き込む</td></tr>
+<tr><td><code>reg query</code></td><td>指定サブキー配下の、次の階層のサブキーとエントリの一覧を返す</td></tr>
+<tr><td><code>reg restore</code></td><td>保存済みのサブキーとエントリをレジストリに書き戻す</td></tr>
+<tr><td><code>reg save</code></td><td>指定したサブキー・エントリ・値のコピーを指定ファイルに保存する</td></tr>
+<tr><td><code>reg unload</code></td><td><code>reg load</code> で読み込んだレジストリのセクションを削除する</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 R-12。</p>
+<div class="note">
+<p><strong><code>reg flags</code> は R-12 の一覧に含まれていない。</strong>R-12（reg commands のリファレンス）が列挙するサブコマンドは上記 11 個であり、<code>flags</code> は含まれていない。一方で R-07（レジストリ仮想化）は <code>reg flags HKLM\Software\AppKey1 QUERY</code> の実行例を掲載している。<strong>2 つの公式文書の間で扱いが一致していない。</strong></p>
+<p>また R-12 は「リモート コンピューターのレジストリを <code>reg</code> で構成する場合、一部の操作で使用できるパラメーターが制限される。各操作の構文とパラメーターを確認し、リモート コンピューターで使用できるか確かめること」と注意している。R-12</p>
+</div>
+
+<h3>24.3 32／64 ビット ビューの指定</h3>
+<p><code>reg.exe</code> には <code>/reg:32</code> と <code>/reg:64</code> のスイッチがあり、操作対象のレジストリ ビューを明示できる。<span class="tag est">推測</span>：R-12 の一覧ページにはこのスイッチの記載がなく、各サブコマンドの個別ページを本調査では取得していない。<strong>検証方法</strong>：<code>reg query /?</code> を実行して該当スイッチの有無を確認する。</p>
+<p>API レベルでは <code>KEY_WOW64_32KEY</code>／<code>KEY_WOW64_64KEY</code> フラグにより、明示的にビューを指定できる（第8.3節、R-06）。</p>
+
+<h3>24.4 .reg ファイル</h3>
+<p>公式文書は「レジストリの変更を含む登録エントリ（.reg）ファイルを作成し、変更したいコンピューターで実行する。手動で実行することも、ログオン スクリプトで実行することもできる」と案内している。R-11</p>
+<p>.reg ファイルのヘッダー形式（<code>Windows Registry Editor Version 5.00</code> と <code>REGEDIT4</code>）、値の型の表記（<code>hex(2)</code>＝REG_EXPAND_SZ、<code>hex(7)</code>＝REG_MULTI_SZ、<code>hex(b)</code>＝REG_QWORD など）、キーの削除記法（<code>[-HKEY_…]</code>）、値の削除記法（<code>"名前"=-</code>）については、<strong>本調査では公式ページを取得していない。</strong><span class="tag dt">未確認</span></p>
+
+<h3>24.5 API と PowerShell</h3>
+<ul>
+<li>レジストリ データを変更するには、プログラムは <strong>Registry Functions</strong> で定義されたレジストリ関数を使用しなければならない R-11</li>
+<li>本書で扱った主な関数：<code>RegCreateKeyEx</code>、<code>RegSetValueEx</code>、<code>RegQueryValueEx</code>、<code>RegOpenKeyEx</code>、<code>RegSaveKey</code>／<code>RegSaveKeyEx</code>、<code>RegLoadKey</code>／<code>RegUnLoadKey</code>、<code>RegReplaceKey</code>、<code>RegRestoreKey</code>、<code>RegConnectRegistry</code>、<code>RegGetKeySecurity</code>／<code>RegSetKeySecurity</code>、<code>RegOverridePredefKey</code>、<code>RegDisablePredefinedCache</code>／<code>RegDisablePredefinedCacheEx</code>、<code>RegOpenCurrentUser</code></li>
+<li>PowerShell では <code>HKLM:</code>／<code>HKCU:</code> が既定の PSDrive として提供される。<strong><code>HKCR:</code>、<code>HKU:</code>、<code>HKCC:</code> は既定では提供されず、<code>New-PSDrive</code> でのマウントが必要</strong>である <span class="tag meas">実機確認</span></li>
+<li>PowerShell の <code>Get-ItemProperty</code> では、<strong>値が存在しない場合に例外が発生する</strong>ため、<code>-ErrorAction Stop</code> と <code>try/catch</code> による判定が必要である <span class="tag meas">実機確認</span></li>
+<li>値の型を取得するには <code>[Microsoft.Win32.Registry]</code> クラスの <code>GetValueKind</code> メソッドを使う（<code>Get-ItemProperty</code> は型を返さない）<span class="tag meas">実機確認</span></li>
+</ul>
+
+<h2 id="r25"><span class="num">25.</span>バックアップと復元／推測箇所の一覧</h2>
+
+<h3>25.1 バックアップに関する公式の案内</h3>
+<p>「レジストリを編集する前に、編集する予定のキーをエクスポートするか、レジストリ全体をバックアップする。問題が発生した場合は、復元の手順に従って以前の状態に戻すことができる。<strong>レジストリ全体をバックアップするには、バックアップ ユーティリティを使用してシステム状態をバックアップする。システム状態には、レジストリ、COM+ クラス登録データベース、ブート ファイルが含まれる。</strong>」R-11</p>
+<p>復元の方法は 2 つある。R-11</p>
+<ol>
+<li><strong>方法 1：レジストリ キーの復元</strong> — エクスポートした .reg ファイルをダブルクリックする</li>
+<li><strong>方法 2：レジストリ全体の復元</strong> — バックアップからシステム状態を復元する</li>
+</ol>
+<p>また「<strong>システム状態のバックアップを行うと、<code>%SystemRoot%\Repair</code> フォルダーにもレジストリ ファイルの更新されたコピーが作成される</strong>」と明記されている。R-11</p>
+
+<h3>25.2 RegBack フォルダーの変更（1803 以降）</h3>
+<div class="warn">
+<p><strong>Windows 10 バージョン 1803 以降、Windows はシステム レジストリを <code>RegBack</code> フォルダーに自動的にバックアップしなくなった。</strong>Microsoft はこの変更を「Windows のサイズを削減するため」と説明している。R-15</p>
+</div>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:130px">項目</th><th>内容</th><th style="width:76px">確度</th></tr></thead>
+<tbody>
+<tr><td>キー パス</td><td><code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Configuration Manager</code></td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td>値の名前</td><td><code>EnablePeriodicBackup</code></td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td>型</td><td><code>REG_DWORD</code>（DWORD 32 ビット）</td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td>値</td><td><strong>1＝有効</strong>／削除または未設定＝無効</td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td>適用</td><td>設定後に再起動が必要</td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td>バックアップ先</td><td><code>%windir%\System32\config\RegBack</code></td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td>バックアップ対象</td><td><code>DEFAULT</code>, <code>SAM</code>, <code>SECURITY</code>, <code>SOFTWARE</code>, <code>SYSTEM</code></td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td>実行契機</td><td>再起動時にバックアップされ、<strong><code>RegIdleBackup</code> タスク</strong>が以後のバックアップを管理する</td><td><span class="tag dt">未確認</span></td></tr>
+<tr><td>Microsoft の推奨</td><td><strong>システムの復元（System Restore）を使うこと</strong></td><td><span class="tag dt">未確認</span></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>これらはすべて検索結果の要約から得たものであり、原文を取得していない。</strong>R-15 の URL（<code>/troubleshoot/windows-client/installing-updates-features-roles/system-registry-no-backed-up-regback-folder</code>）で原文を確認すること。本書では第IV編でも <span class="tag dt">未確認</span> として扱う。</p>
+
+<h3>25.3 本書における推測箇所の一覧</h3>
+<p>本書で <span class="tag est">推測</span> と明示した主な箇所を、検証方法とともに一覧化する。</p>
+<div class="tbl-wrap">
+<table class="tbl reg">
+<thead><tr><th style="width:40px">#</th><th style="width:230px">推測した内容</th><th style="width:70px">章</th><th>推測の根拠と検証方法</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>「(既定)」値が仕様として定義されていること</td><td>2.2</td><td>regedit の表示からの観測。<strong>検証</strong>：Win32 のレジストリ リファレンスで「default value」の記述を探す</td></tr>
+<tr><td class="num">2</td><td><code>HKLM\SECURITY</code> が非昇格で列挙できない理由が ACL であること</td><td>2.3／23.5</td><td>列挙失敗の事実のみ確認。<strong>検証</strong>：昇格した regedit でアクセス許可を確認する</td></tr>
+<tr><td class="num">3</td><td><code>HARDWARE</code> ハイブが揮発性で起動のたびに再構築されること</td><td>4.4</td><td>hivelist のバッキング ファイルが空である観測から。<strong>検証</strong>：再起動前後で内容を比較する</td></tr>
+<tr><td class="num">4</td><td>HKCU が standard 形式であるため値に 1 MB 制限がかかること</td><td>5.2</td><td>R-01 の「standard 形式のハイブ一覧」と R-04 の「値のサイズ上限」を結び付けた帰結。<strong>検証</strong>：HKCU 配下に 1 MB を超える値の作成を試みる</td></tr>
+<tr><td class="num">5</td><td><code>RegistrySizeLimit</code> が現行 Windows では歴史的な値であること</td><td>7.5</td><td>R-05 が「Windows 2000」の見出しの下に置いていることから。<strong>検証</strong>：テスト機で値を設定し、効果の有無を観測する</td></tr>
+<tr><td class="num">6</td><td>シンボリックリンクの仕様（<code>SymbolicLinkValue</code>、絶対パス、同一ハイブ制限、揮発性）</td><td>12.2</td><td>公式の統合解説を特定できず。<strong>検証</strong>：<code>RegCreateKeyEx</code> を <code>REG_OPTION_CREATE_LINK</code> 付きで呼び出すテスト コードで実測する</td></tr>
+<tr><td class="num">7</td><td><code>HKLM\SYSTEM\Select</code> の 4 値の意味</td><td>14.1</td><td>名称と一般的な LastKnownGood 動作から。<strong>検証</strong>：LastKnownGood 起動を発生させ、値の変化を観測する</td></tr>
+<tr><td class="num">8</td><td>オフライン ハイブでは <code>Select\Current</code> を読む必要があること</td><td>14.2</td><td>CurrentControlSet がリンクであることからの帰結。<strong>検証</strong>：WinRE でハイブをマウントして構造を確認する</td></tr>
+<tr><td class="num">9</td><td><code>SvcHostSplitThresholdInKB</code> の意味（約 3.5 GB 未満で分割しない）</td><td>15.1</td><td>値と名称から。<strong>検証</strong>：メモリ量の異なる機で svchost のプロセス数を比較する</td></tr>
+<tr><td class="num">10</td><td><code>DirtyShutdownCount</code> が異常終了の累積回数であること</td><td>15.1</td><td>名称と値から。<strong>検証</strong>：強制電源断の前後で値を比較する</td></tr>
+<tr><td class="num">11</td><td><code>Control</code> 配下の多数のサブキーの意味</td><td>15.2</td><td>名称から。<strong>検証</strong>：各機能の個別文書を機能ごとに調査する</td></tr>
+<tr><td class="num">12</td><td><code>Session Manager</code> 直下 21 値の意味</td><td>15.3</td><td>名称から。<strong>検証</strong>：同上</td></tr>
+<tr><td class="num">13</td><td><code>Dnscache</code> の <code>Type=16</code> と svchost の関係</td><td>16.7</td><td>値と ImagePath の不整合から。<strong>検証</strong>：タスク マネージャーでプロセス構成を確認する</td></tr>
+<tr><td class="num">14</td><td><code>Services</code> の <code>Group</code>／<code>DependOnService</code>／<code>Tag</code>／<code>DelayedAutoStart</code> の意味</td><td>16.5</td><td>R-13 が列挙していない値。<strong>検証</strong>：サービス制御 API のリファレンスを調査する</td></tr>
+<tr><td class="num">15</td><td>アンインストール情報が HKCU にも存在すること</td><td>17.2</td><td>一般的な動作から。<strong>検証</strong>：ユーザー単位インストールのアプリで確認する</td></tr>
+<tr><td class="num">16</td><td><code>ProductName</code> 等が古い値で固定されている理由が互換性であること</td><td>18.1</td><td>事実は実測済み、<strong>理由が推測</strong>。<strong>検証</strong>：Microsoft の設計意図を述べた文書を探す</td></tr>
+<tr><td class="num">17</td><td><code>InstallDate</code>／<code>InstallTime</code> の時刻形式</td><td>18.1</td><td>型と値の大きさから。<strong>検証</strong>：既知のインストール日時と突き合わせる</td></tr>
+<tr><td class="num">18</td><td>Winlogon の各値の意味（11 値すべて）</td><td>18.2</td><td>名称から。<strong>検証</strong>：セキュリティ ポリシー文書と個別 KB を調査する</td></tr>
+<tr><td class="num">19</td><td>ポリシーと環境設定の区別、4 つのポリシー配置の使い分け</td><td>19.1／19.3</td><td>配置の観測と一般的な理解から。<strong>検証</strong>：GPO を適用・解除して値の残り方を観測する</td></tr>
+<tr><td class="num">20</td><td>ポリシーを <code>WOW6432Node</code> に書いても効果がないこと</td><td>19.4</td><td>R-09 の「共有」記載からの帰結。<strong>検証</strong>：実際に書き込んで効果を観測する</td></tr>
+<tr><td class="num">21</td><td><code>HKCU\Software\Classes</code> がローミングしないためファイル関連付けが持ち回れないこと</td><td>20.3</td><td>R-02 の記載からの帰結。<strong>検証</strong>：ローミング プロファイル環境で確認する</td></tr>
+<tr><td class="num">22</td><td><code>Volatile Environment</code> の内容</td><td>20.2</td><td>名称から。<strong>検証</strong>：キーの内容を直接確認する</td></tr>
+<tr><td class="num">23</td><td><code>HKU\S-1-5-18</code> が <code>.DEFAULT</code> と同じハイブを指すこと</td><td>20.1</td><td>hivelist に S-1-5-18 が現れないことから。<strong>検証</strong>：両者に値を作成して相互に見えるか確認する</td></tr>
+<tr><td class="num">24</td><td>リモート接続で HKCR／HKCU／HKCC が表示されない理由</td><td>23.2</td><td>これらがリンク／マージ ビューであることから。<strong>検証</strong>：該当する公式説明を探す</td></tr>
+<tr><td class="num">25</td><td><strong>Run／RunOnce の実行順序、接頭辞（<code>!</code>／<code>*</code>）、RunOnce の自動削除、RunOnceEx</strong></td><td>22.1</td><td><strong>公式ページが 404 で特定できず。</strong><strong>検証</strong>：テスト機で実測する（本書で最も検証優先度が高い項目）</td></tr>
+<tr><td class="num">26</td><td><code>BootExecute</code>／<code>SetupExecute</code>／<code>EarlyStartServices</code> の意味</td><td>22.3</td><td>名称と観測値から。<strong>検証</strong>：起動時の挙動を Process Monitor 等で観測する</td></tr>
+<tr><td class="num">27</td><td><code>Regedit\Favorites</code> が［お気に入り］メニューの保存先であること</td><td>23.4</td><td>名称から。<strong>検証</strong>：regedit でお気に入りを追加し、キーの生成を確認する</td></tr>
+<tr><td class="num">28</td><td>regedit が揮発性キー・シンボリックリンクを区別表示しないこと</td><td>23.5</td><td>観測から。<strong>検証</strong>：既知のシンボリックリンク（HKCU 自体）の表示を確認する</td></tr>
+<tr><td class="num">29</td><td><code>reg.exe</code> の <code>/reg:32</code>／<code>/reg:64</code> スイッチの存在</td><td>24.3</td><td>一般的な知識から。<strong>検証</strong>：<code>reg query /?</code> を実行する</td></tr>
+<tr><td class="num">30</td><td><code>Select</code>／<code>SafeBoot</code>／<code>ComputerName</code> など SYSTEM 配下各キーの意味</td><td>13.1／15.2</td><td>名称から。<strong>検証</strong>：機能ごとの個別文書を調査する</td></tr>
+<tr><td class="num">31</td><td><code>CloneTag</code>／<code>UPGOldOsPieces</code> の意味</td><td>13.2</td><td>値の内容から。<strong>検証</strong>：Sysprep・アップグレードの前後で値を比較する</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="r26"><span class="num">26.</span>制約事項・落とし穴・未確認事項</h2>
+
+<h3>26.1 レジストリを扱う際に踏みやすい落とし穴</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:40px">#</th><th style="width:250px">落とし穴</th><th>正しい理解</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><code>ProductName</code> で Windows のバージョンを判定する</td><td>本機（26H2）では<strong>「Windows 10 Pro」</strong>。<code>CurrentBuild</code> と <code>DisplayVersion</code> を使う</td></tr>
+<tr><td class="num">2</td><td><code>CurrentVersion</code> や <code>ReleaseId</code> を使う</td><td>それぞれ <code>6.3</code>（Windows 8.1）、<code>2009</code>（Windows 10 20H2）で固定されている</td></tr>
+<tr><td class="num">3</td><td>キー名の 255 文字制限を「1 断片あたり」と解釈する</td><td><strong>ベース キーからの絶対パス全体が 255 文字</strong></td></tr>
+<tr><td class="num">4</td><td>1 つのキーに値をいくらでも置ける</td><td><strong>1 キーの全値の合計に 64K 制限</strong>がある（R-11 に明記）</td></tr>
+<tr><td class="num">5</td><td>値には好きなだけデータを入れられる</td><td>latest 形式でも<strong>2,048 バイトを超える値はファイルに置くべき</strong>と公式が求めている。standard 形式（HKCU 等）は 1 MB 上限</td></tr>
+<tr><td class="num">6</td><td>32／64 ビット ビューは自動同期される</td><td><strong>レジストリ リフレクションは Windows 7 以降で削除済み。</strong>リダイレクトのみが残る</td></tr>
+<tr><td class="num">7</td><td>インストール済みソフトを <code>Uninstall</code> 1 か所で棚卸しする</td><td>本機では 64 ビット側 279／32 ビット側 223。<strong>両方＋HKCU の 3 か所を読む</strong></td></tr>
+<tr><td class="num">8</td><td>ポリシーを <code>WOW6432Node</code> にも書く</td><td>ポリシー キーは<strong>すべて共有</strong>で分裂しない</td></tr>
+<tr><td class="num">9</td><td>仮想化で書き込みが救われると期待する</td><td><strong>64 ビット プロセス・サービス・偽装中・マニフェスト指定済みプロセスでは仮想化されない。</strong>また <code>Software\Classes</code>／<code>Software\Microsoft\Windows</code>／<code>Software\Microsoft\Windows NT</code> は対象外</td></tr>
+<tr><td class="num">10</td><td>レジストリをサービスとアプリの IPC に使う</td><td><strong>サービスはグローバル ストア、32 ビット アプリは仮想ストアを読み書きするため、値が届かない</strong>（公式が具体例を挙げて警告）</td></tr>
+<tr><td class="num">11</td><td>サービスから <code>HKEY_CURRENT_USER</code> を使う</td><td>マッピングは<strong>プロセス初回参照時のスレッド コンテキストで確定し、以後変わらない</strong>。<code>RegOpenCurrentUser</code> を使う</td></tr>
+<tr><td class="num">12</td><td><code>HKEY_CLASSES_ROOT</code> に直接書き込む</td><td>書き込み先が <strong>HKLM 側か HKCU 側かは既存キーの有無で変わる</strong>。目的に応じて <code>HKLM\Software\Classes</code> または <code>HKCU\Software\Classes</code> を直接変更する</td></tr>
+<tr><td class="num">13</td><td>Credential Guard をレジストリ値の削除で無効化する</td><td><strong>削除では無効にならない場合がある。0 を設定する</strong>（第I編 16.2）</td></tr>
+<tr><td class="num">14</td><td><code>RegBack</code> にバックアップがあると思い込む</td><td><strong>1803 以降は空。</strong><code>EnablePeriodicBackup</code> で復活させられるが、推奨はシステムの復元</td></tr>
+<tr><td class="num">15</td><td>32 ビット向けメモリ管理キーを 64 ビット機で設定する</td><td><strong>効果がない</strong>と公式に明記されている</td></tr>
+<tr><td class="num">16</td><td>WMIC でレジストリを操作するスクリプトを書く</td><td><strong>WMIC は 2026-08 に削除済み。</strong>公式のレジストリ文書（R-11）がいまだに WMIC を案内している点に注意</td></tr>
+<tr><td class="num">17</td><td>リモート レジストリで HKCU を見ようとする</td><td><strong>リモートでは <code>HKEY_USERS</code> と <code>HKEY_LOCAL_MACHINE</code> の 2 つしか表示されない</strong></td></tr>
+<tr><td class="num">18</td><td><code>HKCU\Software\Classes</code> がローミングすると考える</td><td><strong>ローミング対象から除外されている</strong>（公式に明記）</td></tr>
+<tr><td class="num">19</td><td>PowerShell の <code>Get-ItemProperty</code> で値の型が分かると考える</td><td>型は返らない。<code>[Microsoft.Win32.Registry]</code> の <code>GetValueKind</code> を使う</td></tr>
+<tr><td class="num">20</td><td>PowerShell で <code>HKCR:</code> や <code>HKU:</code> がすぐ使えると考える</td><td><strong>既定の PSDrive は <code>HKLM:</code> と <code>HKCU:</code> のみ。</strong>他は <code>New-PSDrive</code> または <code>reg.exe</code> を使う</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>26.2 未確認事項</h3>
+<ol>
+<li><strong>Run／RunOnce キーの公式仕様</strong>：実行順序、接頭辞（<code>!</code>／<code>*</code>）、RunOnce の自動削除、RunOnceEx、セーフ モードでの扱い。公式 URL が 404 で正規 URL を特定できなかった（第22.1節）</li>
+<li><strong><code>EnablePeriodicBackup</code> の原文</strong>：検索結果の要約のみで、キー パス・型・値・タスク名の原文を確認していない（第25.2節）</li>
+<li><strong>.reg ファイルの形式仕様</strong>：ヘッダー、<code>hex(N)</code> の型対応、削除記法（第24.4節）</li>
+<li><strong>レジストリ シンボリックリンクの公式仕様</strong>：<code>SymbolicLinkValue</code>、同一ハイブ制限、揮発性（第12.2節）</li>
+<li><strong>ハイブ ファイル（regf）のバイナリ形式</strong>：Microsoft の公開仕様を確認できなかった</li>
+<li><strong>レジストリ トランザクション（KTM）の現行仕様</strong>：本調査では扱っていない</li>
+<li><strong><code>RegNotifyChangeKeyValue</code> による変更通知の詳細</strong>：<code>KEY_NOTIFY</code> アクセス権の存在は確認したが、API の詳細は扱っていない</li>
+<li><strong><code>HKLM\SYSTEM\Select</code> の 4 値の公式定義</strong>（第14.1節）</li>
+<li><strong>Winlogon の各値の公式リファレンス</strong>（第18.2節）</li>
+<li><strong><code>Control</code> 配下 100 超のサブキー、<code>CurrentVersion</code> 配下 173 サブキーの個別の意味</strong></li>
+<li><strong><code>ProductPolicy</code>／<code>DigitalProductId</code>／<code>DigitalProductId4</code> のバイナリ構造</strong></li>
+<li><strong>レジストリ キーの監査（SACL）の設定手順と、仮想化監査イベントのイベント ID</strong></li>
+<li><strong><code>reg flags</code> の公式リファレンス</strong>：R-12 の一覧に含まれず、R-07 に実行例のみ（第24.2節）</li>
+<li><strong>Windows 11 26H2 におけるレジストリ仕様の変更点</strong>：26H2 の IT 管理者向け文書が未公開のため確認できない</li>
+</ol>
+
+<h3>26.3 公式文書間の不整合（本調査で確認したもの）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:40px">#</th><th style="width:230px">不整合</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><code>HKEY_CURRENT_CONFIG</code> の支援ファイル</td><td>R-01 は「System, System.alt, System.log, System.sav」、<strong>R-11 はこれに加えて「Ntuser.dat, Ntuser.dat.log」を挙げる</strong>（第4.2節）</td></tr>
+<tr><td class="num">2</td><td>1 キーの値の合計サイズ 64K 制限</td><td><strong>R-11 には明記があるが、R-04（API リファレンス）には記載がない</strong>（第7.2節）</td></tr>
+<tr><td class="num">3</td><td><code>reg flags</code> の扱い</td><td><strong>R-12（reg commands）の一覧に含まれないが、R-07 は実行例を掲載している</strong>（第24.2節）</td></tr>
+<tr><td class="num">4</td><td>WMIC の案内</td><td><strong>R-11 は WMIC をレジストリ編集手段として案内しているが、WMIC は 2026-08 に削除済み</strong>（第24.1節）</td></tr>
+<tr><td class="num">5</td><td>文書の更新状況</td><td>R-01／R-02／R-06／R-07／R-08／R-10 の <code>ms.date</code> は <strong>2018-05-31</strong>（8 年以上前）。<code>updated_at</code> は 2025 年だが、内容の実質的な見直しが行われているかは判断できない</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>26.4 値の再確認が必要になるタイミング</h3>
+<ul>
+<li><strong>年次機能更新の提供時</strong>：第18章（<code>CurrentVersion</code> の値）、第13章（<code>Setup</code> の値）。特に <code>DisplayVersion</code>／<code>CurrentBuild</code>／<code>UBR</code></li>
+<li><strong>Windows 2000／XP 系の記述が残る出典の更新時</strong>：第7章（サイズ上限）、第5章（ファイル形式）</li>
+<li><strong>非推奨機能の削除時</strong>：第24.1節（WMIC・VBScript・システム ポリシーの案内が残っている）</li>
+<li><strong>仮想化の廃止告知が出た場合</strong>：第11章（Microsoft は「将来のバージョンから削除する意向」と明記している）</li>
+<li><strong>セキュリティ更新でレジストリの挙動が変わった場合</strong>：第8章（アクセス権）、第12章（シンボリックリンクの制限は MS10-020 に由来するとされる）</li>
+</ul>
+
+<footer>
+<p>Windows レジストリ技術仕様書（REG-SPEC-2026-01 v1.0）／作成日 2026-09-19。<br>
+出典は別冊B 出典一覧表（R-01 〜 R-21）。実機確認は Windows 11 Pro 26H2（10.0.26300.9457、Insider Release Preview）1 台による非昇格の実測。<br>
+<strong>本書には推測を含む記述が 31 か所ある（第25.3節に一覧）。推測箇所を実装の根拠に用いないこと。</strong><br>
+レジストリの変更は自己責任で行うこと。変更前に対象キーのエクスポートまたはシステム状態のバックアップを行うこと。</p>
+</footer>
+
+
+</div>
+</body>
+</html>

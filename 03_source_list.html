@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>別冊A 出典一覧表 — Windows 11 Enterprise</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html" class="current">別冊A 出典一覧表</a>
+  <a href="04_registry_spec.html">第III編 レジストリ技術仕様書</a>
+  <a href="05_registry_parameter_sheet.html">第IV編 レジストリ パラメータシート</a>
+  <a href="06_registry_source_list.html">別冊B レジストリ出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">APPENDIX A / SOURCE LIST</p>
+  <h1>Windows 11 Enterprise<br>出典一覧表</h1>
+  <table>
+    <tr><th>文書番号</th><td>W11E-SRC-2026-01（v1.0）</td></tr>
+    <tr><th>作成日・参照日</th><td>2026-09-19（すべての出典の参照日）</td></tr>
+    <tr><th>収録件数</th><td>26 件（Microsoft Learn 23 件／Microsoft 公式ブログ 1 件／第三者報道 1 件／検索結果要約 1 件）</td></tr>
+    <tr><th>用途</th><td>第I編・第II編の各記述の一次情報への追跡、および定期的な値の再確認</td></tr>
+  </table>
+</div>
+
+<h2>1. 出典の採用方針</h2>
+<ol>
+<li><strong>一次情報を優先</strong>：Microsoft Learn の記載を原則として採用した。ベンダー ブログ、コミュニティ記事、第三者メディア、Microsoft Q&amp;A の回答は、<strong>原則として値の根拠に採用していない</strong>。例外は S-02・S-14・S-26 の 3 件で、いずれも表の「取得方法」列にその旨を明記し、本文では <span class="tag dt">未確認</span> として扱っている。</li>
+<li><strong>「文書更新日」の記載</strong>：Microsoft Learn の各ページが持つ <code>ms.date</code>（著者による日付）と <code>updated_at</code>（ページ更新日）の両方を確認し、両者が異なる場合は「<em>ms.date</em>（更新 <em>updated_at</em>）」の形で併記した。</li>
+<li><strong>要約応答で取得した 2 件を明示</strong>：S-15（Policy CSP - Update）は分量が大きく、取得結果が原文マークダウンではなく<strong>要約形式</strong>で返った。S-14（Windows Autopatch hotpatch updates）は検索結果の要約のみを得た。したがって、これら 2 件に依拠する値（第II編 WUP 区分および HOT-003／HOT-004、LIC-012）は<strong>原文の文言そのままではない</strong>。第II編では <span class="tag dt">未確認</span> として扱い、設計に用いる前に原文を確認することを求めている。</li>
+<li><strong>404 となった URL の扱い</strong>：調査の過程で次の 3 つの URL が HTTP 404 を返した。いずれも推測で補わず、別経路で正規 URL を特定したか、未確認として扱った。
+  <ul>
+  <li><code>/windows/whats-new/whats-new-windows-11-version-26h1</code> → 正しくは <code>/windows/whats-new/windows-11-version-26h1</code>（S-05）</li>
+  <li><code>/windows/deployment/update/hotpatch-enterprise</code> → Intune 側の <code>/intune/device-updates/windows/configure-hotpatch</code>（S-13）に統合されている</li>
+  <li><code>/windows/win32/sysinfo/run-and-runonce-registry-keys</code> → 別冊Bで扱う。正規 URL を特定できず未確認とした</li>
+  </ul>
+</li>
+<li><strong>26H2 の扱い</strong>：調査基準日時点で Microsoft Learn に 26H2 の IT 管理者向けページが存在しない。ビルド番号は本機の実測（<code>CurrentBuild=26300</code>）で確認し、Release Preview 到達日と一般提供の見込みは S-02・S-26 に依拠したうえで <span class="tag dt">未確認</span> とした。</li>
+<li><strong>実機実測の位置づけ</strong>：本書の <span class="tag meas">実機</span> 表記は、Windows 11 Pro 26H2（10.0.26300.9457、Insider Release Preview）1 台での <code>reg query</code>／PowerShell による実測である。<strong>出典ではなく観測値であり、出典 ID は付さない（「—」と表記）。</strong>エディション・バージョン・ポリシー・OEM 設定により値は異なりうる。</li>
+<li><strong>採用しなかった情報</strong>：Windows 11 Enterprise のライセンス価格、リセラー固有の条件、OEM 各社の独自実装、Windows 365／AVD の内部仕様、Microsoft Defender for Endpoint と Intune の詳細仕様。これらは本書の対象外とした。</li>
+</ol>
+
+<h2>2. 出典一覧</h2>
+
+<h3>2.1 バージョン・ライフサイクル（S-01 〜 S-06）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:56px">ID</th><th style="width:250px">原題</th><th style="width:100px">文書更新日</th><th style="width:100px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-01</td><td>Windows 11 - release information</td><td>2026-09-14<br>（更新 2026-09-18）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/release-health/windows11-release-information</a><br>現行 4 バージョン（26H1／25H2／24H2／23H2）のビルド・提供開始日・エディション別更新終了日、LTSC 2024 の期間と「Enterprise LTSC に延長サポートなし」の注記、26H1 の位置づけと IoT Enterprise 非対応、リリース履歴（B／D／OOB の呼称と 2025-10 以降の全リビジョン）、サポート期間 24／36 か月の原則、Graph の Windows Updates API</td></tr>
+<tr><td class="id">S-02</td><td>Get ready for Windows 11, version 26H2（Windows IT Pro Blog）</td><td>2026<br>（正確な日付未確認）</td><td><strong>検索結果のみ<br>（本文未取得）</strong></td>
+<td><a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/get-ready-for-windows-11-version-26h2/4529367" target="_blank" rel="noopener">techcommunity.microsoft.com/blog/windows-itpro-blog/get-ready-for-windows-11-version-26h2/4529367</a><br>26H2 の存在と一般提供が 2026 年内に予定されていること。<strong>本文を取得していないため、第I編では 26H2 の仕様を未確認として扱っている</strong></td></tr>
+<tr><td class="id">S-03</td><td>Windows Commercial Licensing Overview</td><td>2026-05-27<br>（更新 2026-05-29）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/whats-new/windows-licensing" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/windows-licensing</a><br>流通チャネル別エディション表、Enterprise E3／E5 の位置づけとユーザー単位ライセンス、Enterprise 固有 OS 機能 7 件とクラウド機能 6 件、Pro／Enterprise の対応表、E3 使用権（5 インスタンス・36 か月・AVD／W365／VDA・FSLogix・LTSC・MDOP）、Microsoft 365 F3 の E3 に含まれない 3 件、Pro デバイスのまま E3 USL を使うシナリオ 5 件、VDA の単位</td></tr>
+<tr><td class="id">S-04</td><td>Windows 11 Enterprise and Education - Microsoft Lifecycle</td><td>2024-09-18<br>（更新 2026-02-10）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education" target="_blank" rel="noopener">learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education</a><br>21H2〜26H1 の開始日・終了日（PT 表記）、対象エディション（Education／Enterprise／Enterprise multi-session）、Modern Lifecycle Policy の適用</td></tr>
+<tr><td class="id">S-05</td><td>Windows 11, version 26H1 for IT pros</td><td>2026-02-10<br>（更新 2026-02-10）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/whats-new/windows-11-version-26h1" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/windows-11-version-26h1</a><br>「26H1 は機能更新プログラムではない」、Windows Update 非提供とインプレース更新不可、Snapdragon X2 シリーズ、24H2／25H2 が引き続き企業展開の推奨、<strong>26H1 から次期年次更新へ更新できない理由（異なる Windows コア）</strong>、サービシング期間</td></tr>
+<tr><td class="id">S-06</td><td>Plan for Windows 11</td><td>2025-03-27<br>（更新 2025-12-09）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/whats-new/windows-11-plan" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/windows-11-plan</a><br>展開計画の 5 ステップ、適格性判定（PC Health Check／Endpoint analytics）、管理対象／非管理対象デバイス、セーフガード ホールドの可視性、<strong>WSUS／Windows Update クライアント ポリシーでの展開はライセンス条項への代理同意になる旨</strong>、サービシングとライフサイクル、App Assure（99.7%／80 万アプリ／150 デバイス超）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.2 ハードウェア要件・エディション上限（S-07・S-11・S-12）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:56px">ID</th><th style="width:250px">原題</th><th style="width:100px">文書更新日</th><th style="width:100px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-07</td><td>Windows 11 requirements</td><td>2026-07-14<br>（更新 2026-07-21）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements</a><br>最小ハードウェア要件 8 項目、Home の MA 必須、Windows 10 からのアップグレード要件（2004 以降＋2021-09-14 更新）、S モードの扱い、機能別要件（BitLocker To Go・クライアント Hyper-V・DirectStorage・Windows Hello・スナップ 1920px・Wi-Fi 6E ほか）、仮想マシン要件（第 2 世代・vTPM・2 プロセッサ・4 GB・ホスト側の要件）</td></tr>
+<tr><td class="id">S-11</td><td>Memory Limits for Windows and Windows Server Releases</td><td>2025-06-11<br>（更新 2025-06-12）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases</a><br><strong>Windows 11 の物理メモリ上限表（Enterprise 6 TB／Pro WS 6 TB／Education 2 TB／Pro 2 TB／Home 128 GB、x64・ARM64 とも同値）</strong>、64 ビット Windows のアドレス空間・プール上限（128 TB／384 GB／128 GB／1 TB）</td></tr>
+<tr><td class="id">S-12</td><td>Memory Management Registry Keys</td><td>2018-05-31<br>（更新 2025-03-12）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/memory/memory-management-registry-keys" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/memory/memory-management-registry-keys</a><br><strong>これらのキーは 64 ビット システムでは効果がない旨</strong>、5 キー（NonPagedPoolLimit／PagedPoolLimit／SessionSpaceLimit／SystemCacheLimit／SystemPtesLimit）の型・値域（0〜2,048 MB）・丸め境界（PAE 有効 2 MB／無効 4 MB）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.3 サービシング・更新（S-09・S-13 〜 S-16）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:56px">ID</th><th style="width:250px">原題</th><th style="width:100px">文書更新日</th><th style="width:100px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-09</td><td>What's new in Windows 11, version 25H2 for IT pros</td><td>2025-10-03<br>（更新 2025-10-17）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/whats-new/whats-new-windows-11-version-25h2" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/whats-new-windows-11-version-25h2</a><br>eKB による更新、提供チャネルと <strong>WSUS／ConfigMgr の 2025-10-14 開始</strong>、一時的な企業向け機能制御（「管理対象」の定義と対象 4 機能）、Copilot+ PC 固有機能（40 TOPS／24H2 の 5 機能／25H2 の 4 機能）、受信トレイ アプリ削除ポリシー、Wi-Fi 7、Windows Backup for Organizations、quick machine recovery、タスクバー ピン留め（約 8 時間・PinGeneration）、エナジー セーバー、エクスプローラーと タスク マネージャーの変更（MT/s・CPU Utility）、<strong>25H2 での PowerShell 2.0 削除と WMIC のアンインストール</strong></td></tr>
+<tr><td class="id">S-13</td><td>Use Hotpatch With Windows Quality Updates - Microsoft Intune</td><td>2026-01-13<br>（更新 2026-04-29）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-hotpatch" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-updates/windows/configure-hotpatch</a><br>Hotpatch の定義と既定有効、<strong>VBS 必須</strong>、<strong>Arm64 の CHPE 無効化（<code>HotPatchRestrictions=1</code>）と「CHPE 有効のまま対応する予定はない」</strong>、ベースライン／Hotpatch カレンダー（1・4・7・10 月／8 か月）、ベースライン未適用時の挙動、ベースライン月／Hotpatch 月のバージョン アップグレードの違い、ロールバック非サポート、更新リング設定への非影響、テナント設定と品質更新ポリシーの優先順位、確認手順 6 ステップ、イベント <code>AllowRebootlessUpdates</code></td></tr>
+<tr><td class="id">S-14</td><td>Windows Autopatch hotpatch updates（前提条件一覧）</td><td>未確認</td><td><strong>検索結果の要約のみ</strong></td>
+<td><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-hotpatch-updates" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-hotpatch-updates</a><br>Hotpatch のライセンス要件（Enterprise E3／E5、M365 F3、Education A3／A5、M365 Business Premium、Windows 365 Enterprise）、OS 24H2 以降、x64 CPU。<strong>原文未取得のため、第II編では HOT-003／HOT-004／LIC-012 を未確認として扱う</strong></td></tr>
+<tr><td class="id">S-15</td><td>Policy CSP - Update</td><td>未確認</td><td><strong>要約応答</strong></td>
+<td><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update</a><br>延期・一時停止・アクティブ時間・期限・スケジュール インストール・<code>AllowAutoUpdate</code> の値域と既定値。<strong>取得結果が原文マークダウンではなく要約表であったため、第II編 WUP 区分の全行を未確認として扱う。</strong><code>AllowRebootlessUpdates</code> と <code>EngagedRestartDeadline</code> は要約応答でも値域を得られなかった</td></tr>
+<tr><td class="id">S-16</td><td>Extended Security Updates (ESU) program for Windows 10</td><td>2025-11-17<br>（更新 2025-11-17）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/extended-security-updates</a><br>対象は Windows 10 22H2、最大 3 年、年 1 は 2025 年 11 月開始、<strong>61 USD／台と毎年 2 倍</strong>、<strong>年単位購入と累積性</strong>、最小 1 ライセンス、MAK の利用開始時期、追加費用なしの 9 系統、Windows 365 接続エンドポイントの 3 年、ESU に含まれないもの 4 点とサポート範囲</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.4 セキュリティ（S-17 〜 S-23・S-25）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:56px">ID</th><th style="width:250px">原題</th><th style="width:100px">文書更新日</th><th style="width:100px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-17</td><td>Configure Credential Guard</td><td>2026-03-29<br>（更新 2026-03-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure</a><br><strong>22H2 以降の既定有効化</strong>と明示構成の優先、更新前に無効だったデバイスの扱い、ドメイン参加前の有効化推奨、Intune／GPO／レジストリの各構成（<code>EnableVirtualizationBasedSecurity</code>／<code>RequirePlatformSecurityFeatures</code>／<code>LsaCfgFlags</code>）、<strong>「値の削除では無効化できない場合がある」</strong>、UEFI ロック解除手順と物理的存在の必要、動作確認 3 方法、イベント ID 13〜17、VM のホスト側無効化コマンド</td></tr>
+<tr><td class="id">S-18</td><td>How User Account Control works</td><td>2026-04-23<br>（更新 2026-04-25）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works</a><br>2 トークン方式と <code>explorer.exe</code> からのトークン継承、整合性レベル、資格情報プロンプトと同意プロンプト、<strong>昇格プロンプトの色分け（灰色／黄色）</strong>、セキュア デスクトップ、<strong>Windows Server 2019 以降はセキュア デスクトップに貼り付け不可</strong></td></tr>
+<tr><td class="id">S-19</td><td>User Account Control settings and configuration</td><td>2026-05-14<br>（更新 2026-05-15）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/settings-and-configuration" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/settings-and-configuration</a><br>UAC 全 10 設定の説明と既定値、GPO パスと既定値表、LocalPoliciesSecurityOptions CSP 名、<strong>レジストリ値 11 種の名前・値・既定値</strong>、UIAccess の「安全な場所」3 か所、署名検証は設定によらず常に適用される旨</td></tr>
+<tr><td class="id">S-20</td><td>Administrator protection</td><td>2026-08-27<br>（更新 2026-08-27）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/</a><br><strong>KB5120998 での提供開始と既定オフ</strong>、対応エディション 4 種と非対応環境（W365／AVD／Server）、ジャストインタイム昇格・プロファイル分離・自動昇格なし・Windows Hello 統合、Intune／GPO／CSP／Windows セキュリティの各構成、<strong>ETW イベント 15031／15032 と記録内容</strong>、<strong>有効化してはいけないケース（Hyper-V／WSL を含む）</strong>、SSO・ネットワーク ドライブ・プロファイル分離の制約、リモート昇格の 2 ポリシー</td></tr>
+<tr><td class="id">S-21</td><td>BitLocker Overview</td><td>2026-08-24<br>（更新 2026-08-24）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/</a><br>対応エディションとライセンス資格、<strong>有効化と管理でライセンス要件が異なる旨</strong>、TPM 1.2 以降・TCG 準拠ファームウェア・UEFI 必須、パーティション要件（350 MB／250 MB・FAT32／NTFS）、パスワード オプションが既定無効である理由、<strong>24H2 での DMA・HSTI／モダン スタンバイ要件の撤廃</strong>、クリア キーの削除条件（Entra／AD DS／MSA／ローカルのみ）、<strong>既定 XTS-AES 128 ビットと ESP による制御</strong>、<code>PreventDeviceEncryption</code>、オフ後は自動再有効化されない旨、<code>msinfo32</code> での確認</td></tr>
+<tr><td class="id">S-22</td><td>Requirements to use AppLocker</td><td>2024-09-11<br>（更新 2025-02-24）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/requirements-to-use-applocker" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/requirements-to-use-applocker</a><br><strong>KB5024351 によるエディション制限の撤廃</strong>、OS 別の構成可否・適用可否・ルール コレクション 5 種、2004 より前の GP／MDM の違い、利用に必要な 3 条件。<strong>URL パスが <code>app-control-for-business/applocker/</code> であることから、WDAC の App Control for Business への改称と AppLocker の統合が確認できる</strong></td></tr>
+<tr><td class="id">S-23</td><td>SMB Security Enhancements</td><td>2025-07-01<br>（更新 2025-07-22）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security</a><br>AES-256-GCM／CCM の追加と<strong>既定は AES-128-GCM</strong>、AES-128-GMAC 署名、SMB Direct の暗号化、<code>RejectUnencryptedAccess</code> の既定 <code>$true</code>、<strong>事前認証整合性は SMB 3.1.1 の必須機能だが SMB 1.0 へのダウングレードは防げない</strong>、イベント ID 1003／1005、SMB 1.0 の既定非インストール（1709 以降）、EFS／BitLocker との無関係、WAN アクセラレーターとの相性</td></tr>
+<tr><td class="id">S-25</td><td>Security baselines guide</td><td>2025-08-18<br>（更新 2025-08-18）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines</a><br>ベースラインの定義、<strong>グループ ポリシー設定 3,000 超＋IE11 設定 1,800 超＝4,800 の背景</strong>、設計原則 3 項目、入手方法 3 系統（SCT／MDM セキュリティ ベースライン／Intune）、対応エディションとライセンス資格</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.5 AI 機能・非推奨／削除（S-08・S-10・S-24・S-26）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:56px">ID</th><th style="width:250px">原題</th><th style="width:100px">文書更新日</th><th style="width:100px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-08</td><td>Deprecated features in the Windows client</td><td>2026-08-25<br>（更新 2026-08-27）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/deprecated-features</a><br>非推奨機能の全表（約 60 行）。特に WMIC（2026-08 更新の記載を含む）、PowerShell 2.0、DirectAccess、NTLM、VBScript、MDOP（2026-04-14）、SRP、MSDT、Steps Recorder、WebDAV、リモート メールスロット、Computer Browser、TLS 1.0／1.1、RSA 2048 ビット未満、レガシ コンソール モード、ダイナミック ディスク、SIB、音声認識、Adobe Type1、3D Viewer、レガシ Web View、デバイス メタデータ、LPR／LPD、Location History、VBS エンクレーブ、NPLogonNotify／<code>EnableMPRNotifications</code>、Wi-Fi WEP／TKIP、IPv4/6 移行技術、<code>wusa.exe /uninstall /quiet</code>、RSS による追跡方法</td></tr>
+<tr><td class="id">S-10</td><td>Manage Recall for Windows clients</td><td>2025-12-10<br>（更新 2025-12-10）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/client-management/manage-recall" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/client-management/manage-recall</a><br><strong>管理対象デバイスでの既定無効・削除</strong>、「管理対象の商用デバイス」の定義、システム要件（40 TOPS／16 GB／8 論理プロセッサ／256 GB／Secured-core／50 GB・25 GB）、<strong>ストレージ割り当て既定値（25／75／150 GB）とポリシー値（10〜150 GB）・保持期間（30〜180 日）</strong>、ポリシー 8 種と Enterprise・Education 限定の範囲、DLP 統合（Purview のみ・ウィンドウ単位）、EEA のエクスポート、対応ブラウザー、既定フィルターされる RDP クライアント、<code>Enable-WindowsOptionalFeature</code> による手動展開、<strong>Click to Do ポリシーが Recall 内に影響しない旨</strong>、BYOD の考慮 4 点、<code>ms-recall</code>、<code>WDA_EXCLUDEFROMCAPTURE</code>、最適化言語 6 種（日本語を含む）</td></tr>
+<tr><td class="id">S-24</td><td>Features and functionality removed in Windows client</td><td>2026-08-25<br>（更新 2026-08-27）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/whats-new/removed-features" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/whats-new/removed-features</a><br>削除済み機能の全表。特に <strong>WMIC（2026-08）</strong>、PowerShell 2.0（2025-08）、Location History（2025-03-25）、DES（2025-09）、NTLMv1（24H2）、WIP（24H2）、MDAG for Edge（24H2）、WordPad（2024-10-01）、Windows Mixed Reality（24H2、<strong>Steam 連携は 2026-11 まで</strong>）、PNRP API（24H2）、IE11（2022-06-15）、Windows To Go（2004）、ReFS 作成可能エディション（1709）</td></tr>
+<tr><td class="id">S-26</td><td>Windows 11 version 26H2 に関する第三者報道（Windows Central／BetaNews／VideoCardz ほか）</td><td>2026-08 〜 2026-09</td><td><strong>検索結果のみ<br>（本文未取得）</strong></td>
+<td>検索エンジン経由で複数媒体を確認。<strong>26H2（ビルド 26300.9278）が 2026-08-27 に Release Preview チャネルへ到達したこと、一般提供は 2026 年内に予定されているが日付は未確定であること。</strong>Microsoft 一次情報ではないため、第I編・第II編では <span class="tag dt">未確認</span> として扱い、ビルド番号（26300）は本機の実測で裏付けた</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>3. 出典と第I編・第II編の対応（主要項目）</h2>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:250px">論点</th><th style="width:110px">出典</th><th>第I編・第II編での所在</th></tr></thead>
+<tbody>
+<tr><td>バージョン別のサポート終了日</td><td>S-01／S-04</td><td>第I編 4.2／第II編 VER-005〜VER-030</td></tr>
+<tr><td>Enterprise 固有機能の実態</td><td>S-03</td><td>第I編 2.2／第II編 EDI-008〜EDI-013</td></tr>
+<tr><td>物理メモリ上限 6 TB</td><td>S-11</td><td>第I編 8.1／第II編 CAP-001〜CAP-006</td></tr>
+<tr><td>Hotpatch の前提と運用</td><td>S-13（一部 S-14）</td><td>第I編 第13章／第II編 HOT-001〜HOT-027</td></tr>
+<tr><td>Credential Guard の既定有効化</td><td>S-17</td><td>第I編 16.1〜16.4／第II編 SEC-001〜SEC-019</td></tr>
+<tr><td>UAC レジストリ値と既定値</td><td>S-19</td><td>第I編 17.2／第II編 UAC-001〜UAC-014</td></tr>
+<tr><td>Administrator protection の制約</td><td>S-20</td><td>第I編 17.4／第II編 UAC-020〜UAC-041</td></tr>
+<tr><td>24H2 のデバイス暗号化要件撤廃</td><td>S-21</td><td>第I編 18.3／第II編 BDE-003〜BDE-004</td></tr>
+<tr><td>AppLocker のエディション制限撤廃</td><td>S-22</td><td>第I編 19.1／第II編 APP-001〜APP-002</td></tr>
+<tr><td>Recall のポリシーと既定値</td><td>S-10</td><td>第I編 第22章／第II編 AIF-001〜AIF-038</td></tr>
+<tr><td>非推奨・削除済み機能</td><td>S-08／S-24</td><td>第I編 第25章／第II編 DEP-001〜DEP-033</td></tr>
+<tr><td>Windows 10 ESU の条件</td><td>S-16</td><td>第I編 第15章／第II編 ESU-001〜ESU-016</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>4. 更新時の再確認手順</h2>
+<ol>
+<li><strong>毎月第 2 火曜日の翌日</strong>：S-01 を開き、現行バージョン表の「最新リビジョン」「最新ビルド」列を確認する。第II編 VER-031〜VER-034 を更新する。</li>
+<li><strong>毎年 9 月〜11 月</strong>：年次機能更新の一般提供に伴い、S-01 の現行バージョン表が入れ替わる。新バージョンの what's new ページ（S-09 に相当）を確認し、第I編 第3章・第4章・第12章と第II編 VER／UPD 区分を更新する。</li>
+<li><strong>毎年 1・4・7・10 月</strong>：S-13 の Hotpatch カレンダーと対応 OS 一覧を確認する。</li>
+<li><strong>S-08・S-24 の RSS 更新時</strong>：第I編 第25章と第II編 DEP 区分を更新する。RSS の <code>locale</code> 変数は <code>ja-jp</code> に変更できる。</li>
+<li><strong>26H2 の一般提供時</strong>：S-02・S-26 に依拠した未確認事項をすべて見直し、Microsoft Learn の 26H2 ページが公開されたら出典として追加する。</li>
+<li><strong>S-15 の原文確認</strong>：第II編 WUP 区分は要約応答に依拠している。Windows Update ポリシーを設計する際は、必ず S-15 の URL で原文の値域と既定値を確認する。</li>
+</ol>
+
+<h2>5. 扱わなかった領域</h2>
+<ul>
+<li>Windows 11 Enterprise のライセンス価格、割引、リセラー固有の条件（ESU の公表単価を除く）</li>
+<li>OEM 各社の独自実装、ファームウェア設定手順、Secured-core PC の認定要件の詳細</li>
+<li>Windows Server、Windows 365、Azure Virtual Desktop の内部仕様（Windows 11 Enterprise の使用権に関わる範囲のみ言及）</li>
+<li>Microsoft Defender for Endpoint、Microsoft Intune、Configuration Manager の詳細仕様（既存の別成果物で扱う）</li>
+<li>アプリケーション互換性の個別事例、App Assure の申込手順</li>
+<li>Windows 11 Enterprise LTSC 2024 に含まれない機能の完全な一覧</li>
+<li>Windows LAPS、Smart App Control、Windows Firewall、Defender ウイルス対策の詳細仕様</li>
+<li>Enterprise multi-session の同時セッション数などの制限（Azure Virtual Desktop 側の文書に分散）</li>
+</ul>
+
+<footer>
+<p>Windows 11 Enterprise 出典一覧表（W11E-SRC-2026-01 v1.0）／作成日・参照日 2026-09-19。<br>
+全 26 件。Microsoft Learn 23 件、Microsoft 公式ブログ 1 件（本文未取得）、第三者報道 1 件（本文未取得）、検索結果要約 1 件。<br>
+本文未取得・要約応答の出典に依拠する記述は、第I編・第II編で <span class="tag dt">未確認</span> として明示している。</p>
+</footer>
+
+</div>
+</body>
+</html>

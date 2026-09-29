@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 11 Enterprise 技術仕様書・パラメータシート／レジストリ技術仕様書・パラメータシート 一式</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html" class="current">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊A 出典一覧表</a>
+  <a href="04_registry_spec.html">第III編 レジストリ技術仕様書</a>
+  <a href="05_registry_parameter_sheet.html">第IV編 レジストリ パラメータシート</a>
+  <a href="06_registry_source_list.html">別冊B レジストリ出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT SET / WINDOWS 11 ENTERPRISE &amp; WINDOWS REGISTRY</p>
+  <h1>Windows 11 Enterprise 技術仕様書・パラメータシート<br>／Windows レジストリ 技術仕様書・パラメータシート 一式</h1>
+  <table>
+    <tr><th>文書体系</th><td>
+      <strong>第I部（Windows 11 Enterprise）</strong>：第I編 技術仕様書（W11E-SPEC-2026-01）／第II編 パラメータシート（W11E-PARAM-2026-01）／別冊A 出典一覧表（W11E-SRC-2026-01）<br>
+      <strong>第II部（Windows レジストリ）</strong>：第III編 技術仕様書（REG-SPEC-2026-01）／第IV編 パラメータシート（REG-PARAM-2026-01）／別冊B 出典一覧表（REG-SRC-2026-01）
+    </td></tr>
+    <tr><th>版・作成日</th><td>v1.0／2026-09-19</td></tr>
+    <tr><th>調査基準日</th><td>2026-09-19（すべての出典の参照日。Windows 11 のサポート対象は 25H2／24H2／23H2、特定ハードウェア向けに 26H1、次期年次更新として 26H2 が Release Preview 段階）</td></tr>
+    <tr><th>調査対象</th><td>
+      <strong>第I部</strong>：Windows 11 Enterprise（21H2〜26H2、Enterprise LTSC 2024、Enterprise multi-session、IoT Enterprise を含む）の製品体系・バージョン・ライフサイクル・ハードウェア要件・エディション上限・ライセンス体系・サービシング（Hotpatch を含む）・Windows Update 制御値・Windows 10 ESU・セキュリティ基盤（VBS／Credential Guard／LSA 保護）・UAC と Administrator protection・BitLocker／PDE・アプリ制御・ID／サインイン・SMB 堅牢化・AI 機能（Copilot+ PC／Recall）・仮想化機能・回復機能・セキュリティ ベースライン・非推奨／削除済み機能<br>
+      <strong>第II部</strong>：regedit.exe で参照できるレジストリ階層の全体構造（ルートキー／ハイブ／ファイル）・値の型・サイズ上限・アクセス権・WOW64 リダイレクト・仮想化・シンボリックリンク・HKLM\SYSTEM／HKLM\SOFTWARE／HKCU／HKU／HKCR／HKCC の主要キーと値の意味・自動起動キー・ポリシーキー体系・バックアップと復元・regedit.exe／reg.exe の機能
+    </td></tr>
+    <tr><th>出典</th><td>別冊A 26 件／別冊B 21 件（Microsoft 公式文書を一次情報とする方針。本文未取得の出典 4 件を含み、各別冊に明示。参照日 2026-09-19）</td></tr>
+    <tr><th>実機検証</th><td>Windows 11 Pro 26H2（OS ビルド 10.0.26300.9457、CompositionEditionID = Enterprise）上で <code>reg query</code> ／ PowerShell によりレジストリ実測を併用。実測値は <span class="tag meas">実機確認</span> で明示</td></tr>
+  </table>
+</div>
+
+<div class="note">
+<p><strong>確度の三区分。</strong>本書では、すべての記述を次の 3 区分で明示する。レジストリは仕様の全量が公開されていないため、第II部では特にこの区分を厳密に運用した。</p>
+<ul>
+<li><span class="tag fact">公式</span>&nbsp;Microsoft 公式文書に原文の記載があるもの。別冊の出典 ID で追跡できる。</li>
+<li><span class="tag meas">実機確認</span>&nbsp;公式文書に記載がない、または記載はあるが本機での実値を確認したもの。<strong>本機 1 台の実測であり、エディション・バージョン・適用ポリシー・OEM 設定により異なりうる。</strong></li>
+<li><span class="tag est">推測</span>&nbsp;<strong>公式文書に記載がなく、実測でも確定できないため、動作・命名規則・周辺文書からの推論で記述したもの。</strong>実装の根拠としては使用せず、必ず検証すること。</li>
+</ul>
+</div>
+
+<h2>文書構成</h2>
+
+<h3>第I部　Windows 11 Enterprise</h3>
+<div class="cards">
+  <div class="card">
+    <h3>第I編　技術仕様書</h3>
+    <p>全 26 章。エディション体系とバージョン／ビルドの対応、ライフサイクル、最小ハードウェア要件と機能別要件、エディション別の物理メモリ上限、E3／E5 の使用権、サービシングと Hotpatch、Windows Update 制御、Windows 10 ESU、VBS／Credential Guard／LSA 保護、UAC と Administrator protection、BitLocker とデバイス暗号化、アプリ制御、SMB 堅牢化、Copilot+ PC と Recall、仮想化、回復、セキュリティ ベースライン、非推奨／削除済み機能までを叙述形式で整理。制約事項と未確認事項も明記。</p>
+    <a href="01_technical_spec.html">→ 01_technical_spec.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>第II編　パラメータシート</h3>
+    <p>18 区分・442 パラメータ。「ID／パラメータ／既定値／設定可能範囲・上限／単位／適用スコープ／確度／出典」の 8 列で一覧化。キーワード検索と区分フィルタを内蔵。</p>
+    <a href="02_parameter_sheet.html">→ 02_parameter_sheet.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>別冊A　出典一覧表</h3>
+    <p>全 26 出典の書誌情報（原題／文書更新日／取得方法／URL／主な参照箇所）。採用方針、要約応答で取得した出典の明示、404 となった URL の扱い、更新時の再確認手順、扱わなかった領域を収録。</p>
+    <a href="03_source_list.html">→ 03_source_list.html を開く</a>
+  </div>
+</div>
+
+<h3>第II部　Windows レジストリ</h3>
+<div class="cards">
+  <div class="card">
+    <h3>第III編　レジストリ技術仕様書</h3>
+    <p>全 26 章。regedit.exe で見える階層をそのまま辿れる構成。ルートキー 7 種、ハイブとファイルの対応、値の型 14 種、サイズ上限、アクセス権、WOW64 リダイレクト、仮想化、シンボリックリンク、HKLM\SYSTEM／HKLM\SOFTWARE／HKCU／HKU の主要キーと値の意味、自動起動キー、ポリシーキー体系、バックアップと復元、regedit.exe／reg.exe の機能、本機での実測結果、推測箇所の一覧までを収録。</p>
+    <a href="04_registry_spec.html">→ 04_registry_spec.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>第IV編　レジストリ パラメータシート</h3>
+    <p>18 区分・396 パラメータ。「ID／キー パス／値の名前／型／既定値／意味・設定可能範囲／確度／出典」の 8 列で一覧化。キーワード検索と区分フィルタを内蔵。</p>
+    <a href="05_registry_parameter_sheet.html">→ 05_registry_parameter_sheet.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>別冊B　レジストリ出典一覧表</h3>
+    <p>全 21 出典の書誌情報。加えて「公式に文書化されていない領域」の一覧と、本書で推測として扱った 31 項目の根拠・検証方法を明記。</p>
+    <a href="06_registry_source_list.html">→ 06_registry_source_list.html を開く</a>
+  </div>
+</div>
+
+<h2>調査基準日時点の要点（2026-09-19）</h2>
+
+<div class="kpi">
+  <div><b>25H2</b><span>企業展開の推奨バージョン（ビルド 26200）。Enterprise は 2028-10-10 まで</span></div>
+  <div><b>2026-10-13</b><span>24H2 の Home／Pro サポート終了日（Enterprise は 2027-10-12）</span></div>
+  <div><b>2026-11-10</b><span>23H2 Enterprise サポート終了日</span></div>
+  <div><b>26H1</b><span>新規ハードウェア専用。既存機へのインプレース更新は提供されない</span></div>
+  <div><b>6 TB</b><span>Windows 11 Enterprise の物理メモリ上限（Pro は 2 TB）</span></div>
+  <div><b>8+4</b><span>Hotpatch の年間構成（Hotpatch 月 8・ベースライン月 4）</span></div>
+</div>
+
+<h3>第I部で特に注意すべき確定事実</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:44px">#</th><th style="width:250px">論点</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>26H1 は「機能更新プログラムではない」</td><td>Windows Update では提供されず、既存デバイスへのインプレース更新もできない。さらに <strong>26H1 のデバイスは 2026 年下半期の次期年次更新に更新できない</strong>（Windows コアが異なるため）。IoT Enterprise は 26H1 非対応</td></tr>
+<tr><td class="num">2</td><td>24H2 の Home／Pro は 2026-10-13 終了</td><td>本書作成の約 3 週間後。Enterprise／Education は 2027-10-12 まで 1 年の猶予がある</td></tr>
+<tr><td class="num">3</td><td>Hotpatch は VBS 必須</td><td>VBS が無効なデバイスは自動的に LCU（再起動あり）に切り替わる。Arm64 では <code>HotPatchRestrictions=1</code> による CHPE 無効化が必須で、<strong>CHPE 有効のまま対応する予定はない</strong></td></tr>
+<tr><td class="num">4</td><td>Credential Guard は 22H2 以降で既定有効</td><td>ただし更新前に明示的に無効化されていたデバイスは、更新後も無効のまま。レジストリで無効化する場合は<strong>値の削除では足りず 0 を設定</strong>する必要がある</td></tr>
+<tr><td class="num">5</td><td>24H2 でデバイス暗号化の前提条件が撤廃</td><td>DMA と HSTI／モダン スタンバイの要件が削除され、<strong>対象デバイスが大幅に増えた</strong>。既定の暗号化方式は XTS-AES 128 ビット。抑止は <code>PreventDeviceEncryption=1</code></td></tr>
+<tr><td class="num">6</td><td>Administrator protection は既定オフ</td><td>KB5120998（2026-08）で利用可能。<strong>Windows 365／AVD／Hyper-V／WSL を使うデバイスでは有効化しない</strong>ことが明記されている。昇格セッションに SSO 資格情報が引き継がれない</td></tr>
+<tr><td class="num">7</td><td>Recall は管理対象デバイスで既定削除</td><td>管理者が有効化しても<strong>スナップショット保存はユーザーの明示的オプトインが必須</strong>。ストレージ／フィルター系ポリシーは Enterprise・Education エディション限定</td></tr>
+<tr><td class="num">8</td><td>AppLocker のエディション制限は撤廃済み</td><td>KB5024351 により Windows 10 2004 以降と全 Windows 11 で<strong>エディションを問わず適用（enforce）可能</strong>。Enterprise 限定という旧知識は誤り</td></tr>
+<tr><td class="num">9</td><td>WMIC は 2026-08 に完全削除</td><td>24H2 以降で FoD としても提供されない。25H2 の機能更新適用時に WMIC はアンインストールされる。PowerShell 2.0 も 25H2 で削除</td></tr>
+<tr><td class="num">10</td><td>Windows 10 ESU は累積購入</td><td>2 年目から購入する場合も<strong>1 年目の費用を遡って支払う必要がある</strong>。1 年目 61 USD／台、以後毎年 2 倍、最大 3 年</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>第II部で特に注意すべき確定事実</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:44px">#</th><th style="width:250px">論点</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><code>ProductName</code> は当てにならない</td><td>本機（26H2）の <code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProductName</code> は <strong>「Windows 10 Pro」のまま</strong>。同様に <code>CurrentVersion=6.3</code>、<code>ReleaseId=2009</code> も古い値で固定されている <span class="tag meas">実機確認</span></td></tr>
+<tr><td class="num">2</td><td>キー名は 255 文字、値名は 16,383 文字</td><td>キー名の 255 文字は<strong>ベースキーからの絶対パス全体</strong>を含む。ツリーの深さは 512 階層、1 回の API 呼び出しで作れるのは 32 階層まで</td></tr>
+<tr><td class="num">3</td><td>1 キーの値の合計に 64K 制限</td><td>個々の値のサイズは「使用可能メモリ」（latest 形式）だが、<strong>1 つのキーが持つ全値の合計サイズには 64K の制限</strong>があるとトラブルシューティング文書に明記されている</td></tr>
+<tr><td class="num">4</td><td>ハイブの最大サイズは 2 GB</td><td>ただし SYSTEM ハイブは別で、x64 では<strong>物理メモリの 50%、上限 1.5 GB</strong></td></tr>
+<tr><td class="num">5</td><td>RegBack は 1803 以降空</td><td>自動バックアップは停止済み。<code>EnablePeriodicBackup=1</code> で復活させられるが、<strong>Microsoft の推奨はシステムの復元</strong></td></tr>
+<tr><td class="num">6</td><td>レジストリ リフレクションは削除済み</td><td>Windows 7／Server 2008 R2 以降、32／64 ビット ビュー間の自動同期は行われない。<strong>リダイレクト（Wow6432Node）のみが残る</strong></td></tr>
+<tr><td class="num">7</td><td>仮想化は 64 ビット プロセスでは働かない</td><td>32 ビットの対話型プロセスかつ <code>HKLM\Software</code> 配下のみ。<code>Software\Classes</code>、<code>Software\Microsoft\Windows</code>、<code>Software\Microsoft\Windows NT</code> は対象外</td></tr>
+<tr><td class="num">8</td><td>HKCU のマッピングはプロセス初回参照時に固定</td><td>最初に HKCU を参照したスレッドのセキュリティ コンテキストで決まり、<strong>以後スレッドのコンテキストが変わっても変わらない</strong>。サービスや偽装を行うコードでは <code>RegOpenCurrentUser</code> を使う</td></tr>
+<tr><td class="num">9</td><td>シンボリックリンクは同一ハイブ内のみ</td><td>MS10-020 以降、信頼されないハイブから信頼されるハイブへのリンクは作成できない。<span class="tag est">推測を含む</span>（統合的な公式解説が存在せず、API リファレンスと周辺情報からの整理）</td></tr>
+<tr><td class="num">10</td><td>2,048 バイトを超える値はファイルへ</td><td>公式ガイドラインとして明記。レジストリの性能を保つため、長い値はファイルに格納し、パスだけをレジストリに置く</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>本書の使い方</h2>
+<ol>
+<li><strong>仕様の確認</strong>：第I編・第III編を読み、対象領域の考え方と制約を把握する。</li>
+<li><strong>値の参照</strong>：第II編・第IV編を検索する。区分フィルタとキーワード検索が使える（例：「Hotpatch」「TOPS」「LsaCfgFlags」「Wow6432Node」「64K」）。</li>
+<li><strong>一次情報の確認</strong>：各行の「出典」列の ID を別冊A・別冊Bで引き、URL から原文を確認する。<strong>数値は変更されうるため、実装前には必ず原文を確認すること。</strong></li>
+<li><strong>推測箇所の扱い</strong>：<span class="tag est">推測</span> の行は設計の根拠にしない。第III編 第25章に推測箇所を一覧化し、それぞれの検証方法を示した。</li>
+</ol>
+
+<div class="warn">
+<p><strong>レジストリ編集に関する警告（Microsoft 公式文書の記載）。</strong>「レジストリ エディターやその他の方法でレジストリを誤って変更すると、深刻な問題が発生する可能性があります。これらの問題により、オペレーティング システムの再インストールが必要になる場合があります。Microsoft はこれらの問題を解決できることを保証できません。レジストリの変更は自己責任で行ってください。」本書第IV編に記載した値は仕様の説明を目的としたものであり、変更を推奨するものではない。</p>
+</div>
+
+<footer>
+<p>Windows 11 Enterprise／Windows レジストリ 技術仕様書・パラメータシート 一式 v1.0／作成日 2026-09-19。<br>
+第I部 出典 26 件・第II部 出典 21 件（参照日 2026-09-19）。実機検証環境：Windows 11 Pro 26H2（10.0.26300.9457）。</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第IV編 レジストリ パラメータシート — Windows レジストリ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊A 出典一覧表</a>
+  <a href="04_registry_spec.html">第III編 レジストリ技術仕様書</a>
+  <a href="05_registry_parameter_sheet.html" class="current">第IV編 レジストリ パラメータシート</a>
+  <a href="06_registry_source_list.html">別冊B レジストリ出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT IV / REGISTRY PARAMETER SHEET</p>
+  <h1>Windows レジストリ<br>パラメータシート</h1>
+  <table>
+    <tr><th>文書番号</th><td>REG-PARAM-2026-01（v1.0）</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>収録件数</th><td>18 区分・396 パラメータ</td></tr>
+    <tr><th>列の意味</th><td>ID／キー パス（または対象）／値の名前・要素／型／既定値・本機値／意味・設定可能範囲／確度／出典（別冊Bの出典 ID）</td></tr>
+    <tr><th>凡例</th><td><span class="tag fact">公式</span> 公式文書に原文あり　<span class="tag meas">実機</span> 本機実測　<span class="tag est">推測</span> 公式記載なし・推論　<span class="tag dt">未確認</span> 原文未確認　「—」該当なし</td></tr>
+  </table>
+</div>
+
+<div class="warn">
+<p><strong>本表は仕様の説明であり、値の変更を推奨するものではない。</strong>レジストリを誤って変更すると、OS の再インストールが必要になる場合がある。変更前に対象キーのエクスポートまたはシステム状態のバックアップを行うこと。<strong><span class="tag est">推測</span> と <span class="tag dt">未確認</span> の行は、実装の根拠に用いないこと。</strong></p>
+</div>
+
+<div class="filter">
+  <input id="q" type="search" placeholder="キーワード検索（例：255、64K、Wow6432Node、LsaCfgFlags、VirtualStore、REG_MULTI_SZ）">
+  <select id="grp">
+    <option value="">すべての区分</option>
+    <option value="RTK">RTK｜ルートキー（定義済みキー）（20）</option>
+    <option value="HIV">HIV｜ハイブとファイル（30）</option>
+    <option value="TYP">TYP｜値の型（19）</option>
+    <option value="LIM">LIM｜サイズ上限・格納上限（17）</option>
+    <option value="ACL">ACL｜アクセス権とセキュリティ（19）</option>
+    <option value="W64">W64｜WOW64 リダイレクト（42）</option>
+    <option value="VIR">VIR｜レジストリ仮想化（17）</option>
+    <option value="LNK">LNK｜シンボリックリンク（11）</option>
+    <option value="SYS">SYS｜HKLM\SYSTEM の構造（20）</option>
+    <option value="CTL">CTL｜CurrentControlSet\Control（45）</option>
+    <option value="SVC">SVC｜Services の定義値（28）</option>
+    <option value="SWV">SWV｜SOFTWARE 配下の値（33）</option>
+    <option value="WLG">WLG｜Winlogon（12）</option>
+    <option value="POL">POL｜ポリシー キー（23）</option>
+    <option value="RUN">RUN｜自動起動（14）</option>
+    <option value="USR">USR｜HKCU・HKU・HKCR（14）</option>
+    <option value="TOL">TOL｜ツールと API（20）</option>
+    <option value="BAK">BAK｜バックアップと復元（12）</option>
+  </select>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl reg" id="ps">
+<thead>
+<tr>
+  <th style="width:74px">ID</th>
+  <th style="width:250px">キー パス／対象</th>
+  <th style="width:190px">値の名前・要素</th>
+  <th style="width:98px">型</th>
+  <th style="width:120px">既定値・本機値</th>
+  <th>意味・設定可能範囲</th>
+  <th style="width:62px">確度</th>
+  <th style="width:56px">出典</th>
+</tr>
+</thead>
+<tbody>
+
+<tr class="grp"><td colspan="8">RTK｜ルートキー（定義済みキー）（20 件）</td></tr>
+<tr><td class="id">RTK-001</td><td>—</td><td><code>HKEY_CLASSES_ROOT</code></td><td>ルートキー</td><td>—</td><td>ドキュメントの種類（クラス）とプロパティを定義。シェルと COM が使用。<strong>サービスや異なるユーザーを偽装するアプリケーションでは使用してはならない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-002</td><td>—</td><td><code>HKEY_CURRENT_CONFIG</code></td><td>ルートキー</td><td>—</td><td>現在のハードウェア プロファイル。<strong>標準構成との差分のみ</strong>を記述。<code>HKLM\System\CurrentControlSet\Hardware Profiles\Current</code> のエイリアス</td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-003</td><td>—</td><td><code>HKEY_CURRENT_USER</code></td><td>ルートキー</td><td>—</td><td>現在のユーザーの設定。<code>HKEY_USERS</code> 内の当該ユーザーのブランチにマップされる</td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-004</td><td>—</td><td><code>HKEY_CURRENT_USER_LOCAL_SETTINGS</code></td><td>ルートキー</td><td>—</td><td>現在のユーザーのマシン ローカル設定。<strong>ローミング ユーザー プロファイルに含まれない。</strong>Windows 7／Server 2008 R2 以降</td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-005</td><td>—</td><td><code>HKEY_LOCAL_MACHINE</code></td><td>ルートキー</td><td>—</td><td>コンピューターの物理的な状態。バス種別、システム メモリ、インストール済みハードウェア／ソフトウェア、PnP 情報（<code>Enum</code> ブランチ）</td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-006</td><td>—</td><td><code>HKEY_PERFORMANCE_DATA</code></td><td>ルートキー</td><td>—</td><td>パフォーマンス データへのアクセス。<strong>データは実際にはレジストリに格納されていない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-007</td><td>—</td><td><code>HKEY_PERFORMANCE_NLSTEXT</code></td><td>ルートキー</td><td>—</td><td>カウンター説明文字列（ローカル言語）。<strong>Regedit.exe／Regedt32.exe からは利用できない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-008</td><td>—</td><td><code>HKEY_PERFORMANCE_TEXT</code></td><td>ルートキー</td><td>—</td><td>カウンター説明文字列（米国英語）。<strong>Regedit.exe／Regedt32.exe からは利用できない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-009</td><td>—</td><td><code>HKEY_USERS</code></td><td>ルートキー</td><td>—</td><td>新規ユーザーの既定構成と現在のユーザーの構成。R-11 では「アクティブに読み込まれているすべてのユーザー プロファイル」</td><td><span class="tag fact">公式</span></td><td class="src">R-02／R-11</td></tr>
+<tr><td class="id">RTK-010</td><td>—</td><td>regedit に表示されるルートキー数</td><td>—</td><td><strong>5</strong></td><td>HKCR／HKCU／HKLM／HKU／HKCC</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">RTK-011</td><td>—</td><td>リモート接続時に表示されるルートキー</td><td>—</td><td><strong>2</strong></td><td><strong><code>HKEY_USERS</code> と <code>HKEY_LOCAL_MACHINE</code> のみ</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">RTK-012</td><td>—</td><td>HKCU のマッピング確定タイミング</td><td>—</td><td>—</td><td><strong>プロセス単位で、最初に HKCU を参照したスレッドのセキュリティ コンテキストに基づいて確定する。以後スレッドのコンテキストが変わっても変わらない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-013</td><td>—</td><td>HKCU がハイブ未読み込み時のフォールバック</td><td>—</td><td>—</td><td><strong><code>HKEY_USERS\.Default</code></strong> に対してマッピングが確立される</td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-014</td><td>—</td><td>サービス・偽装時に使うべき API</td><td>—</td><td>—</td><td><strong><code>RegOpenCurrentUser</code></strong>（HKCU を直接使わない）</td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-015</td><td>—</td><td>定義済みハンドルのスレッド安全性</td><td>—</td><td>—</td><td><strong>スレッド セーフではない。</strong>あるスレッドで閉じると、そのハンドルを使う他のすべてのスレッドに影響する</td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-016</td><td>—</td><td><code>RegOverridePredefKey</code></td><td>API</td><td>—</td><td>定義済みキーを指定キーにマップする。インストーラーが DLL の登録内容を検査する用途</td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-017</td><td>—</td><td><code>RegDisablePredefinedCacheEx</code></td><td>API</td><td>—</td><td>定義済みハンドルのキャッシュを無効化。<strong>偽装を使うサービスは定義済みハンドルを使う前に呼び出すべき</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">RTK-018</td><td><code>HKEY_LOCAL_MACHINE</code></td><td>直下のサブキー（本機・非昇格）</td><td>—</td><td>4</td><td><code>HARDWARE</code>, <code>SAM</code>, <code>SOFTWARE</code>, <code>SYSTEM</code>。<strong><code>SECURITY</code> と <code>BCD00000000</code> は非昇格で列挙できなかった</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">RTK-019</td><td><code>HKEY_LOCAL_MACHINE\HARDWARE</code></td><td>直下のサブキー（本機）</td><td>—</td><td>5</td><td><code>ACPI</code>, <code>DESCRIPTION</code>, <code>DEVICEMAP</code>, <code>UEFI</code>, <code>RESOURCEMAP</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">RTK-020</td><td><code>HKEY_CURRENT_USER</code></td><td>直下のサブキー（本機）</td><td>—</td><td>14</td><td><code>AppEvents</code>, <code>Console</code>, <code>Control Panel</code>, <code>Environment</code>, <code>EUDC</code>, <code>Keyboard Layout</code>, <code>Microsoft</code>, <code>Network</code>, <code>PersistentPropertyBag</code>, <code>Printers</code>, <code>Software</code>, <code>System</code>, <code>Uninstall</code>, <code>Volatile Environment</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">HIV｜ハイブとファイル（30 件）</td></tr>
+<tr><td class="id">HIV-001</td><td>—</td><td>ハイブの定義</td><td>—</td><td>—</td><td>キー・サブキー・値の論理的グループで、<strong>OS 起動時またはユーザー ログオン時にメモリに読み込まれる支援ファイルのセットを持つ</strong>もの</td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-002</td><td>—</td><td>ユーザー プロファイル ハイブ</td><td>—</td><td>—</td><td>新しいユーザーがログオンするたびに、そのユーザー用の新しいハイブが個別ファイルとともに作成される。<code>HKEY_USERS</code> 配下に配置される</td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-003</td><td><code>%SystemRoot%\System32\Config</code></td><td>支援ファイルの場所</td><td>—</td><td>—</td><td>大半のハイブの支援ファイルがここに置かれ、<strong>ユーザーがログオンするたびに更新される</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-004</td><td>—</td><td>拡張子なし</td><td>—</td><td>—</td><td><strong>ハイブ データの完全なコピー</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-005</td><td>—</td><td><code>.alt</code></td><td>—</td><td>—</td><td><code>HKLM\System</code> ハイブのバックアップ コピー。<strong><code>.alt</code> を持つのは System キーのみ</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-006</td><td>—</td><td><code>.log</code></td><td>—</td><td>—</td><td>ハイブ内のキーと値エントリへの<strong>変更のトランザクション ログ</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-007</td><td>—</td><td><code>.sav</code></td><td>—</td><td>—</td><td>ハイブのバックアップ コピー。Server 2003／XP／2000 ではセットアップのテキスト モード段階終了時点のコピー</td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-008</td><td><code>HKEY_CURRENT_CONFIG</code></td><td>支援ファイル</td><td>—</td><td>—</td><td>System, System.alt, System.log, System.sav。<strong>R-11 はこれに Ntuser.dat, Ntuser.dat.log を加えており、2 文書で記載が異なる</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-01／R-11</td></tr>
+<tr><td class="id">HIV-009</td><td><code>HKEY_CURRENT_USER</code></td><td>支援ファイル</td><td>—</td><td>—</td><td><strong>Ntuser.dat, Ntuser.dat.log</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-010</td><td><code>HKLM\SAM</code></td><td>支援ファイル</td><td>—</td><td>—</td><td>Sam, Sam.log, Sam.sav</td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-011</td><td><code>HKLM\Security</code></td><td>支援ファイル</td><td>—</td><td>—</td><td>Security, Security.log, Security.sav</td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-012</td><td><code>HKLM\Software</code></td><td>支援ファイル</td><td>—</td><td>—</td><td>Software, Software.log, Software.sav</td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-013</td><td><code>HKLM\System</code></td><td>支援ファイル</td><td>—</td><td>—</td><td>System, System.alt, System.log, System.sav</td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-014</td><td><code>HKU\.DEFAULT</code></td><td>支援ファイル</td><td>—</td><td>—</td><td>Default, Default.log, Default.sav</td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-015</td><td><code>HKLM\SYSTEM\CurrentControlSet\Control\hivelist</code></td><td>キーの役割</td><td>—</td><td>—</td><td><strong>読み込み済みのすべてのハイブとバッキング ファイルの対応</strong>を保持する</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">HIV-016</td><td>hivelist</td><td><code>\REGISTRY\MACHINE\HARDWARE</code></td><td>REG_SZ</td><td><strong>空</strong></td><td>バッキング ファイルを持たない＝<strong>揮発性</strong>。起動のたびに再構築されると考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">HIV-017</td><td>hivelist</td><td><code>\REGISTRY\MACHINE\SOFTWARE</code></td><td>REG_SZ</td><td>—</td><td><code>\Device\HarddiskVolume3\Windows\System32\config\SOFTWARE</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">HIV-018</td><td>hivelist</td><td><code>\REGISTRY\USER\S-1-5-19</code></td><td>REG_SZ</td><td>—</td><td><code>Windows\ServiceProfiles\<strong>LocalService</strong>\NTUSER.DAT</code>。<strong>S-1-5-19 ＝ LocalService</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">HIV-019</td><td>hivelist</td><td><code>\REGISTRY\USER\S-1-5-20</code></td><td>REG_SZ</td><td>—</td><td><code>Windows\ServiceProfiles\<strong>NetworkService</strong>\NTUSER.DAT</code>。<strong>S-1-5-20 ＝ NetworkService</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">HIV-020</td><td>hivelist</td><td><code>\REGISTRY\MACHINE\WindowsAppLockerCache</code></td><td>REG_SZ</td><td>—</td><td><code>Windows\System32\AppLocker\AppCache.dat</code>。<strong>AppLocker のキャッシュが独立したハイブとして読み込まれている</strong>（公式文書に記載なし）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">HIV-021</td><td>hivelist</td><td>ユーザー クラス ハイブ</td><td>REG_SZ</td><td>—</td><td><code>&lt;プロファイル&gt;\AppData\Local\Microsoft\Windows\<strong>UsrClass.dat</strong></code>。SID に <code>_Classes</code> を付けた名前で読み込まれる</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">HIV-022</td><td>—</td><td>ハイブのファイル形式</td><td>—</td><td>—</td><td><strong>standard</strong>（Windows 2000 の唯一の形式、以降も後方互換で対応）と <strong>latest</strong>（Windows XP 以降）</td><td><span class="tag fact">公式</span></td><td class="src">R-01／R-10</td></tr>
+<tr><td class="id">HIV-023</td><td>—</td><td>standard 形式のままのハイブ</td><td>—</td><td>—</td><td><strong>HKCU、HKLM\SAM、HKLM\Security、HKU\.DEFAULT の 4 つ。</strong>それ以外は latest 形式</td><td><span class="tag fact">公式</span></td><td class="src">R-01</td></tr>
+<tr><td class="id">HIV-024</td><td>—</td><td>latest 形式ファイルの互換性</td><td>—</td><td>—</td><td><strong>Windows 2000 では読み込めない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-10</td></tr>
+<tr><td class="id">HIV-025</td><td>—</td><td><code>RegSaveKey</code> が作る形式</td><td>—</td><td>—</td><td><strong>standard 形式</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-10</td></tr>
+<tr><td class="id">HIV-026</td><td>—</td><td><code>RegSaveKeyEx</code> のフラグ</td><td>—</td><td>—</td><td><code>REG_STANDARD_FORMAT</code>／<code>REG_LATEST_FORMAT</code>。<strong>standard → latest の変換にも使える</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-10</td></tr>
+<tr><td class="id">HIV-027</td><td>—</td><td>保存ファイルの属性と作成場所</td><td>—</td><td>—</td><td><strong>アーカイブ属性付き</strong>。ローカル キーはプロセスの現在のディレクトリ、<strong>リモート キーは <code>%systemroot%\system32</code></strong></td><td><span class="tag fact">公式</span></td><td class="src">R-10</td></tr>
+<tr><td class="id">HIV-028</td><td>—</td><td><code>RegLoadKey</code> の対象</td><td>—</td><td>—</td><td><strong><code>HKEY_USERS</code> または <code>HKEY_LOCAL_MACHINE</code> 配下のサブキーのみ。</strong>サブキーが存在しない場合は作成される</td><td><span class="tag fact">公式</span></td><td class="src">R-10</td></tr>
+<tr><td class="id">HIV-029</td><td>—</td><td><code>RegReplaceKey</code> の反映</td><td>—</td><td>—</td><td><strong>新しいデータは次回システム起動時に有効になる</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-10</td></tr>
+<tr><td class="id">HIV-030</td><td>—</td><td>本機の <code>ControlSet</code> 数</td><td>—</td><td><strong>1</strong></td><td><code>ControlSet001</code> のみ（<code>ControlSet002</code> は存在しない）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">TYP｜値の型（19 件）</td></tr>
+<tr><td class="id">TYP-001</td><td>—</td><td><code>REG_SZ</code></td><td>文字列値</td><td>—</td><td>null 終端文字列。Unicode または ANSI（呼び出す関数による）</td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">TYP-002</td><td>—</td><td><code>REG_EXPAND_SZ</code></td><td>展開可能な文字列値</td><td>—</td><td>環境変数への未展開参照（例 <code>%PATH%</code>）を含む null 終端文字列。<strong>展開には <code>ExpandEnvironmentStrings</code> を使う</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">TYP-003</td><td>—</td><td><code>REG_MULTI_SZ</code></td><td>複数行文字列値</td><td>—</td><td>null 終端文字列の並びを空文字列で終端。<code>String1\0String2\0…\0\0</code>。<strong>終端 null を 2 つ持つべき</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">TYP-004</td><td>—</td><td><code>REG_BINARY</code></td><td>バイナリ値</td><td>—</td><td>任意形式のバイナリ データ。regedit では 16 進形式で表示</td><td><span class="tag fact">公式</span></td><td class="src">R-03／R-11</td></tr>
+<tr><td class="id">TYP-005</td><td>—</td><td><code>REG_DWORD</code></td><td>DWORD (32 ビット) 値</td><td>—</td><td>32 ビットの数値（4 バイト）。regedit では 2 進・16 進・10 進で表示</td><td><span class="tag fact">公式</span></td><td class="src">R-03／R-11</td></tr>
+<tr><td class="id">TYP-006</td><td>—</td><td><code>REG_DWORD_LITTLE_ENDIAN</code></td><td>—</td><td>—</td><td>リトル エンディアンの 32 ビット数値。<strong>Windows ヘッダーでは <code>REG_DWORD</code> として定義されている</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">TYP-007</td><td>—</td><td><code>REG_DWORD_BIG_ENDIAN</code></td><td>—</td><td>—</td><td>ビッグ エンディアンの 32 ビット数値。一部の UNIX システム向け</td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">TYP-008</td><td>—</td><td><code>REG_QWORD</code></td><td>QWORD (64 ビット) 値</td><td>—</td><td>64 ビットの数値。<strong>Windows 2000 で導入</strong>。regedit ではバイナリ値として表示</td><td><span class="tag fact">公式</span></td><td class="src">R-03／R-11</td></tr>
+<tr><td class="id">TYP-009</td><td>—</td><td><code>REG_QWORD_LITTLE_ENDIAN</code></td><td>—</td><td>—</td><td>リトル エンディアンの 64 ビット数値。<strong>Windows ヘッダーでは <code>REG_QWORD</code> として定義</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">TYP-010</td><td>—</td><td><code>REG_LINK</code></td><td>—</td><td>—</td><td><code>RegCreateKeyEx</code> を <code>REG_OPTION_CREATE_LINK</code> 付きで呼んで作成した<strong>シンボリックリンクのターゲット パス</strong>を含む null 終端 Unicode 文字列</td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">TYP-011</td><td>—</td><td><code>REG_NONE</code></td><td>—</td><td>—</td><td>定義された値の型がない。regedit では 16 進のバイナリ値として表示</td><td><span class="tag fact">公式</span></td><td class="src">R-03／R-11</td></tr>
+<tr><td class="id">TYP-012</td><td>—</td><td><code>REG_RESOURCE_LIST</code></td><td>バイナリ値</td><td>—</td><td>ハードウェア ドライバーまたはデバイスが使用する<strong>リソース一覧</strong>の入れ子配列。システムが <code>\ResourceMap</code> ツリーに書き込む</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">TYP-013</td><td>—</td><td><code>REG_RESOURCE_REQUIREMENTS_LIST</code></td><td>バイナリ値</td><td>—</td><td>ドライバー／デバイスが<strong>使用しうるハードウェア リソースの候補一覧</strong>。システムはサブセットを <code>\ResourceMap</code> に書き込む</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">TYP-014</td><td>—</td><td><code>REG_FULL_RESOURCE_DESCRIPTOR</code></td><td>バイナリ値</td><td>—</td><td>物理ハードウェア デバイスが使用する<strong>リソース一覧</strong>。システムが <code>\HardwareDescription</code> ツリーに書き込む</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">TYP-015</td><td>—</td><td>文字列読み取り時の注意</td><td>—</td><td>—</td><td><strong>適切な終端 null とともに格納されているとは限らない。</strong>使用前に正しく終端されていることを確認しないとバッファーを上書きする可能性がある</td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">TYP-016</td><td>—</td><td>文字列書き込み時の長さ</td><td>—</td><td>—</td><td><strong>終端 null を含む長さを指定する。</strong><code>strlen(string) + 1</code>（<code>strlen</code> は終端 null を数えない）</td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">TYP-017</td><td>—</td><td><code>REG_MULTI_SZ</code> の制限</td><td>—</td><td>—</td><td><strong>並びの中に長さ 0 の文字列を含めることはできない。</strong>空の並びは <code>\0</code></td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">TYP-018</td><td><code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion</code></td><td>本機の型の分布</td><td>—</td><td>32 値</td><td><strong>REG_SZ 21／REG_DWORD 6／REG_BINARY 2／REG_QWORD 1</strong>（計 30、残りは空文字列の REG_SZ を含む）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">TYP-019</td><td>PowerShell</td><td>型の取得方法</td><td>—</td><td>—</td><td><code>Get-ItemProperty</code> は型を返さない。<strong><code>[Microsoft.Win32.Registry]</code> の <code>GetValueKind</code> を使う</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">LIM｜サイズ上限・格納上限（17 件）</td></tr>
+<tr><td class="id">LIM-001</td><td>—</td><td>キー名の最大長</td><td>—</td><td>—</td><td><strong>255 文字。</strong>ベース キー（例 <code>HKEY_LOCAL_MACHINE</code>）から始まる<strong>絶対パス全体</strong>を含む</td><td><span class="tag fact">公式</span></td><td class="src">R-04</td></tr>
+<tr><td class="id">LIM-002</td><td>—</td><td>値の名前の最大長</td><td>—</td><td>—</td><td><strong>16,383 文字</strong>（Windows 2000 は 260 ANSI 文字または 16,383 Unicode 文字）</td><td><span class="tag fact">公式</span></td><td class="src">R-04／R-11</td></tr>
+<tr><td class="id">LIM-003</td><td>—</td><td>値の最大サイズ（latest 形式）</td><td>—</td><td>—</td><td><strong>利用可能なメモリ</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-04</td></tr>
+<tr><td class="id">LIM-004</td><td>—</td><td>値の最大サイズ（standard 形式）</td><td>—</td><td>—</td><td><strong>1 MB</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-04</td></tr>
+<tr><td class="id">LIM-005</td><td>—</td><td>HKCU 配下の値の実効上限</td><td>—</td><td>—</td><td><strong>1 MB</strong>（HKCU は standard 形式のハイブであるため）。<strong>2 文書を結び付けた帰結であり、直接の記載はない</strong></td><td><span class="tag est">推測</span></td><td class="src">R-01／R-04</td></tr>
+<tr><td class="id">LIM-006</td><td>—</td><td>ツリーの最大深さ</td><td>—</td><td>—</td><td><strong>512 階層</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-04</td></tr>
+<tr><td class="id">LIM-007</td><td>—</td><td>1 回の API 呼び出しで作成できる階層数</td><td>—</td><td>—</td><td><strong>32 階層</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-04</td></tr>
+<tr><td class="id">LIM-008</td><td>—</td><td>1 キーの全値の合計サイズ</td><td>—</td><td>—</td><td><strong>64K。</strong>R-11 に明記されているが、<strong>R-04（API リファレンス）には記載がない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">LIM-009</td><td>—</td><td>ファイル化すべき値のサイズ</td><td>—</td><td>—</td><td><strong>2,048 バイト超</strong>の長い値はファイルに格納し、場所をレジストリに置くべき</td><td><span class="tag fact">公式</span></td><td class="src">R-04</td></tr>
+<tr><td class="id">LIM-010</td><td>—</td><td>ファイル化の推奨基準（別記載）</td><td>—</td><td>—</td><td><strong>1〜2 KB を超えるデータ</strong>はファイルとして格納し、レジストリのキーで参照すべき</td><td><span class="tag fact">公式</span></td><td class="src">R-05</td></tr>
+<tr><td class="id">LIM-011</td><td>—</td><td>レジストリに格納してはならないもの</td><td>—</td><td>—</td><td><strong>実行可能なバイナリ コード</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-05</td></tr>
+<tr><td class="id">LIM-012</td><td>—</td><td>領域節約の指針</td><td>—</td><td>—</td><td>値エントリはキーよりはるかに少ない領域しか使わない。<strong>類似データは構造体にまとめて 1 つの値として格納する</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-05</td></tr>
+<tr><td class="id">LIM-013</td><td>—</td><td>ハイブの最大サイズ（System 以外）</td><td>—</td><td>—</td><td><strong>2 GB</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-05</td></tr>
+<tr><td class="id">LIM-014</td><td>—</td><td>System ハイブの最大サイズ（x64）</td><td>—</td><td>—</td><td><strong>物理メモリの 50%、最大 1.5 GB</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-05</td></tr>
+<tr><td class="id">LIM-015</td><td>—</td><td>System ハイブの最大サイズ（x86）</td><td>—</td><td>—</td><td>物理メモリの 50%、最大 400 MB</td><td><span class="tag fact">公式</span></td><td class="src">R-05</td></tr>
+<tr><td class="id">LIM-016</td><td>—</td><td>レジストリ ファイルのビューのマップ先</td><td>—</td><td>—</td><td><strong>ページ プール メモリ</strong>（Server 2008 32 ビット／Vista SP1 32 ビット以前はキャッシュ アドレス空間で 4 MB 上限）</td><td><span class="tag fact">公式</span></td><td class="src">R-05</td></tr>
+<tr><td class="id">LIM-017</td><td><code>HKLM\System\CurrentControlSet\Control</code></td><td><code>RegistrySizeLimit</code></td><td>REG_DWORD</td><td>未設定（本機）</td><td>レジストリ データが消費できるページ プールの最大量。既定はページ プールの 25%、最小 4 MB、最大は <code>PagedPoolSize</code> の約 80%。<strong>R-05 は「Windows 2000」の見出しの下でこれを説明しており、現行 Windows での有効性は確認できていない</strong></td><td><span class="tag est">推測</span></td><td class="src">R-05</td></tr>
+
+<tr class="grp"><td colspan="8">ACL｜アクセス権とセキュリティ（19 件）</td></tr>
+<tr><td class="id">ACL-001</td><td>—</td><td>既定のセキュリティ記述子</td><td>—</td><td>—</td><td><code>RegCreateKeyEx</code> で <code>NULL</code> を指定した場合、<strong>ACL は直接の親キーから継承される</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-002</td><td>—</td><td>有効な標準アクセス権</td><td>—</td><td>—</td><td><strong>DELETE、READ_CONTROL、WRITE_DAC、WRITE_OWNER</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-003</td><td>—</td><td>サポートされない標準アクセス権</td><td>—</td><td>—</td><td><strong>SYNCHRONIZE</strong>（レジストリ キーはサポートしない）</td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-004</td><td>—</td><td><code>KEY_ALL_ACCESS</code></td><td>0xF003F</td><td>—</td><td><code>STANDARD_RIGHTS_REQUIRED</code>＋<code>KEY_QUERY_VALUE</code>＋<code>KEY_SET_VALUE</code>＋<code>KEY_CREATE_SUB_KEY</code>＋<code>KEY_ENUMERATE_SUB_KEYS</code>＋<code>KEY_NOTIFY</code>＋<code>KEY_CREATE_LINK</code></td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-005</td><td>—</td><td><code>KEY_CREATE_LINK</code></td><td>0x0020</td><td>—</td><td><strong>システム用に予約されている</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-006</td><td>—</td><td><code>KEY_CREATE_SUB_KEY</code></td><td>0x0004</td><td>—</td><td>サブキーを作成するために必要</td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-007</td><td>—</td><td><code>KEY_ENUMERATE_SUB_KEYS</code></td><td>0x0008</td><td>—</td><td>サブキーを列挙するために必要</td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-008</td><td>—</td><td><code>KEY_EXECUTE</code></td><td>0x20019</td><td>—</td><td><code>KEY_READ</code> と等価</td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-009</td><td>—</td><td><code>KEY_NOTIFY</code></td><td>0x0010</td><td>—</td><td>キーまたはサブキーの変更通知を要求するために必要</td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-010</td><td>—</td><td><code>KEY_QUERY_VALUE</code></td><td>0x0001</td><td>—</td><td>キーの値を照会するために必要</td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-011</td><td>—</td><td><code>KEY_READ</code></td><td>0x20019</td><td>—</td><td><code>STANDARD_RIGHTS_READ</code>＋<code>KEY_QUERY_VALUE</code>＋<code>KEY_ENUMERATE_SUB_KEYS</code>＋<code>KEY_NOTIFY</code></td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-012</td><td>—</td><td><code>KEY_SET_VALUE</code></td><td>0x0002</td><td>—</td><td>値を作成・削除・設定するために必要</td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-013</td><td>—</td><td><code>KEY_WOW64_32KEY</code></td><td>0x0200</td><td>—</td><td>64 ビット Windows 上で <strong>32 ビット レジストリ ビュー</strong>を操作する。<strong>他のフラグと OR で組み合わせる必要がある。</strong>32 ビット Windows では無視される</td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-014</td><td>—</td><td><code>KEY_WOW64_64KEY</code></td><td>0x0100</td><td>—</td><td>64 ビット Windows 上で <strong>64 ビット レジストリ ビュー</strong>を操作する</td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-015</td><td>—</td><td><code>KEY_WRITE</code></td><td>0x20006</td><td>—</td><td><code>STANDARD_RIGHTS_WRITE</code>＋<code>KEY_SET_VALUE</code>＋<code>KEY_CREATE_SUB_KEY</code></td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-016</td><td>—</td><td>アクセスできないキーへの対処</td><td>—</td><td>—</td><td><strong><code>SE_TAKE_OWNERSHIP_NAME</code> 特権を有効にして <code>WRITE_OWNER</code> アクセスでキーを開く</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-017</td><td>—</td><td>SACL の読み書きに必要な権</td><td>—</td><td>—</td><td><strong><code>ACCESS_SYSTEM_SECURITY</code></strong></td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-018</td><td>regedit</td><td>アクセス許可の確認</td><td>—</td><td>—</td><td>対象キーへ移動し<strong>［編集］→［アクセス許可］</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-06</td></tr>
+<tr><td class="id">ACL-019</td><td><code>HKLM\SECURITY</code></td><td>非昇格での列挙</td><td>—</td><td>—</td><td>本機では<strong>列挙できなかった</strong>。既定の ACL により SYSTEM のみにアクセスが許可されているためと考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">W64｜WOW64 リダイレクト（42 件）</td></tr>
+<tr><td class="id">W64-001</td><td>—</td><td>リダイレクターの役割</td><td>—</td><td>—</td><td>32 ビットと 64 ビットのアプリケーションに<strong>別々の論理ビュー</strong>を提供して分離する。処理はアプリケーションに透過的</td><td><span class="tag fact">公式</span></td><td class="src">R-08</td></tr>
+<tr><td class="id">W64-002</td><td>—</td><td>x86 のリダイレクト先</td><td>—</td><td>—</td><td><strong><code>Wow6432Node</code></strong>。例：<code>HKLM\Software</code> → <code>HKLM\Software\Wow6432Node</code></td><td><span class="tag fact">公式</span></td><td class="src">R-08</td></tr>
+<tr><td class="id">W64-003</td><td>—</td><td>32 ビット ARM のリダイレクト先</td><td>—</td><td>—</td><td><strong><code>WowAA32Node</code></strong>（Windows 10 on ARM）</td><td><span class="tag fact">公式</span></td><td class="src">R-08</td></tr>
+<tr><td class="id">W64-004</td><td>—</td><td>物理位置への直接アクセス</td><td>—</td><td>—</td><td><strong>システム予約とみなすべきで、アプリケーションは直接アクセスすべきでない。位置は変更される可能性がある</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-08</td></tr>
+<tr><td class="id">W64-005</td><td>—</td><td>レジストリ リフレクション</td><td>—</td><td>—</td><td><strong>Windows 7／Server 2008 R2 以降で削除済み。</strong>32／64 ビット ビュー間の自動同期は行われない</td><td><span class="tag fact">公式</span></td><td class="src">R-08／R-09</td></tr>
+<tr><td class="id">W64-006</td><td>—</td><td>表にないキーの扱い</td><td>—</td><td>—</td><td><strong>サブキーは親キーの動作を継承する。表に親を持たないキーは「共有」</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-007</td><td><code>HKEY_LOCAL_MACHINE</code></td><td>—</td><td>—</td><td>共有</td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-008</td><td><code>HKLM\SOFTWARE</code></td><td>—</td><td>—</td><td><strong>リダイレクト</strong></td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-009</td><td><code>HKLM\SOFTWARE\Classes</code></td><td>—</td><td>—</td><td>共有</td><td>Vista 以前は「リダイレクト＋リフレクト」</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-010</td><td><code>HKLM\SOFTWARE\Classes\CLSID</code></td><td>—</td><td>—</td><td><strong>リダイレクト</strong></td><td>COM クラス登録が 32／64 ビットで分かれる理由</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-011</td><td><code>HKLM\SOFTWARE\Classes\Interface</code></td><td>—</td><td>—</td><td><strong>リダイレクト</strong></td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-012</td><td><code>HKLM\SOFTWARE\Classes\DirectShow</code>／<code>Media Type</code>／<code>MediaFoundation</code></td><td>—</td><td>—</td><td><strong>リダイレクト</strong></td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-013</td><td><code>HKLM\SOFTWARE\Classes\Appid</code>／<code>HCP</code></td><td>—</td><td>—</td><td>共有</td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-014</td><td><code>HKLM\SOFTWARE\Clients</code></td><td>—</td><td>—</td><td>共有</td><td>Vista 以前はリダイレクト</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-015</td><td><code>HKLM\SOFTWARE\Microsoft\COM3</code>／<code>EventSystem</code>／<code>OLE</code>／<code>RPC</code></td><td>—</td><td>—</td><td>共有</td><td>Vista 以前は「リダイレクト＋リフレクト」</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-016</td><td><code>HKLM\SOFTWARE\Microsoft\Cryptography\Calais\Current</code>／<code>Readers</code>／<code>Services</code></td><td>—</td><td>—</td><td>共有</td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-017</td><td><code>HKLM\SOFTWARE\Microsoft\EnterpriseCertificates</code>／<code>SystemCertificates</code></td><td>—</td><td>—</td><td>共有</td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-018</td><td><code>HKLM\SOFTWARE\Microsoft\Driver Signing</code>／<code>Non-Driver Signing</code></td><td>—</td><td>—</td><td>共有</td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-019</td><td><code>HKLM\SOFTWARE\Microsoft\MSMQ</code>／<code>DFS</code>／<code>RAS</code>／<code>TermServLicensing</code>／<code>TransactionServer</code></td><td>—</td><td>—</td><td>共有</td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-020</td><td><code>HKLM\SOFTWARE\Microsoft\CTF\SystemShared</code>／<code>TIP</code></td><td>—</td><td>—</td><td>共有</td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-021</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths</code></td><td>—</td><td>—</td><td>共有</td><td>Vista 以前はリダイレクト</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-022</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Group Policy</code></td><td>—</td><td>—</td><td><strong>共有</strong></td><td>ポリシーは 32／64 ビットで分裂しない</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-023</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies</code></td><td>—</td><td>—</td><td><strong>共有</strong></td><td>同上</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-024</td><td><code>HKLM\SOFTWARE\Policies</code></td><td>—</td><td>—</td><td><strong>共有</strong></td><td>同上</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-025</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Setup</code></td><td>—</td><td>—</td><td>共有</td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-026</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers</code>／<code>DriveIcons</code>／<code>KindMap</code>／<code>PreviewHandlers</code></td><td>—</td><td>—</td><td>共有</td><td>Vista 以前はリダイレクト</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-027</td><td><code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options</code></td><td>—</td><td>—</td><td>共有</td><td>Vista 以前はリダイレクト</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-028</td><td><code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts</code>／<code>FontSubstitutes</code>／<code>FontMapper</code>／<code>FontDpi</code></td><td>—</td><td>—</td><td>共有</td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-029</td><td><code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList</code>／<code>Perflib</code>／<code>Ports</code>／<code>Print</code>／<code>Time Zones</code>／<code>NetworkCards</code></td><td>—</td><td>—</td><td>共有</td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-030</td><td><code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Console</code>／<code>FontLink</code>／<code>Gre_Initialize</code>／<code>Language Pack</code></td><td>—</td><td>—</td><td>共有</td><td>Vista 以前はリダイレクト</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-031</td><td><code>HKLM\SOFTWARE\RegisteredApplications</code></td><td>—</td><td>—</td><td>共有</td><td>Vista で追加されたキー</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-032</td><td><code>HKEY_CURRENT_USER</code></td><td>—</td><td>—</td><td>共有</td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-033</td><td><code>HKCU\SOFTWARE</code></td><td>—</td><td>—</td><td><strong>共有</strong></td><td><strong>HKLM\SOFTWARE と異なり、HKCU\SOFTWARE 直下はリダイレクトされない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-034</td><td><code>HKCU\SOFTWARE\Classes</code></td><td>—</td><td>—</td><td>共有</td><td>Vista 以前は「リダイレクト＋リフレクト」</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-035</td><td><code>HKCU\SOFTWARE\Classes\CLSID</code>／<code>Interface</code>／<code>DirectShow</code>／<code>Media Type</code>／<code>MediaFoundation</code></td><td>—</td><td>—</td><td><strong>リダイレクト</strong></td><td>—</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-036</td><td>—</td><td><code>%ProgramFiles%</code> の自動置換</td><td>—</td><td>—</td><td>32 ビット アプリの書き込みで <strong><code>%ProgramFiles(x86)%</code></strong> に置換される。<strong>文字列の先頭にあり、大文字小文字が完全一致し、<code>MAX_PATH*2+15</code> 文字以下で、<code>KEY_WOW64_64KEY</code> で開いていない場合のみ</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-08</td></tr>
+<tr><td class="id">W64-037</td><td>—</td><td><code>%commonprogramfiles%</code> の自動置換</td><td>—</td><td>—</td><td><code>%commonprogramfiles(x86)%</code> に置換。条件は同上。<strong><code>%CommonProgramFiles%</code>（大文字混在）は置換されない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-08</td></tr>
+<tr><td class="id">W64-038</td><td>—</td><td><code>system32</code> の自動置換</td><td>—</td><td>—</td><td><strong><code>syswow64</code></strong> に置換。<strong>比較は大文字小文字を区別せず、環境変数は展開後に照合される。</strong>ただし Windows 7 より前にリフレクトされていたキーにのみ適用</td><td><span class="tag fact">公式</span></td><td class="src">R-08</td></tr>
+<tr><td class="id">W64-039</td><td>—</td><td>WOW64 シンボリックリンク 1</td><td>—</td><td>—</td><td><code>HKLM\SOFTWARE\Wow6432Node\Classes</code> → <code>HKLM\SOFTWARE\Classes\Wow6432Node</code></td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-040</td><td>—</td><td>WOW64 シンボリックリンク 2〜4</td><td>—</td><td>—</td><td><code>…\Classes\Wow6432Node\AppId</code>／<code>PROTOCOLS</code>／<code>Typelib</code> → それぞれ <code>…\Classes\</code> 配下の同名キー。<strong>Windows 7／Server 2008 R2 で追加</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-041</td><td>—</td><td>新規アプリケーションの指針</td><td>—</td><td>—</td><td><strong>レジストリ キー パスに <code>Wow6432Node</code> を使用すべきではない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">W64-042</td><td><code>HKLM\SOFTWARE\WOW6432Node</code></td><td>本機での存在</td><td>—</td><td>存在する</td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">VIR｜レジストリ仮想化（17 件）</td></tr>
+<tr><td class="id">VIR-001</td><td>—</td><td>仮想化の定義</td><td>—</td><td>—</td><td><strong>グローバルな影響を持つレジストリ書き込みをユーザー別の場所へリダイレクトする</strong>アプリケーション互換性技術。Windows Vista 以降</td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-002</td><td>—</td><td>Microsoft の位置づけ</td><td>—</td><td>—</td><td><strong>「暫定的な互換性技術であり、将来のバージョンの Windows から削除する意向」</strong>と明記。<strong>アプリケーションは仮想化の動作に依存してはならない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-003</td><td>—</td><td>仮想ストアの場所</td><td>—</td><td>—</td><td><code>HKEY_USERS\&lt;User SID&gt;_Classes\VirtualStore\Machine\Software\…</code></td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-004</td><td>—</td><td>Open 仮想化</td><td>—</td><td>—</td><td>書き込みアクセス権なしでキーを開こうとした場合、<strong>許可される最大のアクセス権で開かれる</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-005</td><td>—</td><td>Write 仮想化</td><td>—</td><td>—</td><td>書き込みアクセス権なしで値の書き込み・サブキー作成を行った場合、<strong>仮想ストアに書き込まれる</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-006</td><td>—</td><td>Read 仮想化</td><td>—</td><td>—</td><td><strong>仮想ストアとグローバル ストアをマージしたビュー</strong>が返る。<strong>仮想値がグローバル値より優先される</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-007</td><td>—</td><td>仮想化が有効な条件</td><td>—</td><td>—</td><td><strong>32 ビットの対話型プロセス／<code>HKLM\Software</code> 配下／管理者が書き込めるキー</strong>のすべてを満たす場合</td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-008</td><td>—</td><td>仮想化が無効な条件（プロセス）</td><td>—</td><td>—</td><td><strong>64 ビット プロセス／サービスなど非対話型／ユーザーを偽装するプロセス／カーネル モード／マニフェストに <code>requestedExecutionLevel</code> を指定したプロセス</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-009</td><td>—</td><td>仮想化が無効な条件（キー）</td><td>—</td><td>—</td><td><strong><code>HKLM\Software\Classes</code>／<code>HKLM\Software\Microsoft\Windows</code>／<code>HKLM\Software\Microsoft\Windows NT</code> とそのサブキー</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-010</td><td>—</td><td>IPC に使った場合の問題</td><td>—</td><td>—</td><td><strong>サービスはグローバル ストアから読み、32 ビット アプリは仮想ストアへ書き込むため、値が届かない</strong>（公式が具体例を挙げて警告）</td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-011</td><td>—</td><td><code>REG_KEY_DONT_SILENT_FAIL</code></td><td>フラグ</td><td>CLEAR</td><td><strong>Open 仮想化を無効化。</strong>設定時はキーの再オープンを試みない。クリア時は <code>MAXIMUM_ALLOWED</code> で再オープンを試みる</td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-012</td><td>—</td><td><code>REG_KEY_DONT_VIRTUALIZE</code></td><td>フラグ</td><td>CLEAR</td><td><strong>Write 仮想化を無効化。</strong>設定時は操作を失敗させる。クリア時は仮想ストアへの書き込みを試みる（<strong>親キーに <code>KEY_READ</code> 権が必要</strong>）</td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-013</td><td>—</td><td><code>REG_KEY_RECURSE_FLAG</code></td><td>フラグ</td><td>CLEAR</td><td>設定時は仮想化フラグが親キーから伝播する。<strong>変更は変更後に作成される新しい子孫キーにのみ影響し、既存の子孫キーには適用されない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-014</td><td>—</td><td>フラグの確認コマンド</td><td>—</td><td>—</td><td><code>reg flags &lt;キー&gt; QUERY</code>。<strong>R-12（reg commands）の一覧に <code>flags</code> は含まれていない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-015</td><td>—</td><td>仮想化の監査</td><td>—</td><td>—</td><td><strong>仮想化されているキーで監査が有効な場合、通常の監査イベントに加えて仮想化監査イベントが生成される</strong>（イベント ID は未記載）</td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">VIR-016</td><td><code>HKCU\Software\Classes\VirtualStore</code></td><td>本機での存在</td><td>—</td><td>存在する</td><td>配下は <code>MACHINE\SOFTWARE\WOW6432Node\…</code>（<strong>いずれも 32 ビット アプリ由来</strong>）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">VIR-017</td><td><code>…\VirtualStore\MACHINE\SOFTWARE\WOW6432Node</code></td><td>本機の内容</td><td>—</td><td>2 系統</td><td><code>LINE Corporation\LineCall</code>、<code>Microsoft\DirectDraw\MostRecentApplication</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">LNK｜シンボリックリンク（11 件）</td></tr>
+<tr><td class="id">LNK-001</td><td>—</td><td>作成フラグ</td><td>—</td><td>—</td><td><code>RegCreateKeyEx</code> に <strong><code>REG_OPTION_CREATE_LINK</code></strong> を指定する</td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">LNK-002</td><td>—</td><td>リンク先の格納形式</td><td>REG_LINK</td><td>—</td><td>ターゲット パスを含む null 終端 Unicode 文字列</td><td><span class="tag fact">公式</span></td><td class="src">R-03</td></tr>
+<tr><td class="id">LNK-003</td><td>—</td><td>値の名前 <code>SymbolicLinkValue</code></td><td>REG_LINK</td><td>—</td><td>リンク先を保持する値の名前。<strong>公式文書に値の名前の記載を確認できなかった</strong></td><td><span class="tag est">推測</span></td><td class="src">R-21</td></tr>
+<tr><td class="id">LNK-004</td><td>—</td><td>ターゲット パスの形式</td><td>—</td><td>—</td><td><code>\Registry\</code> で始まる絶対パスとされる。<strong>公式記載を確認できなかった</strong></td><td><span class="tag est">推測</span></td><td class="src">R-21</td></tr>
+<tr><td class="id">LNK-005</td><td>—</td><td>同一ハイブ内の制限</td><td>—</td><td>—</td><td>リンクは同一ハイブ内を指す必要があるとされる（MS10-020 により、信頼されないハイブから信頼されるハイブへのリンク作成が禁止された）。<strong>公式記載を確認できなかった</strong></td><td><span class="tag est">推測</span></td><td class="src">R-21</td></tr>
+<tr><td class="id">LNK-006</td><td>—</td><td>揮発性リンクの扱い</td><td>—</td><td>—</td><td><strong>公式・実測とも確認できていない</strong></td><td><span class="tag dt">未確認</span></td><td class="src">—</td></tr>
+<tr><td class="id">LNK-007</td><td><code>HKEY_CURRENT_USER</code></td><td>リンク先</td><td>—</td><td>—</td><td><strong><code>HKEY_USERS\[SID]</code> へのシンボリックリンク</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">LNK-008</td><td><code>HKEY_USERS\[SID]\SOFTWARE\Classes</code></td><td>リンク先</td><td>—</td><td>—</td><td><strong><code>HKEY_USERS\[SID]_Classes</code> へのシンボリックリンク</strong>（実体は <code>UsrClass.dat</code>）</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">LNK-009</td><td><code>HKEY_CURRENT_CONFIG</code></td><td>エイリアス先</td><td>—</td><td>—</td><td><code>HKLM\System\CurrentControlSet\Hardware Profiles\Current</code></td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">LNK-010</td><td><code>HKLM\SYSTEM\CurrentControlSet</code></td><td>参照先</td><td>—</td><td><code>ControlSet001</code></td><td><code>Select\Current</code> が指す <code>ControlSetNNN</code> を参照する</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">LNK-011</td><td>regedit</td><td>リンクの表示</td><td>—</td><td>—</td><td><strong>通常のキーと区別して表示されない</strong>と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">SYS｜HKLM\SYSTEM の構造（20 件）</td></tr>
+<tr><td class="id">SYS-001</td><td><code>HKLM\SYSTEM</code></td><td>直下のサブキー（本機）</td><td>—</td><td>17</td><td><code>ActivationBroker</code>, <code>ControlSet001</code>, <code>CurrentControlSet</code>, <code>DriverDatabase</code>, <code>HardwareConfig</code>, <code>Input</code>, <code>Keyboard Layout</code>, <code>Maps</code>, <code>MountedDevices</code>, <code>ResourceManager</code>, <code>ResourcePolicyStore</code>, <code>Select</code>, <code>Setup</code>, <code>Software</code>, <code>State</code>, <code>WaaS</code>, <code>WPA</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-002</td><td><code>HKLM\SYSTEM\Select</code></td><td><code>Current</code></td><td>REG_DWORD</td><td><code>0x1</code></td><td>現在使用中のコントロール セット番号と考えられる。<strong>公式定義を確認できなかった</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-003</td><td><code>HKLM\SYSTEM\Select</code></td><td><code>Default</code></td><td>REG_DWORD</td><td><code>0x1</code></td><td>次回起動時に既定で使用されるコントロール セット番号と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-004</td><td><code>HKLM\SYSTEM\Select</code></td><td><code>Failed</code></td><td>REG_DWORD</td><td><code>0x0</code></td><td>起動に失敗したコントロール セット番号（0＝なし）と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-005</td><td><code>HKLM\SYSTEM\Select</code></td><td><code>LastKnownGood</code></td><td>REG_DWORD</td><td><code>0x1</code></td><td>「前回正常起動時の構成」のコントロール セット番号と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-006</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>SystemSetupInProgress</code></td><td>REG_DWORD</td><td><code>0x0</code></td><td>セットアップ実行中かどうか</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-007</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>OOBEInProgress</code></td><td>REG_DWORD</td><td><code>0x0</code></td><td>OOBE 実行中かどうか</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-008</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>CmdLine</code></td><td>REG_SZ</td><td>空</td><td>セットアップ時に実行するコマンド</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-009</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>RespecializeCmdLine</code></td><td>REG_SZ</td><td>—</td><td><code>Sysprep\sysprep.exe /respecialize /quiet</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-010</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>SystemPartition</code></td><td>REG_SZ</td><td>—</td><td><code>\Device\HarddiskVolume1</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-011</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>CloneTag</code></td><td>REG_MULTI_SZ</td><td>—</td><td><code>Mon Apr 01 07:29:24 2024</code>。<strong>イメージの複製（Sysprep）時刻と考えられる</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-012</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>UninstallSourceVersion</code></td><td>REG_SZ</td><td>—</td><td><code>10.0.26200</code>。<strong>26H2 に更新する前のバージョンが 25H2 であったことを示す</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-013</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>UPGOldOsPieces</code></td><td>REG_MULTI_SZ</td><td>—</td><td><code>WINDOWS</code>, <code>Program Files</code>, <code>Program Files (x86)</code>, <code>Users</code>, <code>ProgramData</code>, <code>inetpub</code>, <code>SkyDriveTemp</code>, <code>$WinREAgent</code>。<strong>Windows.old に退避される対象と考えられる</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-014</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>Upgrade</code>／<code>RollbackActive</code>／<code>RemoveWindowsOld</code>／<code>PnpSetupInProgress</code>／<code>RestartSetup</code>／<code>SetupPhase</code>／<code>SetupType</code></td><td>REG_DWORD</td><td>すべて <code>0x0</code></td><td>いずれも進行中でない状態を示すと考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-015</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>WorkingDirectory</code></td><td>REG_SZ</td><td>—</td><td><code>C:\WINDOWS\Panther</code>（セットアップ ログの配置場所）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-016</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>SetupSupported</code></td><td>REG_DWORD</td><td><code>0x1</code></td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-017</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>LastMigrationScope</code></td><td>REG_DWORD</td><td><code>0x5</code></td><td>意味は確認できていない</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-018</td><td><code>HKLM\SYSTEM\Setup</code></td><td><code>HypervisorLaunchTypeReflect</code></td><td>REG_DWORD</td><td><code>0x1</code></td><td>意味は確認できていない</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-019</td><td><code>HKLM\SYSTEM\Setup</code></td><td>サブキー（本機）</td><td>—</td><td>—</td><td><code>AllowStart</code>, <code>BuildUpdate</code>, <code>DeviceCompat</code>, <code>DJOIN</code>, <code>FailedInstallations</code>, <code>FirstBoot</code> ほか</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SYS-020</td><td>オフライン ハイブの編集</td><td><code>CurrentControlSet</code> の扱い</td><td>—</td><td>—</td><td><strong>オフラインでは <code>CurrentControlSet</code> が存在しないため、<code>Select\Current</code> を読んで対応する <code>ControlSetNNN</code> を編集する必要がある</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">CTL｜CurrentControlSet\Control（45 件）</td></tr>
+<tr><td class="id">CTL-001</td><td><code>…\Control</code></td><td><code>SystemStartOptions</code></td><td>REG_SZ</td><td>—</td><td>本機：<code>FLIGHTSIGNING  NOEXECUTE=OPTIN  HYPERVISORLAUNCHTYPE=AUTO  FVEBOOT=2666496  NOVGA</code>。<strong><code>FLIGHTSIGNING</code> は Insider ビルドを示す</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-002</td><td><code>…\Control</code></td><td><code>EarlyStartServices</code></td><td>REG_MULTI_SZ</td><td>8 件</td><td><code>RpcSs</code>, <code>Power</code>, <code>BrokerInfrastructure</code>, <code>SystemEventsBroker</code>, <code>DcomLaunch</code>, <code>RpcEpMapper</code>, <code>LSM</code>, <code>AppIdSvc</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-003</td><td><code>…\Control</code></td><td><code>PreshutdownOrder</code></td><td>REG_MULTI_SZ</td><td>6 件</td><td><code>DeviceInstall</code>, <code>UsoSvc</code>, <code>wuauserv</code>, <code>dosvc</code>, <code>gpsvc</code>, <code>trustedinstaller</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-004</td><td><code>…\Control</code></td><td><code>WaitToKillServiceTimeout</code></td><td>REG_SZ</td><td><code>5000</code></td><td>単位はミリ秒と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-005</td><td><code>…\Control</code></td><td><code>SvcHostSplitThresholdInKB</code></td><td>REG_DWORD</td><td><code>0x380000</code></td><td>3,670,016 KB ＝ 約 3.5 GB。<strong>この値未満の物理メモリでは svchost が分割されないと考えられる</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-006</td><td><code>…\Control</code></td><td><code>BootDriverFlags</code></td><td>REG_DWORD</td><td><code>0x1c</code></td><td>意味は確認できていない</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-007</td><td><code>…\Control</code></td><td><code>SystemBootDevice</code></td><td>REG_SZ</td><td>—</td><td><code>multi(0)disk(0)rdisk(0)partition(3)</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-008</td><td><code>…\Control</code></td><td><code>FirmwareBootDevice</code></td><td>REG_SZ</td><td>—</td><td><code>multi(0)disk(0)rdisk(0)partition(1)</code>（ESP を指すと考えられる）</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-009</td><td><code>…\Control</code></td><td><code>SystemBootDriveLetter</code></td><td>REG_DWORD</td><td><code>0x43</code></td><td>ASCII の <code>C</code></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-010</td><td><code>…\Control</code></td><td><code>LastBootSucceeded</code></td><td>REG_DWORD</td><td><code>0x1</code></td><td>直前の起動が成功したことを示すと考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-011</td><td><code>…\Control</code></td><td><code>DirtyShutdownCount</code></td><td>REG_DWORD</td><td><code>0xe</code>（14）</td><td>異常終了の累積回数と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-012</td><td><code>…\Control</code></td><td><code>CurrentUser</code></td><td>REG_SZ</td><td><code>USERNAME</code></td><td>意味は確認できていない</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-013</td><td><code>…\Control\ProductOptions</code></td><td><code>ProductType</code></td><td>REG_SZ</td><td><code>WinNT</code></td><td><strong>クライアント OS を示す</strong>（サーバーでは <code>ServerNT</code> または <code>LanmanNT</code> とされる）</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-014</td><td><code>…\Control\ProductOptions</code></td><td><code>ProductPolicy</code></td><td>REG_BINARY</td><td>約 72 KB</td><td><strong>構造は公開されていない。</strong>エディション別の機能ポリシーを保持すると考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-015</td><td><code>…\Control\Session Manager</code></td><td><code>ProtectionMode</code></td><td>REG_DWORD</td><td><code>1</code></td><td>オブジェクト名前空間の既定保護。<strong>公式の定義を確認できなかった</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-016</td><td><code>…\Control\Session Manager</code></td><td>値の一覧（本機）</td><td>—</td><td>21 値</td><td><code>AutoChkTimeout</code>, <code>BootExecute</code>, <code>BootShell</code>, <code>CriticalSectionTimeout</code>, <code>ExcludeFromKnownDlls</code>, <code>GlobalFlag</code>, <code>GlobalFlag2</code>, <code>HeapDeCommitFreeBlockThreshold</code>, <code>HeapDeCommitTotalFreeThreshold</code>, <code>HeapSegmentCommit</code>, <code>HeapSegmentReserve</code>, <code>InitConsoleFlags</code>, <code>NumberOfInitialSessions</code>, <code>ObjectDirectories</code>, <code>ProcessorControl</code>, <code>ProtectionMode</code>, <code>ResourceTimeoutCount</code>, <code>RunLevelExecute</code>, <code>RunLevelValidate</code>, <code>AutoChkSkipSystemPartition</code>, <code>SetupExecute</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-017</td><td><code>…\Control\Session Manager\Memory Management</code></td><td><code>HotPatchRestrictions</code></td><td>REG_DWORD</td><td>未設定（本機 x64）</td><td><strong>Arm64 で 1＝CHPE を無効化（Hotpatch の前提）／0＝CHPE を有効に戻す。</strong>設定後は再起動が必要で、更新をまたいで保持される</td><td><span class="tag fact">公式</span></td><td class="src">R-19</td></tr>
+<tr><td class="id">CTL-018</td><td><code>…\Control\Session Manager\Memory Management</code></td><td><code>ClearPageFileAtShutdown</code></td><td>REG_DWORD</td><td><code>0</code>（本機）</td><td>シャットダウン時にページ ファイルをクリアするか</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-019</td><td><code>…\Control\Session Manager\Memory Management</code></td><td><code>NonPagedPoolLimit</code></td><td>REG_DWORD</td><td>0（制限なし）</td><td>0 〜 2,048 MB。<strong>32 ビット システム専用で明示的に作成する必要がある。64 ビットでは効果がない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-14</td></tr>
+<tr><td class="id">CTL-020</td><td><code>…\Control\Session Manager\Memory Management</code></td><td><code>PagedPoolLimit</code></td><td>REG_DWORD</td><td>0</td><td>同上</td><td><span class="tag fact">公式</span></td><td class="src">R-14</td></tr>
+<tr><td class="id">CTL-021</td><td><code>…\Control\Session Manager\Memory Management</code></td><td><code>SessionSpaceLimit</code></td><td>REG_DWORD</td><td>0</td><td>同上</td><td><span class="tag fact">公式</span></td><td class="src">R-14</td></tr>
+<tr><td class="id">CTL-022</td><td><code>…\Control\Session Manager\Memory Management</code></td><td><code>SystemCacheLimit</code></td><td>REG_DWORD</td><td>0</td><td>同上</td><td><span class="tag fact">公式</span></td><td class="src">R-14</td></tr>
+<tr><td class="id">CTL-023</td><td><code>…\Control\Session Manager\Memory Management</code></td><td><code>SystemPtesLimit</code></td><td>REG_DWORD</td><td>0</td><td>同上</td><td><span class="tag fact">公式</span></td><td class="src">R-14</td></tr>
+<tr><td class="id">CTL-024</td><td>—</td><td>上記 5 キーの丸め境界</td><td>—</td><td>—</td><td><strong>PAE 有効時 2 MB、PAE 無効時 4 MB</strong> の次の境界に自動的に切り上げられる</td><td><span class="tag fact">公式</span></td><td class="src">R-14</td></tr>
+<tr><td class="id">CTL-025</td><td><code>…\Control\Lsa</code></td><td><code>RunAsPPL</code></td><td>REG_DWORD</td><td><code>2</code>（本機）</td><td>LSA 保護。本機では UEFI ロックなしで有効</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-026</td><td><code>…\Control\Lsa</code></td><td><code>RunAsPPLBoot</code></td><td>REG_DWORD</td><td><code>2</code>（本機）</td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-027</td><td><code>…\Control\Lsa</code></td><td><code>LsaCfgFlags</code></td><td>REG_DWORD</td><td>未設定（本機）</td><td><strong>1＝Credential Guard を UEFI ロック付きで有効／2＝ロックなしで有効／0＝無効。値の削除では無効にならない場合がある</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-16</td></tr>
+<tr><td class="id">CTL-028</td><td><code>…\Control\Lsa</code></td><td><code>NoLMHash</code></td><td>REG_DWORD</td><td><code>1</code>（本機）</td><td>LM ハッシュを保存しない</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-029</td><td><code>…\Control\Lsa</code></td><td><code>LimitBlankPasswordUse</code></td><td>REG_DWORD</td><td><code>1</code>（本機）</td><td>空パスワードのローカル アカウントをコンソール ログオンに限定</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-030</td><td><code>…\Control\Lsa</code></td><td><code>RestrictAnonymousSAM</code></td><td>REG_DWORD</td><td><code>1</code>（本機）</td><td>SAM アカウントの匿名列挙を許可しない</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-031</td><td><code>…\Control\Lsa</code></td><td><code>RestrictAnonymous</code></td><td>REG_DWORD</td><td><code>0</code>（本機）</td><td>SAM アカウントと共有の匿名列挙を制限しない</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-032</td><td><code>…\Control\Lsa</code></td><td><code>LmCompatibilityLevel</code></td><td>REG_DWORD</td><td>未設定（本機）</td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-033</td><td><code>…\Control\DeviceGuard</code></td><td><code>EnableVirtualizationBasedSecurity</code></td><td>REG_DWORD</td><td>未設定（本機）</td><td><strong>1＝VBS を有効化</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-16</td></tr>
+<tr><td class="id">CTL-034</td><td><code>…\Control\DeviceGuard</code></td><td><code>RequirePlatformSecurityFeatures</code></td><td>REG_DWORD</td><td>未設定（本機）</td><td><strong>1＝セキュア ブートを使用／3＝セキュア ブートと DMA 保護を使用</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-16</td></tr>
+<tr><td class="id">CTL-035</td><td><code>…\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity</code></td><td><code>Enabled</code></td><td>REG_DWORD</td><td><code>1</code>（本機）</td><td>HVCI（メモリ整合性）が有効</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-036</td><td><code>…\Control\DeviceGuard\Scenarios\CredentialGuard</code></td><td><code>Enabled</code></td><td>REG_DWORD</td><td><code>0</code>（本機）</td><td>本機は Pro エディションのため無効</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-037</td><td><code>…\Control\SecureBoot\State</code></td><td><code>UEFISecureBootEnabled</code></td><td>REG_DWORD</td><td><code>0</code>（本機）</td><td>本機はセキュア ブート無効（Insider 環境）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-038</td><td><code>…\Control\BitLocker</code></td><td><code>PreventDeviceEncryption</code></td><td>REG_DWORD</td><td>未設定</td><td><strong>0x1＝自動デバイス暗号化を抑止する</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-18</td></tr>
+<tr><td class="id">CTL-039</td><td><code>…\Control\FileSystem</code></td><td><code>LongPathsEnabled</code></td><td>REG_DWORD</td><td><code>0</code>（本機）</td><td>長いパス（260 文字超）のサポート</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-040</td><td><code>…\Control\FileSystem</code></td><td><code>NtfsDisable8dot3NameCreation</code></td><td>REG_DWORD</td><td><code>2</code>（本機）</td><td>8.3 名の作成制御（2＝ボリューム単位で設定と考えられる）</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-041</td><td><code>…\Control\FileSystem</code></td><td><code>NtfsDisableLastAccessUpdate</code></td><td>REG_DWORD</td><td><code>0x80000002</code>（本機）</td><td>最終アクセス時刻の更新制御</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-042</td><td><code>…\Control\CrashControl</code></td><td><code>CrashDumpEnabled</code></td><td>REG_DWORD</td><td><code>7</code>（本機）</td><td>7＝自動メモリ ダンプと考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-043</td><td><code>…\Control\CrashControl</code></td><td><code>AutoReboot</code></td><td>REG_DWORD</td><td><code>1</code>（本機）</td><td>ストップ エラー後に自動再起動する</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-044</td><td><code>…\Control\CrashControl</code></td><td><code>DumpFile</code></td><td>REG_SZ</td><td>—</td><td><code>C:\WINDOWS\MEMORY.DMP</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">CTL-045</td><td><code>…\Control</code></td><td>サブキー数（本機）</td><td>—</td><td>100 超</td><td><strong>大半は公式の体系的説明が存在しない</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">SVC｜Services の定義値（28 件）</td></tr>
+<tr><td class="id">SVC-001</td><td><code>HKLM\SYSTEM\CurrentControlSet\Services</code></td><td>キーの役割</td><td>—</td><td>—</td><td><strong>システム上の各サービスに関する情報を格納する。</strong>各ドライバーは <code>…\Services\&lt;DriverName&gt;</code> のキーを持つ</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-002</td><td>—</td><td>本機のサービス キー数</td><td>—</td><td><strong>813</strong></td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SVC-003</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>Start</code> ＝ 0</td><td>REG_DWORD</td><td>—</td><td><strong>Boot</strong>：ブート ローダーによって読み込まれる</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-004</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>Start</code> ＝ 1</td><td>REG_DWORD</td><td>—</td><td><strong>System</strong>：I/O サブシステムによって読み込まれる</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-005</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>Start</code> ＝ 2</td><td>REG_DWORD</td><td>—</td><td><strong>Automatic</strong>：システム起動時に SCM によって自動的に読み込まれる</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-006</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>Start</code> ＝ 3</td><td>REG_DWORD</td><td>—</td><td><strong>Demand</strong>：デバイスに必要な場合、PnP によって自動的に読み込まれる</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-007</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>Start</code> ＝ 4</td><td>REG_DWORD</td><td>—</td><td><strong>Disabled</strong>：サービスは無効で読み込まれない</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-008</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>Type</code> ＝ 0x1</td><td>REG_DWORD</td><td>—</td><td><strong>Kernel driver</strong>：デバイス ドライバー</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-009</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>Type</code> ＝ 0x2</td><td>REG_DWORD</td><td>—</td><td><strong>File system driver</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-010</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>Type</code> ＝ 0x10（16）</td><td>REG_DWORD</td><td>—</td><td><strong>Win32 own process</strong>：独自プロセスで実行される Win32 プログラム</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-011</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>Type</code> ＝ 0x20（32）</td><td>REG_DWORD</td><td>—</td><td><strong>Win32 share process</strong>：他サービスとプロセスを共有する Win32 プログラム</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-012</td><td>—</td><td><code>Type</code> の組み合わせ</td><td>—</td><td>—</td><td><strong>上記の値の組み合わせにできる</strong>と公式に明記</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-013</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>ErrorControl</code> ＝ 0</td><td>REG_DWORD</td><td>—</td><td><strong>Ignore</strong>：エラーは無視され、起動が続行される</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-014</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>ErrorControl</code> ＝ 1</td><td>REG_DWORD</td><td>—</td><td><strong>Normal</strong>：エラーが記録され、メッセージ ボックスが表示される場合があるが起動は続行</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-015</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>ErrorControl</code> ＝ 2</td><td>REG_DWORD</td><td>—</td><td><strong>Severe</strong>：エラーが記録され、<strong>システムは「前回正常起動時の構成」で再起動される</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-016</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>ErrorControl</code> ＝ 3</td><td>REG_DWORD</td><td>—</td><td><strong>Critical</strong>：「前回正常起動時の構成」での再起動を試み、<strong>これも失敗した場合は起動が失敗しシステムが停止する</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-017</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>ImagePath</code></td><td>REG_SZ／REG_EXPAND_SZ</td><td>—</td><td>サービス バイナリへのパス。ドライバーの INF の <code>ServiceBinary</code> エントリから Windows が作成する</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-018</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>DisplayName</code></td><td>REG_SZ</td><td>—</td><td>サービスのフレンドリ名</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-019</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>Description</code></td><td>REG_SZ</td><td>—</td><td>サービスの説明</td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-020</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>ObjectName</code></td><td>REG_SZ</td><td>—</td><td>サービスが実行されるアカウント（本機観測：<code>LocalSystem</code>／<code>NT AUTHORITY\NetworkService</code>）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SVC-021</td><td><code>…\Services\&lt;名前&gt;</code></td><td><code>Group</code>／<code>DependOnService</code>／<code>Tag</code>／<code>DelayedAutoStart</code></td><td>—</td><td>—</td><td>読み込み順序グループ、依存サービス、グループ内順序、遅延自動開始。<strong>R-13 に記載がなく、意味は推測</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SVC-022</td><td><code>…\Services\&lt;名前&gt;\Parameters</code></td><td>サブキー</td><td>—</td><td>—</td><td><strong>ドライバー固有のデータを格納する。</strong>INF の <code>AddReg</code> で値を追加できる。実行時アクセスは WDM が <code>IoOpenDriverRegistryKey</code>（<code>DriverRegKeyParameters</code>）、WDF が <code>WdfDriverOpenParametersRegistryKey</code></td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-023</td><td><code>…\Services\&lt;名前&gt;\Performance</code></td><td>サブキー</td><td>—</td><td>—</td><td>任意のパフォーマンス監視の情報。<strong>パフォーマンス DLL の名前とエクスポート関数名を指定する</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-13</td></tr>
+<tr><td class="id">SVC-024</td><td><code>…\Services\ACPI</code></td><td>本機の定義</td><td>—</td><td>—</td><td>Type=1／<strong>Start=0（Boot）</strong>／<strong>ErrorControl=3（Critical）</strong>／<code>System32\drivers\ACPI.sys</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SVC-025</td><td><code>…\Services\disk</code></td><td>本機の定義</td><td>—</td><td>—</td><td>Type=1／Start=0（Boot）／ErrorControl=1／<code>System32\drivers\disk.sys</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SVC-026</td><td><code>…\Services\Winmgmt</code></td><td>本機の定義</td><td>—</td><td>—</td><td>Type=32（共有）／Start=2／<strong>ErrorControl=0（Ignore）</strong>／<code>svchost.exe -k netsvcs -p</code>／<code>localSystem</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SVC-027</td><td><code>…\Services\Dnscache</code></td><td>本機の定義</td><td>—</td><td>—</td><td><strong>Type=16（独自プロセス）でありながら svchost を使う</strong>／Start=2／ErrorControl=1／<code>NT AUTHORITY\NetworkService</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SVC-028</td><td><code>…\Services\wuauserv</code></td><td>本機の定義</td><td>—</td><td>—</td><td>Type=32／<strong>Start=3（Demand）</strong>／ErrorControl=1／<code>svchost.exe -k netsvcs -p</code>／<code>LocalSystem</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">SWV｜SOFTWARE 配下の値（33 件）</td></tr>
+<tr><td class="id">SWV-001</td><td><code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion</code></td><td><code>ProductName</code></td><td>REG_SZ</td><td><strong>Windows 10 Pro</strong></td><td><strong>Windows 11 26H2 でも「Windows 10 Pro」のまま。バージョン判定に使ってはならない</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-002</td><td>同上</td><td><code>CurrentVersion</code></td><td>REG_SZ</td><td><strong>6.3</strong></td><td><strong>Windows 8.1 の値のまま。使ってはならない</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-003</td><td>同上</td><td><code>ReleaseId</code></td><td>REG_SZ</td><td><strong>2009</strong></td><td><strong>Windows 10 20H2 の値のまま。使ってはならない</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-004</td><td>同上</td><td><code>DisplayVersion</code></td><td>REG_SZ</td><td><strong>26H2</strong></td><td><strong>バージョン判定にはこれを使う</strong>（26H2／25H2／24H2／23H2）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-005</td><td>同上</td><td><code>CurrentBuild</code></td><td>REG_SZ</td><td><strong>26300</strong></td><td><strong>バージョン判定にはこれを使う</strong>（26300／26200／26100／22631）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-006</td><td>同上</td><td><code>CurrentBuildNumber</code></td><td>REG_SZ</td><td>26300</td><td><code>CurrentBuild</code> と同値</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-007</td><td>同上</td><td><code>CurrentMajorVersionNumber</code></td><td>REG_DWORD</td><td><code>0xa</code>（10）</td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-008</td><td>同上</td><td><code>CurrentMinorVersionNumber</code></td><td>REG_DWORD</td><td><code>0x0</code></td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-009</td><td>同上</td><td><code>UBR</code></td><td>REG_DWORD</td><td><code>0x24f1</code>（9457）</td><td>Update Build Revision。月次更新で増加する</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-010</td><td>同上</td><td><code>BaseBuildRevisionNumber</code></td><td>REG_DWORD</td><td><code>0x1</code></td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-011</td><td>同上</td><td><code>LCUVer</code></td><td>REG_SZ</td><td><strong>10.0.26100.9457</strong></td><td><strong>26H2 でも 26100 系のまま</strong>（eKB 方式のため）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-012</td><td>同上</td><td><code>BuildLab</code></td><td>REG_SZ</td><td><strong>26100.ge_release.240331-1435</strong></td><td><strong>同上。バージョン判定に使ってはならない</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-013</td><td>同上</td><td><code>BuildLabEx</code></td><td>REG_SZ</td><td>—</td><td><code>26100.1.amd64fre.ge_release.240331-1435</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-014</td><td>同上</td><td><code>BuildBranch</code></td><td>REG_SZ</td><td><code>ge_release</code></td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-015</td><td>同上</td><td><code>BuildGUID</code></td><td>REG_SZ</td><td><code>ffffffff-…</code></td><td>実質的に未設定</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-016</td><td>同上</td><td><code>EditionID</code></td><td>REG_SZ</td><td><code>Professional</code></td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-017</td><td>同上</td><td><code>CompositionEditionID</code></td><td>REG_SZ</td><td><strong>Enterprise</strong></td><td><strong><code>EditionID</code> と一致しない。</strong>エディション判定では両者の違いに注意</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-018</td><td>同上</td><td><code>EditionSubManufacturer</code>／<code>EditionSubstring</code>／<code>EditionSubVersion</code></td><td>REG_SZ</td><td>空文字列</td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-019</td><td>同上</td><td><code>InstallationType</code></td><td>REG_SZ</td><td><code>Client</code></td><td>Server では <code>Server</code> 等になると考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-020</td><td>同上</td><td><code>CurrentType</code></td><td>REG_SZ</td><td><code>Multiprocessor Free</code></td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-021</td><td>同上</td><td><code>SystemRoot</code></td><td>REG_SZ</td><td><code>C:\WINDOWS</code></td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-022</td><td>同上</td><td><code>PathName</code></td><td>REG_SZ</td><td><code>C:\Windows</code></td><td><strong><code>SystemRoot</code> と大文字小文字が異なる</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-023</td><td>同上</td><td><code>InstallDate</code></td><td>REG_DWORD</td><td><code>0x68d93568</code></td><td>UNIX 時刻と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-024</td><td>同上</td><td><code>InstallTime</code></td><td>REG_QWORD</td><td><code>0x1dc307a3d3e9869</code></td><td>FILETIME と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-025</td><td>同上</td><td><code>SoftwareType</code></td><td>REG_SZ</td><td><code>System</code></td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-026</td><td>同上</td><td><code>PendingInstall</code></td><td>REG_DWORD</td><td><code>0x0</code></td><td>—</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-027</td><td>同上</td><td><code>DigitalProductId</code></td><td>REG_BINARY</td><td>約 164 バイト</td><td><strong>構造は公開されていない</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-028</td><td>同上</td><td><code>DigitalProductId4</code></td><td>REG_BINARY</td><td>約 1,272 バイト</td><td><strong>構造は公開されていない。</strong><code>Volume:MAK</code> の文字列が UTF-16 で含まれることが観測できる</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-029</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion</code></td><td>サブキー数（本機）</td><td>—</td><td><strong>173</strong></td><td><strong>大半は公式の体系的説明が存在しない</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-030</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</code></td><td>サブキー数（本機）</td><td>—</td><td><strong>279</strong></td><td>64 ビット アプリのアンインストール情報</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-031</td><td><code>HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall</code></td><td>サブキー数（本機）</td><td>—</td><td><strong>223</strong></td><td><strong>32 ビット アプリのアンインストール情報。棚卸しではここも読む必要がある</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-032</td><td><code>HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</code></td><td>存在</td><td>—</td><td>—</td><td>ユーザー単位インストールのアンインストール情報。<strong>棚卸しでは合計 3 か所を読む必要があると考えられる</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">SWV-033</td><td><code>HKLM\SOFTWARE\Microsoft\Windows Defender</code></td><td><code>InstallLocation</code></td><td>REG_SZ</td><td>—</td><td>Recall の DLP プロバイダー指定で参照される（<code>key:…; value:InstallLocation; binary:endpointdlp.dll; minversion:4.18.25080.5</code>）</td><td><span class="tag fact">公式</span></td><td class="src">R-20</td></tr>
+
+<tr class="grp"><td colspan="8">WLG｜Winlogon（12 件）</td></tr>
+<tr><td class="id">WLG-001</td><td><code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon</code></td><td><code>Shell</code></td><td>REG_SZ</td><td><code>explorer.exe</code></td><td>ログオン後に起動されるシェルと考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">WLG-002</td><td>同上</td><td><code>Userinit</code></td><td>REG_SZ</td><td><code>C:\WINDOWS\system32\userinit.exe,</code></td><td>ログオン時に実行されるプロセスと考えられる。<strong>末尾のカンマが付く</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">WLG-003</td><td>同上</td><td><code>AutoRestartShell</code></td><td>REG_DWORD</td><td><code>1</code></td><td>シェルの異常終了時に自動再起動すると考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">WLG-004</td><td>同上</td><td><code>CachedLogonsCount</code></td><td>REG_SZ</td><td><code>10</code></td><td>キャッシュされるログオン数と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">WLG-005</td><td>同上</td><td><code>PasswordExpiryWarning</code></td><td>REG_DWORD</td><td><code>5</code></td><td>パスワード期限の警告日数と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">WLG-006</td><td>同上</td><td><code>ScRemoveOption</code></td><td>REG_SZ</td><td><code>0</code></td><td>スマート カード取り外し時の動作（0＝何もしない）と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">WLG-007</td><td>同上</td><td><code>ReportBootOk</code></td><td>REG_SZ</td><td><code>1</code></td><td>起動成功の報告と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">WLG-008</td><td>同上</td><td><code>LegalNoticeCaption</code></td><td>REG_SZ</td><td>空文字列</td><td>ログオン前に表示する法的通知のタイトルと考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">WLG-009</td><td>同上</td><td><code>VMApplet</code></td><td>REG_SZ</td><td>—</td><td><code>SystemPropertiesPerformance.exe /pagefile</code>（仮想メモリ設定アプレット）と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">WLG-010</td><td>同上</td><td><code>AutoAdminLogon</code></td><td>REG_SZ</td><td><strong>未設定</strong></td><td>自動ログオンの有無と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">WLG-011</td><td>同上</td><td><code>DefaultUserName</code></td><td>REG_SZ</td><td><strong>未設定</strong></td><td>自動ログオン時の既定ユーザー名と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">WLG-012</td><td>—</td><td>Winlogon 値の公式リファレンス</td><td>—</td><td>—</td><td><strong>一覧として説明した現行の公式ページを確認できなかった。</strong>上記 11 値の「意味」はすべて推測</td><td><span class="tag dt">未確認</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">POL｜ポリシー キー（23 件）</td></tr>
+<tr><td class="id">POL-001</td><td><code>HKLM\SOFTWARE\Policies</code></td><td>位置づけ</td><td>—</td><td>—</td><td><strong>コンピューター ポリシーの標準的な配置。</strong>WOW64 では共有</td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">POL-002</td><td><code>HKCU\SOFTWARE\Policies</code></td><td>位置づけ</td><td>—</td><td>—</td><td><strong>ユーザー ポリシーの標準的な配置</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">POL-003</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies</code></td><td>位置づけ</td><td>—</td><td>—</td><td>レガシな配置だが現役。<strong>UAC・テレメトリ・エクスプローラー制限を含む。</strong>WOW64 では共有</td><td><span class="tag fact">公式</span></td><td class="src">R-09／R-17</td></tr>
+<tr><td class="id">POL-004</td><td><code>HKLM\SOFTWARE\Policies</code></td><td>直下サブキー（本機）</td><td>—</td><td>2</td><td><code>Adobe</code>, <code>Microsoft</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">POL-005</td><td><code>HKLM\SOFTWARE\Policies\Microsoft</code></td><td>直下サブキー（本機）</td><td>—</td><td>13</td><td><code>cloud</code>, <code>Cryptography</code>, <strong><code>FVE</code></strong>（BitLocker）, <code>MSDeploy</code>, <code>office</code>, <code>PeerDist</code>, <code>Peernet</code>, <code>SystemCertificates</code>, <strong><code>TPM</code></strong>, <strong><code>Windows</code></strong>, <strong><code>Windows Advanced Threat Protection</code></strong>, <strong><code>Windows Defender</code></strong>, <code>Windows NT</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">POL-006</td><td><code>HKCU\SOFTWARE\Policies</code></td><td>直下サブキー（本機）</td><td>—</td><td>3</td><td><code>Microsoft</code>, <code>Poltest</code>, <code>Power</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">POL-007</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies</code></td><td>直下サブキー（本機）</td><td>—</td><td>8</td><td><code>ActiveDesktop</code>, <code>Attachments</code>, <strong><code>DataCollection</code></strong>, <strong><code>Explorer</code></strong>, <code>Ext</code>, <code>NonEnum</code>, <code>Servicing</code>, <strong><code>System</code></strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">POL-008</td><td><code>…\CurrentVersion\Policies\System</code></td><td><code>EnableLUA</code></td><td>REG_DWORD</td><td><strong>1</strong>（既定・本機とも）</td><td>0＝無効／1＝有効（すべての管理者を管理者承認モードで実行）</td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-009</td><td>同上</td><td><code>ConsentPromptBehaviorAdmin</code></td><td>REG_DWORD</td><td>既定 <strong>5</strong>／本機 <strong>2</strong></td><td>0＝プロンプトなし／1＝セキュア デスクトップで資格情報／2＝セキュア デスクトップで同意／3＝資格情報／4＝同意／5＝Windows 以外のバイナリに同意。<strong>本機は既定と異なる</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-010</td><td>同上</td><td><code>ConsentPromptBehaviorUser</code></td><td>REG_DWORD</td><td><strong>3</strong></td><td>0＝自動拒否／1＝セキュア デスクトップで資格情報／3＝資格情報</td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-011</td><td>同上</td><td><code>PromptOnSecureDesktop</code></td><td>REG_DWORD</td><td><strong>1</strong></td><td>0＝無効／1＝有効</td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-012</td><td>同上</td><td><code>EnableVirtualization</code></td><td>REG_DWORD</td><td><strong>1</strong></td><td>0＝無効／1＝有効（ファイルとレジストリの書き込みエラーをユーザー別の場所に仮想化）</td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-013</td><td>同上</td><td><code>FilterAdministratorToken</code></td><td>REG_DWORD</td><td><strong>0</strong>（本機は未設定）</td><td>0＝無効／1＝有効（ビルトイン Administrator の管理者承認モード）</td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-014</td><td>同上</td><td><code>EnableInstallerDetection</code></td><td>REG_DWORD</td><td><strong>0</strong>（Home のみ 1）</td><td>1＝有効／0＝無効。<strong>Intune 等の委任インストールを使う環境では無効が推奨</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-015</td><td>同上</td><td><code>ValidateAdminCodeSignatures</code></td><td>REG_DWORD</td><td><strong>0</strong></td><td>0＝無効／1＝有効（署名され検証された実行可能ファイルのみ昇格）</td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-016</td><td>同上</td><td><code>EnableSecureUIAPaths</code></td><td>REG_DWORD</td><td><strong>1</strong></td><td>0＝無効／1＝有効（安全な場所の UIAccess アプリのみ昇格）</td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-017</td><td>同上</td><td><code>EnableUIADesktopToggle</code></td><td>REG_DWORD</td><td><strong>0</strong></td><td>0＝無効／1＝有効</td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-018</td><td>同上</td><td><code>InteractiveLogonFirst</code></td><td>REG_DWORD</td><td><strong>0</strong></td><td>0＝無効／1＝有効（キャッシュされたログオンよりネットワーク ログオンを優先）</td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-019</td><td>同上</td><td><code>TypeOfAdminApprovalMode</code></td><td>REG_DWORD</td><td>本機 <strong>1</strong></td><td>1＝従来の管理者承認モード／<strong>2＝Administrator protection</strong>。<strong>数値定義は公式ページに記載がない</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">POL-020</td><td>同上</td><td><code>LocalAccountTokenFilterPolicy</code></td><td>REG_DWORD</td><td>未設定（本機）</td><td>リモート接続時のローカル管理者トークンのフィルター</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">POL-021</td><td>—</td><td>UIAccess の「安全な場所」</td><td>—</td><td>—</td><td><strong>3 か所のみ</strong>：<code>%ProgramFiles%</code>、<code>%SystemRoot%\system32\</code>、<code>%ProgramFiles(x86)%</code>（いずれもサブフォルダーを含む）</td><td><span class="tag fact">公式</span></td><td class="src">R-17</td></tr>
+<tr><td class="id">POL-022</td><td><code>HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard</code></td><td><code>LsaCfgFlags</code></td><td>REG_DWORD</td><td>—</td><td>0＝Credential Guard を無効化（ポリシー側）</td><td><span class="tag fact">公式</span></td><td class="src">R-16</td></tr>
+<tr><td class="id">POL-023</td><td>—</td><td>ポリシー キーの WOW64 での扱い</td><td>—</td><td>—</td><td><strong>3 つのポリシー キーはすべて「共有」。<code>WOW6432Node</code> 配下に書く必要はなく、書いても効果を持たないと考えられる</strong></td><td><span class="tag est">推測</span></td><td class="src">R-09</td></tr>
+
+<tr class="grp"><td colspan="8">RUN｜自動起動（14 件）</td></tr>
+<tr><td class="id">RUN-001</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run</code></td><td>キーの役割</td><td>—</td><td>—</td><td>すべてのユーザーに対し、ログオンのたびに実行される</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-002</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce</code></td><td>キーの役割</td><td>—</td><td>—</td><td>すべてのユーザーに対し、1 回のみ実行される</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-003</td><td><code>HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run</code></td><td>キーの役割</td><td>—</td><td>—</td><td>現在のユーザーに対し、ログオンのたびに実行される</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-004</td><td><code>HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce</code></td><td>キーの役割</td><td>—</td><td>—</td><td>現在のユーザーに対し、1 回のみ実行される</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-005</td><td>—</td><td>Run／RunOnce の公式リファレンス</td><td>—</td><td>—</td><td><strong>公式 URL が HTTP 404 を返し、正規 URL を特定できなかった。</strong>実行順序・接頭辞・自動削除・RunOnceEx・セーフ モードの扱いはすべて未確認</td><td><span class="tag dt">未確認</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-006</td><td>—</td><td>実行順序</td><td>—</td><td>—</td><td>HKLM\Run → HKCU\Run の順とされるが<strong>未確認</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-007</td><td>—</td><td>接頭辞 <code>!</code></td><td>—</td><td>—</td><td>実行失敗時に値を削除しないとされるが<strong>未確認</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-008</td><td>—</td><td>接頭辞 <code>*</code></td><td>—</td><td>—</td><td>セーフ モードでも実行されるとされるが<strong>未確認</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-009</td><td>—</td><td><code>RunOnce</code> の値の自動削除</td><td>—</td><td>—</td><td>実行後に削除されるとされるが<strong>未確認。テスト機での実測が必要</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-010</td><td><code>HKLM\…\Run</code></td><td>本機の値の数</td><td>—</td><td><strong>1</strong></td><td><code>SecurityHealth</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-011</td><td><code>HKCU\…\Run</code></td><td>本機の値の数</td><td>—</td><td><strong>10</strong></td><td><code>GoogleDriveFS</code>, <code>Adobe Acrobat Synchronizer</code>, <code>BingWallpaperDaemon</code>, <code>MicrosoftEdgeAutoLaunch_…</code>, <code>ai.mainfunc.genspark.claw.beta</code>, <code>OneDrive</code>, <code>Microsoft.Lists</code>, <code>Docker Desktop</code>, <code>Amazon Music Helper</code>, <code>Amazon Music</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-012</td><td><code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options</code></td><td>自動実行との関係</td><td>—</td><td>—</td><td>実行ファイル名ごとのデバッガー指定など。<strong>WOW64 では共有</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">RUN-013</td><td><code>…\Control\Session Manager</code></td><td><code>BootExecute</code></td><td>REG_MULTI_SZ</td><td>本機に存在</td><td>セッション マネージャーが起動時に実行するネイティブ アプリケーションと考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">RUN-014</td><td><code>…\Control\Session Manager</code></td><td><code>SetupExecute</code></td><td>REG_MULTI_SZ</td><td>本機に存在</td><td>セットアップ時に実行されるものと考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">USR｜HKCU・HKU・HKCR（14 件）</td></tr>
+<tr><td class="id">USR-001</td><td><code>HKU</code></td><td>本機の直下キー</td><td>—</td><td>10</td><td><code>.DEFAULT</code>, <code>S-1-5-18</code>, <code>S-1-5-19</code>, <code>S-1-5-20</code>, ユーザー SID とその <code>_Classes</code>, サービス SID 2 組とその <code>_Classes</code></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">USR-002</td><td><code>HKU\S-1-5-18</code></td><td>対応アカウント</td><td>—</td><td>—</td><td><strong>LocalSystem</strong>。hivelist に現れないため、<code>.DEFAULT</code> と同じハイブを指すと考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">USR-003</td><td><code>HKU\S-1-5-19</code></td><td>対応アカウント</td><td>—</td><td>—</td><td><strong>LocalService</strong>（バッキング ファイルのパスから確認）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">USR-004</td><td><code>HKU\S-1-5-20</code></td><td>対応アカウント</td><td>—</td><td>—</td><td><strong>NetworkService</strong>（同上）</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">USR-005</td><td><code>HKU\S-1-5-80-…</code></td><td>対応アカウント</td><td>—</td><td>—</td><td><strong>サービス SID。</strong>本機では SQL Server 関連のサービス プロファイル 2 組</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">USR-006</td><td>—</td><td>ローミング対象</td><td>—</td><td>—</td><td><strong><code>HKCU\Software\Classes</code> を除く HKCU のすべてのエントリ</strong>がローミング ユーザー プロファイルに含まれる</td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">USR-007</td><td>—</td><td>ローミング除外の推奨先</td><td>—</td><td>—</td><td><strong><code>HKEY_CURRENT_USER_LOCAL_SETTINGS</code></strong></td><td><span class="tag fact">公式</span></td><td class="src">R-02</td></tr>
+<tr><td class="id">USR-008</td><td>—</td><td>ファイル関連付けのローミング</td><td>—</td><td>—</td><td><code>HKCU\Software\Classes</code> がローミング対象外のため、<strong>ローミング プロファイルでは持ち回れないと考えられる</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">USR-009</td><td><code>HKEY_CLASSES_ROOT</code></td><td>マージ元</td><td>—</td><td>—</td><td><code>HKLM\Software\Classes</code>（既定）と <code>HKCU\Software\Classes</code>（対話ユーザー、<strong>既定を上書きする</strong>）</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">USR-010</td><td><code>HKEY_CLASSES_ROOT</code></td><td>書き込み先（新規キー）</td><td>—</td><td>—</td><td><strong><code>HKLM\Software\Classes</code></strong> に格納される</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">USR-011</td><td><code>HKEY_CLASSES_ROOT</code></td><td>書き込み先（HKCU に既存キーがある場合）</td><td>—</td><td>—</td><td><strong><code>HKCU\Software\Classes</code></strong> に格納される。<strong>書き込み先が状況で変わるため、HKCR への直接書き込みは避ける</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">USR-012</td><td><code>HKEY_CLASSES_ROOT</code></td><td>WOW64 の影響</td><td>—</td><td>—</td><td><strong>マージ元でリダイレクトされるキー（CLSID・Interface ほか）は HKCR でも事実上リダイレクトされる</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-09</td></tr>
+<tr><td class="id">USR-013</td><td><code>HKCU\Volatile Environment</code></td><td>内容</td><td>—</td><td>—</td><td>ログオン セッション固有の環境変数を保持する揮発性キーと考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">USR-014</td><td>PowerShell</td><td>既定の PSDrive</td><td>—</td><td>—</td><td><strong><code>HKLM:</code> と <code>HKCU:</code> のみ。</strong><code>HKCR:</code>／<code>HKU:</code>／<code>HKCC:</code> は <code>New-PSDrive</code> でのマウントが必要</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">TOL｜ツールと API（20 件）</td></tr>
+<tr><td class="id">TOL-001</td><td>regedit</td><td>できる操作</td><td>—</td><td>—</td><td>サブツリー・キー・サブキー・値を探す／サブキーまたは値を追加する／値を変更する／サブキーまたは値を削除する／サブキーまたは値の名前を変更する</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">TOL-002</td><td>regedit</td><td>リモート接続時の表示</td><td>—</td><td>—</td><td><strong><code>HKEY_USERS</code> と <code>HKEY_LOCAL_MACHINE</code> の 2 つのみ</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">TOL-003</td><td><code>HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit</code></td><td><code>LastKey</code></td><td>REG_SZ</td><td>—</td><td>前回終了時に選択していたキー。<strong>本機では「コンピューター\HKEY_LOCAL_MACHINE\…」のように日本語表記の接頭辞が付く</strong></td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">TOL-004</td><td>同上</td><td><code>Favorites</code></td><td>キー</td><td>本機に存在せず</td><td>regedit の［お気に入り］の保存先と考えられる</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">TOL-005</td><td><code>reg.exe</code></td><td><code>add</code></td><td>—</td><td>—</td><td>レジストリに新しいサブキーまたはエントリを追加する</td><td><span class="tag fact">公式</span></td><td class="src">R-12</td></tr>
+<tr><td class="id">TOL-006</td><td><code>reg.exe</code></td><td><code>compare</code></td><td>—</td><td>—</td><td>指定したレジストリ サブキーまたはエントリを比較する</td><td><span class="tag fact">公式</span></td><td class="src">R-12</td></tr>
+<tr><td class="id">TOL-007</td><td><code>reg.exe</code></td><td><code>copy</code></td><td>—</td><td>—</td><td>レジストリ エントリをローカルまたはリモートの指定場所にコピーする</td><td><span class="tag fact">公式</span></td><td class="src">R-12</td></tr>
+<tr><td class="id">TOL-008</td><td><code>reg.exe</code></td><td><code>delete</code></td><td>—</td><td>—</td><td>サブキーまたはエントリを削除する</td><td><span class="tag fact">公式</span></td><td class="src">R-12</td></tr>
+<tr><td class="id">TOL-009</td><td><code>reg.exe</code></td><td><code>export</code>／<code>import</code></td><td>—</td><td>—</td><td>指定サブキー・エントリ・値をファイルにコピー／ファイルの内容をレジストリにコピー</td><td><span class="tag fact">公式</span></td><td class="src">R-12</td></tr>
+<tr><td class="id">TOL-010</td><td><code>reg.exe</code></td><td><code>load</code>／<code>unload</code></td><td>—</td><td>—</td><td>保存済みサブキーを別のサブキーに書き込む／<code>reg load</code> で読み込んだセクションを削除する</td><td><span class="tag fact">公式</span></td><td class="src">R-12</td></tr>
+<tr><td class="id">TOL-011</td><td><code>reg.exe</code></td><td><code>query</code></td><td>—</td><td>—</td><td>指定サブキー配下の<strong>次の階層</strong>のサブキーとエントリの一覧を返す</td><td><span class="tag fact">公式</span></td><td class="src">R-12</td></tr>
+<tr><td class="id">TOL-012</td><td><code>reg.exe</code></td><td><code>save</code>／<code>restore</code></td><td>—</td><td>—</td><td>指定サブキー等のコピーをファイルに保存／保存済みサブキーをレジストリに書き戻す</td><td><span class="tag fact">公式</span></td><td class="src">R-12</td></tr>
+<tr><td class="id">TOL-013</td><td><code>reg.exe</code></td><td><code>flags</code></td><td>—</td><td>—</td><td>仮想化フラグの照会・設定。<strong>R-12 の一覧に含まれていないが、R-07 に実行例がある</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-07</td></tr>
+<tr><td class="id">TOL-014</td><td><code>reg.exe</code></td><td><code>/reg:32</code>／<code>/reg:64</code></td><td>—</td><td>—</td><td>操作対象のレジストリ ビューを指定する。<strong>R-12 の一覧ページに記載がなく未確認</strong></td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">TOL-015</td><td><code>reg.exe</code></td><td>リモート操作の制限</td><td>—</td><td>—</td><td><strong>一部の操作で使用できるパラメーターが制限される。</strong>各操作の構文を確認すること</td><td><span class="tag fact">公式</span></td><td class="src">R-12</td></tr>
+<tr><td class="id">TOL-016</td><td>.reg ファイル</td><td>形式仕様</td><td>—</td><td>—</td><td>ヘッダー、<code>hex(N)</code> の型対応、削除記法。<strong>本調査では公式ページを取得していない</strong></td><td><span class="tag dt">未確認</span></td><td class="src">—</td></tr>
+<tr><td class="id">TOL-017</td><td>—</td><td>レジストリを変更する手段（公式一覧）</td><td>—</td><td>—</td><td>Windows UI（推奨）／レジストリ エディター／グループ ポリシー／システム ポリシー／.reg ファイル／Windows Script Host／WMI／<code>Reg.exe</code></td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">TOL-018</td><td>—</td><td>上記一覧の注意</td><td>—</td><td>—</td><td><strong>R-11 は WMIC を案内しているが、WMIC は 2026-08 に削除済み。</strong>VBScript も非推奨。<strong>公式文書が現行の製品状態に追随していない</strong></td><td><span class="tag meas">照合</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">TOL-019</td><td>PowerShell</td><td><code>Get-ItemProperty</code> の挙動</td><td>—</td><td>—</td><td><strong>値が存在しない場合に例外が発生する。</strong><code>-ErrorAction Stop</code> と <code>try/catch</code> による判定が必要</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">TOL-020</td><td>API</td><td>レジストリ変更の前提</td><td>—</td><td>—</td><td><strong>プログラムは Registry Functions で定義されたレジストリ関数を使用しなければならない</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+
+<tr class="grp"><td colspan="8">BAK｜バックアップと復元（12 件）</td></tr>
+<tr><td class="id">BAK-001</td><td>—</td><td>編集前の推奨手順</td><td>—</td><td>—</td><td><strong>編集予定のキーをエクスポートするか、レジストリ全体をバックアップする</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">BAK-002</td><td>—</td><td>レジストリ全体のバックアップ方法</td><td>—</td><td>—</td><td><strong>バックアップ ユーティリティでシステム状態をバックアップする。</strong>システム状態にはレジストリ、COM+ クラス登録データベース、ブート ファイルが含まれる</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">BAK-003</td><td><code>%SystemRoot%\Repair</code></td><td>システム状態バックアップの副作用</td><td>—</td><td>—</td><td><strong>システム状態のバックアップを行うと、ここにもレジストリ ファイルの更新されたコピーが作成される</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">BAK-004</td><td>—</td><td>復元方法 1</td><td>—</td><td>—</td><td>エクスポートした .reg ファイルをダブルクリックしてレジストリ キーを復元する</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">BAK-005</td><td>—</td><td>復元方法 2</td><td>—</td><td>—</td><td>バックアップからシステム状態を復元してレジストリ全体を復元する</td><td><span class="tag fact">公式</span></td><td class="src">R-11</td></tr>
+<tr><td class="id">BAK-006</td><td><code>%windir%\System32\config\RegBack</code></td><td>1803 以降の状態</td><td>—</td><td>—</td><td><strong>Windows 10 バージョン 1803 以降、システム レジストリは自動的にバックアップされない。</strong>理由は Windows のサイズ削減</td><td><span class="tag dt">未確認</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-007</td><td><code>…\Control\Session Manager\Configuration Manager</code></td><td><code>EnablePeriodicBackup</code></td><td>REG_DWORD</td><td>未設定</td><td><strong>1＝自動バックアップを有効化。</strong>設定後は再起動が必要。<strong>原文未取得</strong></td><td><span class="tag dt">未確認</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-008</td><td>—</td><td>バックアップ対象ハイブ</td><td>—</td><td>—</td><td><code>DEFAULT</code>, <code>SAM</code>, <code>SECURITY</code>, <code>SOFTWARE</code>, <code>SYSTEM</code>。<strong>原文未取得</strong></td><td><span class="tag dt">未確認</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-009</td><td>—</td><td>バックアップの実行契機</td><td>—</td><td>—</td><td>再起動時にバックアップされ、<strong><code>RegIdleBackup</code> タスク</strong>が以後のバックアップを管理する。<strong>原文未取得</strong></td><td><span class="tag dt">未確認</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-010</td><td>—</td><td>Microsoft の推奨</td><td>—</td><td>—</td><td><strong>システムの復元（System Restore）を使うこと。原文未取得</strong></td><td><span class="tag dt">未確認</span></td><td class="src">R-15</td></tr>
+<tr><td class="id">BAK-011</td><td>—</td><td>レジストリ編集の警告</td><td>—</td><td>—</td><td><strong>「レジストリを誤って変更すると深刻な問題が発生し、OS の再インストールが必要になる場合がある。Microsoft はこれらの問題を解決できることを保証できない。レジストリの変更は自己責任で行うこと」</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-11／R-12</td></tr>
+<tr><td class="id">BAK-012</td><td>—</td><td>直接編集を避けるべき理由</td><td>—</td><td>—</td><td><strong>「レジストリ エディターは標準の保護機構を迂回し、性能を低下させたりシステムを破損させたり、Windows の再インストールが必要になる設定を許してしまう」</strong></td><td><span class="tag fact">公式</span></td><td class="src">R-12</td></tr>
+
+</tbody>
+</table>
+</div>
+
+<footer>
+<p>Windows レジストリ パラメータシート（REG-PARAM-2026-01 v1.0）／作成日 2026-09-19。<br>
+値は別冊B 出典一覧表の Microsoft 公式文書（参照日 2026-09-19）および本機（Windows 11 Pro 26H2 / 10.0.26300.9457）の非昇格実測に基づく。<br>
+<span class="tag meas">実機</span> の行は本機 1 台の観測であり、一般的な既定値とは限らない。<span class="tag est">推測</span> と <span class="tag dt">未確認</span> の行は実装の根拠に用いないこと。</p>
+</footer>
+
+<script>
+(function(){
+  var q = document.getElementById('q'),
+      grp = document.getElementById('grp'),
+      cnt = document.getElementById('count'),
+      rows = Array.prototype.slice.call(document.querySelectorAll('#ps tbody tr'));
+
+  function apply(){
+    var t = q.value.trim().toLowerCase(),
+        g = grp.value,
+        shown = 0;
+    rows.forEach(function(r){
+      if(r.classList.contains('grp')){
+        r.style.display = (t === '' && g === '') ? '' : 'none';
+        return;
+      }
+      var id = r.cells[0].textContent;
+      var okG = (g === '') || id.indexOf(g) === 0;
+      var okT = (t === '') || r.textContent.toLowerCase().indexOf(t) !== -1;
+      var ok = okG && okT;
+      r.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    cnt.textContent = shown + ' 件表示';
+  }
+  q.addEventListener('input', apply);
+  grp.addEventListener('change', apply);
+  apply();
+})();
+</script>
+
+</div>
+</body>
+</html>

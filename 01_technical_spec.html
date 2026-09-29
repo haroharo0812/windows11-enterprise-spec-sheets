@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第I編 技術仕様書 — Windows 11 Enterprise</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html" class="current">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊A 出典一覧表</a>
+  <a href="04_registry_spec.html">第III編 レジストリ技術仕様書</a>
+  <a href="05_registry_parameter_sheet.html">第IV編 レジストリ パラメータシート</a>
+  <a href="06_registry_source_list.html">別冊B レジストリ出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT I / TECHNICAL SPECIFICATION</p>
+  <h1>Windows 11 Enterprise<br>技術仕様書</h1>
+  <table>
+    <tr><th>文書番号</th><td>W11E-SPEC-2026-01（v1.0）</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>構成</th><td>全 26 章</td></tr>
+    <tr><th>出典</th><td>別冊A 出典一覧表（W11E-SRC-2026-01）の S-01 〜 S-26。各記述の末尾に出典 ID を付す</td></tr>
+    <tr><th>凡例</th><td><span class="tag fact">公式</span> 公式文書に原文あり　<span class="tag meas">実機確認</span> 本機（26H2 / 26300.9457）での実測　<span class="tag est">推測</span> 公式記載なし・推論　<span class="tag na">非サポート</span>　<span class="tag dt">非推奨／削除</span></td></tr>
+  </table>
+</div>
+
+<div class="toc">
+<h2>目次</h2>
+<ol>
+<li><a href="#c1">本書の範囲と前提</a></li>
+<li><a href="#c2">製品体系とエディション</a></li>
+<li><a href="#c3">バージョン体系とビルド番号</a></li>
+<li><a href="#c4">ライフサイクルとサポート期間</a></li>
+<li><a href="#c5">最小ハードウェア要件</a></li>
+<li><a href="#c6">機能別の追加要件と仮想マシン要件</a></li>
+<li><a href="#c7">Copilot+ PC の要件</a></li>
+<li><a href="#c8">エディション別の上限値</a></li>
+<li><a href="#c9">ライセンス体系と使用権</a></li>
+<li><a href="#c10">アップグレード パスと展開</a></li>
+<li><a href="#c11">サービシング モデル</a></li>
+<li><a href="#c12">一時的な企業向け機能制御</a></li>
+<li><a href="#c13">Hotpatch 更新</a></li>
+<li><a href="#c14">Windows Update の制御パラメータ</a></li>
+<li><a href="#c15">Windows 10 Extended Security Updates</a></li>
+<li><a href="#c16">セキュリティ基盤（VBS・HVCI・Credential Guard・LSA 保護）</a></li>
+<li><a href="#c17">UAC と Administrator protection</a></li>
+<li><a href="#c18">BitLocker・デバイス暗号化・Personal Data Encryption</a></li>
+<li><a href="#c19">アプリケーション制御</a></li>
+<li><a href="#c20">ID とサインイン</a></li>
+<li><a href="#c21">ネットワークと SMB の堅牢化</a></li>
+<li><a href="#c22">AI 機能（Recall・Click to Do・Windows AI ポリシー）</a></li>
+<li><a href="#c23">仮想化機能と回復機能</a></li>
+<li><a href="#c24">セキュリティ ベースライン</a></li>
+<li><a href="#c25">非推奨機能と削除済み機能</a></li>
+<li><a href="#c26">制約事項・落とし穴・未確認事項</a></li>
+</ol>
+</div>
+
+<h2 id="c1"><span class="num">1.</span>本書の範囲と前提</h2>
+
+<h3>1.1 対象</h3>
+<p>本書は Windows 11 の <strong>Enterprise エディション</strong>を中心に、企業が計画・展開・運用で参照する仕様を整理したものである。Enterprise 固有の事項を主題としつつ、比較の前提となる Pro・Education・Enterprise LTSC・Enterprise multi-session・IoT Enterprise の仕様も、区別を明示したうえで併記した。Home エディションは比較対象としてのみ扱う。</p>
+
+<h3>1.2 調査基準日と「最新」の定義</h3>
+<p>調査基準日は <strong>2026-09-19</strong> である。この時点で Microsoft が「Windows 11 のリリース情報」ページで現行バージョンとして掲示しているのは次の 4 つであり、本書が指す「最新仕様」はこの状態を指す。S-01</p>
+<ul>
+<li><strong>26H1</strong>（ビルド 28000）— 2026-02-10 提供開始。特定の新規ハードウェア専用の特別リリース</li>
+<li><strong>25H2</strong>（ビルド 26200）— 2025-09-30 提供開始。<strong>企業展開の推奨バージョン</strong></li>
+<li><strong>24H2</strong>（ビルド 26100）— 2024-10-01 提供開始。LTSC 2024 の基盤でもある</li>
+<li><strong>23H2</strong>（ビルド 22631）— Home／Pro は提供終了済み、Enterprise のみ継続</li>
+</ul>
+<p>次期年次更新である <strong>26H2</strong>（ビルド 26300）は 2026-08-27 に Release Preview チャネルへ到達し、一般提供は 2026 年内とされているが、一般提供日は確定していない。S-02／S-26 本書の実機検証環境はこの 26H2 プレビュー ビルドである。</p>
+
+<div class="note">
+<p><strong>本書における「最新」の扱い。</strong>26H2 は調査基準日時点で一般提供前であるため、本書では 26H2 に関する記述を実機確認と Release Preview 情報に限定し、<strong>企業向けの仕様の基準は 25H2 に置いている</strong>。26H2 の正式な IT 管理者向け文書（whats-new ページ）は調査基準日時点で Microsoft Learn に公開されていない。</p>
+</div>
+
+<h3>1.3 記述の確度</h3>
+<p>本書は 3 区分（<span class="tag fact">公式</span>／<span class="tag meas">実機確認</span>／<span class="tag est">推測</span>）で確度を明示する。第I編の本文は原則として公式文書に基づき、公式に記載のない事項は明示的に「未確認」または「推測」と書く。曖昧な断定は行わない。</p>
+
+<h3>1.4 本書が扱わない領域</h3>
+<ul>
+<li>価格（ESU の公表単価を除く）、ライセンス契約条件の解釈、リセラー固有の条件</li>
+<li>OEM 各社の独自実装、ファームウェア設定手順</li>
+<li>Windows Server、Windows 365、Azure Virtual Desktop の仕様（Windows 11 Enterprise の使用権に関わる範囲のみ言及）</li>
+<li>Microsoft Defender for Endpoint／Intune／Configuration Manager の内部仕様（既存の別成果物で扱う）</li>
+<li>アプリケーション互換性の個別事例</li>
+</ul>
+
+<h2 id="c2"><span class="num">2.</span>製品体系とエディション</h2>
+
+<h3>2.1 流通チャネル別のエディション</h3>
+<p>Microsoft は Windows 11 のエディションを流通チャネル単位で区別している。<strong>Enterprise エディションは小売・OEM プレインストールでは提供されず、ボリューム ライセンス（Commercial Licensing）でのみ取得できる。</strong>S-03</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:210px">流通チャネル</th><th>提供エディション</th></tr></thead>
+<tbody>
+<tr><td>FPP（小売パッケージ）</td><td>Windows 11 Home／Windows 11 Pro</td></tr>
+<tr><td>OEM プレインストール</td><td>Windows 11 Home／Windows 11 Pro</td></tr>
+<tr><td>Commercial Licensing</td><td>Windows 11 Pro／<strong>Windows 11 Enterprise</strong>／<strong>Windows 11 Enterprise LTSC</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.2 Enterprise 固有の OS 機能</h3>
+<p>Microsoft が「Windows Enterprise エディション固有の機能」として明示しているのは次の 7 つである。S-03 このうち <strong>Pro では利用できない</strong>と明記されているのは Credential Guard、Personal Data Encryption、Windows Experience customization の 3 つである。</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:56px">#</th><th style="width:250px">機能</th><th style="width:80px">Pro</th><th style="width:96px">Enterprise</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Credential Guard</td><td><span class="tag na">不可</span></td><td><span class="tag ok">可</span></td><td>資格情報の窃取、pass-the-hash／pass-the-token 攻撃からの保護</td></tr>
+<tr><td class="num">2</td><td>Microsoft Defender Application Guard (MDAG) for Edge</td><td><span class="tag ok">可</span></td><td><span class="tag ok">可</span></td><td><strong>ただし 24H2 以降は機能自体が提供されない（第25章）</strong></td></tr>
+<tr><td class="num">3</td><td>Modern BitLocker Management</td><td><span class="tag ok">可</span></td><td><span class="tag ok">可</span></td><td>オンプレミス ツールなしで BitLocker 回復を監視・支援</td></tr>
+<tr><td class="num">4</td><td>Personal Data Encryption (PDE)</td><td><span class="tag na">不可</span></td><td><span class="tag ok">可</span></td><td>Windows Hello for Business で暗号化キーをユーザー資格情報に結び付け、個々のコンテンツを暗号化</td></tr>
+<tr><td class="num">5</td><td>DirectAccess</td><td><span class="tag ok">可</span></td><td><span class="tag ok">可</span></td><td><strong>2024-06 に非推奨。Always On VPN への移行が推奨（第25章）</strong></td></tr>
+<tr><td class="num">6</td><td>Always On VPN デバイス トンネル</td><td><span class="tag ok">可</span></td><td><span class="tag ok">可</span></td><td>トラフィック種別・利用アプリを制限できる高度なセキュリティ</td></tr>
+<tr><td class="num">7</td><td>Windows Experience customization</td><td><span class="tag na">不可</span></td><td><span class="tag ok">可</span></td><td>企業デスクトップの UX ロックダウン、Shell Launcher と Unified Write Filter</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+<p><strong>Enterprise「固有」という表現の注意点。</strong>上表のとおり、Microsoft が Enterprise 固有と列挙している 7 機能のうち 4 つは Pro でも利用できる。また MDAG と DirectAccess はすでに非推奨または削除済みである。<strong>「Enterprise でなければできないこと」は、実質的には Credential Guard・PDE・Windows Experience customization の 3 つと、後述する使用権（36 か月サポート、5 インスタンス、LTSC 利用権など）に集約される。</strong>エディション選定の根拠としてこの 7 機能一覧をそのまま用いると、判断を誤る可能性がある。</p>
+</div>
+
+<h3>2.3 Enterprise のクラウド機能</h3>
+<p>OS 機能とは別に、Enterprise E3／E5 のサブスクリプションに付随するクラウド機能が定義されている。S-03 このうち <strong>Pro で利用できない</strong>と明記されているのは「組織のメッセージ（Organizational messages）」のみである。</p>
+<ul>
+<li>Windows サブスクリプション ライセンス認証（Pro → Enterprise へのステップアップ）</li>
+<li>Windows Autopatch</li>
+<li>ユニバーサル印刷（Universal Print）</li>
+<li>Microsoft Connected Cache</li>
+<li>Endpoint analytics のプロアクティブな修復</li>
+<li>組織のメッセージ（Enterprise のみ）</li>
+</ul>
+
+<h3>2.4 LTSC・multi-session・IoT Enterprise</h3>
+<p><strong>Windows 11 Enterprise LTSC 2024</strong> はビルド 26100（24H2 と同一基盤）で 2024-10-01 に提供開始された。機能更新を長期間保留し、セキュリティ修正と重要な不具合修正のみを適用する用途向けである。S-01</p>
+<ul>
+<li>Windows 11 <strong>Enterprise</strong> LTSC 2024：メインストリーム終了 <strong>2029-10-09</strong>。<strong>延長サポートは存在しない</strong>（この日で更新終了）</li>
+<li>Windows 11 <strong>IoT Enterprise</strong> LTSC 2024：延長サポート <strong>2034-10-10</strong> まで</li>
+</ul>
+<p><strong>Enterprise multi-session</strong> は Enterprise and Education のライフサイクル ページで Education・Enterprise と同じ扱い（同じ開始日・終了日）として列挙されている。S-04 <strong>IoT Enterprise</strong> は一般提供チャネルでは Enterprise と同じ 36 か月サポートを受けるが、<strong>26H1 では提供されない</strong>ことが明記されている。S-01</p>
+
+<h2 id="c3"><span class="num">3.</span>バージョン体系とビルド番号</h2>
+
+<h3>3.1 バージョンとビルドの対応</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:74px">バージョン</th><th style="width:96px">OS ビルド</th><th style="width:110px">提供開始日</th>
+<th style="width:150px">サービス オプション</th><th style="width:120px">最新リビジョン<br>（2026-09-14 時点）</th><th>位置づけ</th>
+</tr></thead>
+<tbody>
+<tr><td>26H2</td><td>26300</td><td>未定（RP は 2026-08-27）</td><td>一般提供チャネル（予定）</td><td>—</td><td>次期年次更新。<strong>調査基準日時点で一般提供前</strong> S-02／S-26</td></tr>
+<tr><td>26H1</td><td>28000</td><td>2026-02-10</td><td>一般提供チャネル</td><td>28000.2956</td><td><strong>新規ハードウェア専用の特別リリース</strong>。Windows Update では提供されない S-01／S-05</td></tr>
+<tr><td>25H2</td><td>26200</td><td>2025-09-30</td><td>一般提供チャネル</td><td>26200.9457</td><td><strong>企業展開の推奨バージョン</strong> S-01／S-05</td></tr>
+<tr><td>24H2</td><td>26100</td><td>2024-10-01</td><td>一般提供チャネル＋LTSC</td><td>26100.9457</td><td>Enterprise LTSC 2024 の基盤。企業展開の推奨バージョン S-01／S-05</td></tr>
+<tr><td>23H2</td><td>22631</td><td>2023-10-31</td><td>一般提供チャネル</td><td>22631.7584</td><td>Home／Pro は提供終了。Enterprise のみ継続 S-01</td></tr>
+<tr><td>22H2</td><td>22621</td><td>2022-09-20</td><td>—</td><td>—</td><td>2025-10-14 に Enterprise も終了済み S-04</td></tr>
+<tr><td>21H2</td><td>22000</td><td>2021-10-04</td><td>—</td><td>—</td><td>2024-10-08 に Enterprise も終了済み S-04</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>3.2 26H1 の特殊性</h3>
+<p>26H1 は Windows 11 の年次機能更新ではない。Microsoft は次の点を明記している。S-05</p>
+<ol>
+<li>デバイス メーカー・シリコン パートナーとの協業により、<strong>2026 年前半に市場投入される特定の新規デバイスにプレインストールされる形でのみ提供される</strong>。最初の対象は Qualcomm Snapdragon X2 シリーズ搭載機</li>
+<li><strong>Windows Update では提供されない</strong>。既存デバイスへのインプレース更新はできない</li>
+<li>IT 管理者にとっては <strong>24H2 と 25H2 が引き続き企業展開の推奨バージョン</strong>であり、既存の展開・更新・購買計画を変更する必要はない</li>
+<li><strong>26H1 のデバイスは 2026 年下半期の次期年次更新に更新できない。</strong>26H1 は 24H2／25H2／次期更新とは異なる Windows コアに基づくため。将来の Windows リリースで更新パスが提供される予定とされている</li>
+<li>IoT Enterprise エディションは 26H1 では提供されない S-01</li>
+</ol>
+
+<div class="warn">
+<p><strong>26H1 を採用する場合の実務上の影響。</strong>上記 4 により、26H1 搭載機は「次の年次更新まで待てば統合される」という前提が成り立たない。資産管理上、26H1 のデバイスは<strong>当面のあいだ別系統として管理し続ける必要がある</strong>。Enterprise のサポート期限は 2029-03-13 であるため、期限切れ自体は差し迫っていないが、機能更新の統一を前提とした運用設計とは整合しない。</p>
+</div>
+
+<h3>3.3 リビジョン番号（UBR）の読み方</h3>
+<p>ビルド番号は「メジャー.マイナー.ビルド.UBR」の形式で表現される。UBR（Update Build Revision）は月次更新で増加する。本機の実測では次のとおりであった。<span class="tag meas">実機確認</span></p>
+<ul>
+<li><code>CurrentBuild</code> / <code>CurrentBuildNumber</code> = <strong>26300</strong>（26H2）</li>
+<li><code>UBR</code> = <strong>0x24f1 = 9457</strong>（2026-09 OOB 相当）</li>
+<li><code>DisplayVersion</code> = <strong>26H2</strong></li>
+<li><code>BuildLab</code> = <code>26100.ge_release.240331-1435</code>（<strong>26H2 であってもビルド ラボ文字列は 26100 のまま</strong>）</li>
+<li><code>LCUVer</code> = <code>10.0.26100.9457</code>（<strong>同様に 26100 系を指す</strong>）</li>
+</ul>
+<p>25H2／26H2 が 24H2 と同一プラットフォームの有効化パッケージ（eKB）で提供されることの帰結として、<code>BuildLab</code> と <code>LCUVer</code> は基盤である 26100 を指したままになる。<strong>資産管理ツールでバージョンを判定する場合、<code>BuildLab</code> ではなく <code>CurrentBuild</code>（26300／26200／26100）と <code>DisplayVersion</code> を使う必要がある。</strong><span class="tag meas">実機確認</span></p>
+
+<h2 id="c4"><span class="num">4.</span>ライフサイクルとサポート期間</h2>
+
+<h3>4.1 サービシング期間の原則</h3>
+<p>Windows 11 は年次の機能更新サイクルを持ち、機能更新は暦年の後半に提供される。サポート期間はエディションで異なる。S-01／S-06</p>
+<ul>
+<li><strong>Home、Pro、Pro Education、Pro for Workstations</strong>：一般提供日から <strong>24 か月</strong></li>
+<li><strong>Enterprise、Education、Enterprise multi-session、IoT Enterprise</strong>：一般提供日から <strong>36 か月</strong></li>
+</ul>
+<p>月次のセキュリティ更新は毎月第 2 火曜日に提供され、累積的である。S-01</p>
+
+<h3>4.2 バージョン別のサポート終了日</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:74px">バージョン</th><th style="width:110px">提供開始日</th>
+<th style="width:200px">更新終了：Home／Pro／<br>Pro Education／Pro for Workstations</th>
+<th style="width:220px">更新終了：Enterprise／Education／<br>IoT Enterprise／Enterprise multi-session</th>
+<th>備考</th>
+</tr></thead>
+<tbody>
+<tr><td>26H1</td><td>2026-02-10</td><td><strong>2028-03-14</strong></td><td><strong>2029-03-13</strong></td><td>IoT Enterprise は非対応 S-01</td></tr>
+<tr><td>25H2</td><td>2025-09-30</td><td><strong>2027-10-12</strong></td><td><strong>2028-10-10</strong></td><td>S-01</td></tr>
+<tr><td>24H2</td><td>2024-10-01</td><td><strong>2026-10-13</strong></td><td><strong>2027-10-12</strong></td><td>S-01</td></tr>
+<tr><td>23H2</td><td>2023-10-31</td><td>終了済み</td><td><strong>2026-11-10</strong></td><td>S-01</td></tr>
+<tr><td>22H2</td><td>2022-09-20</td><td>終了済み</td><td>2025-10-14（終了済み）</td><td>S-04</td></tr>
+<tr><td>21H2</td><td>2021-10-04</td><td>終了済み</td><td>2024-10-08（終了済み）</td><td>S-04</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4.3 LTSC のサポート期間</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:260px">製品</th><th style="width:110px">提供開始</th><th style="width:140px">メインストリーム終了</th><th style="width:140px">延長サポート終了</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>Windows 11 Enterprise LTSC 2024</td><td>2024-10-01</td><td><strong>2029-10-09</strong></td><td><span class="tag na">なし</span></td><td><strong>延長サポートが存在せず、2029-10-09 が更新終了日</strong> S-01</td></tr>
+<tr><td>Windows 11 IoT Enterprise LTSC 2024</td><td>2024-10-01</td><td>2029-10-09</td><td><strong>2034-10-10</strong></td><td>延長サポートを持つのは IoT Enterprise のみ S-01</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+<p><strong>LTSC の期間に関する誤解。</strong>「LTSC は 10 年」という理解は Windows 11 Enterprise LTSC 2024 には当てはまらない。<strong>Enterprise LTSC 2024 は 5 年（2029-10-09 まで）で更新終了</strong>であり、10 年（2034-10-10）まで受けられるのは IoT Enterprise LTSC 2024 だけである。この差は Microsoft の公式リリース情報ページに注記として明示されている。S-01</p>
+</div>
+
+<h3>4.4 差し迫った期限（調査基準日から 14 か月以内）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:120px">期限</th><th style="width:300px">対象</th><th>実務上の意味</th></tr></thead>
+<tbody>
+<tr><td><strong>2026-10-13</strong></td><td>Windows 11 24H2（Home／Pro／Pro Edu／Pro WS）</td><td>調査基準日の約 3 週間後。<strong>Pro 端末は 25H2 以降への更新が必須</strong></td></tr>
+<tr><td><strong>2026-11-10</strong></td><td>Windows 11 23H2（Enterprise／Education／IoT Ent／multi-session）</td><td>23H2 の全エディションがこの日で終了</td></tr>
+<tr><td>2026-11 ごろ</td><td>Windows Mixed Reality（23H2 上での Steam 連携）</td><td>2026-11 以降は更新・サポートが一切提供されない S-08</td></tr>
+<tr><td>2027-10-12</td><td>Windows 11 24H2（Enterprise／Education 系）</td><td>Enterprise の 24H2 はここまで</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="c5"><span class="num">5.</span>最小ハードウェア要件</h2>
+
+<p>Windows 11 の最小ハードウェア要件は次のとおりである。S-07 これは 21H2 の公開以来、公式ページ上では変更されていない。</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:180px">項目</th><th style="width:280px">要件</th><th>補足</th></tr></thead>
+<tbody>
+<tr><td>プロセッサ</td><td>1 GHz 以上、2 コア以上、互換性のある 64 ビット プロセッサまたは SoC</td><td>対応プロセッサ一覧への準拠が別途必要</td></tr>
+<tr><td>メモリ</td><td>4 GB 以上</td><td>—</td></tr>
+<tr><td>ストレージ</td><td>64 GB 以上の利用可能ディスク領域</td><td><strong>更新や機能有効化のために、時間の経過とともに追加の容量が必要になりうる</strong>と明記</td></tr>
+<tr><td>グラフィックス</td><td>DirectX 12 以降に対応、WDDM 2.0 ドライバー</td><td>—</td></tr>
+<tr><td>システム ファームウェア</td><td>UEFI、セキュア ブート対応</td><td>「対応」であり有効化までは最小要件に含まれない</td></tr>
+<tr><td>TPM</td><td>TPM バージョン <strong>2.0</strong></td><td>—</td></tr>
+<tr><td>ディスプレイ</td><td>高解像度（720p）、9 インチ以上、8 ビット／カラー チャネル</td><td>—</td></tr>
+<tr><td>インターネット接続</td><td>更新および一部機能のダウンロード・利用に必要</td><td><strong>Home エディションは初回セットアップにインターネット接続と Microsoft アカウントが必須</strong>（Enterprise・Pro には記載なし）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.1 OS 要件（Windows 10 からの直接アップグレード）</h3>
+<p>Windows 10 デバイスが Windows 11 へ直接アップグレードするには、次の 2 条件を<strong>両方</strong>満たす必要がある。S-07</p>
+<ol>
+<li>Windows 10 バージョン <strong>2004 以降</strong>で動作していること</li>
+<li><strong>2021 年 9 月 14 日のセキュリティ更新プログラム以降</strong>が適用されていること</li>
+</ol>
+
+<h3>5.2 S モード</h3>
+<ul>
+<li>Windows 11 では <strong>Home エディションでのみ S モードがサポートされる</strong></li>
+<li>他のエディションで S モードを使用している場合、Windows 11 へのアップグレード前に S モードを解除する必要がある</li>
+<li>Windows 10 の S モード解除にもインターネット接続が必要で、<strong>解除すると S モードに戻すことはできない</strong> S-07</li>
+</ul>
+
+<h2 id="c6"><span class="num">6.</span>機能別の追加要件と仮想マシン要件</h2>
+
+<h3>6.1 機能別の追加要件</h3>
+<p>最小ハードウェア要件を満たしていても、個別機能には追加要件がある。S-07 企業展開で影響が大きいものを抜粋する（全量は第II編 HWR 区分に収録）。</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">機能</th><th>要件</th></tr></thead>
+<tbody>
+<tr><td>BitLocker To Go</td><td>USB フラッシュ ドライブが必要。<strong>Windows Pro 以上のエディションで利用可能</strong></td></tr>
+<tr><td>クライアント Hyper-V</td><td>SLAT（Second Level Address Translation）対応プロセッサが必要。<strong>Windows Pro 以上のエディションで利用可能</strong></td></tr>
+<tr><td>DirectStorage</td><td>標準 NVM Express コントローラー ドライバーを使用する NVMe SSD と、シェーダー モデル 6.0 対応の DirectX 12 GPU</td></tr>
+<tr><td>Windows Hello</td><td>近赤外線（IR）イメージング用に構成されたカメラ、または指紋リーダー。センサーがない場合は PIN または携帯可能な Microsoft 互換セキュリティ キー</td></tr>
+<tr><td>2 要素認証</td><td>PIN、生体認証（指紋リーダーまたは IR カメラ）、または Wi-Fi／Bluetooth 対応の電話</td></tr>
+<tr><td>スナップ（3 列レイアウト）</td><td>有効幅 <strong>1920 ピクセル以上</strong>の画面</td></tr>
+<tr><td>Wi-Fi 6E</td><td>新しい WLAN IHV ハードウェアとドライバー、および Wi-Fi 6E 対応 AP／ルーター</td></tr>
+<tr><td>Windows Projection</td><td>WDDM 2.0 対応ディスプレイ アダプターと、Wi-Fi Direct 対応 Wi-Fi アダプター</td></tr>
+<tr><td>Wake on Voice</td><td>モダン スタンバイ電源モデルとマイク</td></tr>
+<tr><td>5G</td><td>5G 対応モデム</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>6.2 仮想マシン要件</h3>
+<p>Windows 11 を仮想マシンで動作させる場合の要件。S-07</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:180px">項目</th><th>要件</th></tr></thead>
+<tbody>
+<tr><td>世代</td><td><strong>第 2 世代</strong>。<span class="tag na">既存の第 1 世代 VM から Windows 11 へのインプレース アップグレードは不可</span></td></tr>
+<tr><td>ストレージ</td><td>64 GB 以上</td></tr>
+<tr><td>メモリ</td><td>4 GB 以上</td></tr>
+<tr><td>プロセッサ</td><td>2 個以上の仮想プロセッサ。<strong>VM ホストのプロセッサも Windows 11 のプロセッサ要件を満たす必要がある</strong></td></tr>
+<tr><td>セキュリティ（Azure）</td><td>Trusted launch を vTPM 有効で使用</td></tr>
+<tr><td>セキュリティ（Hyper-V）</td><td>セキュア ブート対応かつ仮想 TPM 有効。<strong>仮想 TPM 2.0 はゲスト VM 内でエミュレートされ、Hyper-V ホストの TPM の有無やバージョンには依存しない</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="c7"><span class="num">7.</span>Copilot+ PC の要件</h2>
+
+<p>Copilot+ PC は Windows 11 の新しい PC クラスであり、Microsoft は「毎秒 40 兆回（40 TOPS）を超える演算が可能な NPU を搭載した Windows 11 AI PC」と定義している。S-09</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:200px">項目</th><th style="width:170px">要件</th><th>出典・補足</th></tr></thead>
+<tbody>
+<tr><td>NPU 性能</td><td><strong>40 TOPS 超</strong></td><td>S-09（25H2 の what's new に明記）</td></tr>
+<tr><td>メモリ（Recall 要件）</td><td><strong>16 GB</strong></td><td>S-10（Recall の最小要件として明記）</td></tr>
+<tr><td>論理プロセッサ（Recall 要件）</td><td><strong>8</strong></td><td>S-10</td></tr>
+<tr><td>ストレージ容量（Recall 要件）</td><td><strong>256 GB</strong></td><td>S-10</td></tr>
+<tr><td>セキュリティ基準（Recall 要件）</td><td><strong>Secured-core 標準</strong>を満たすこと</td><td>S-10</td></tr>
+<tr><td>OS バージョン</td><td>24H2 以降</td><td><span class="tag est">推測</span>：Copilot+ 固有機能が 24H2 で導入されたことからの整理。単独の公式要件表の原文は未確認</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>7.1 Copilot+ PC 固有の機能</h3>
+<p><strong>24H2 で導入されたもの</strong>：Live Captions（44 言語から英語字幕への翻訳）、Windows Studio Effects、Cocreator in Paint、Auto Super Resolution（Auto SR）、Microsoft Photos の Restyle Image と Image Creator。S-09</p>
+<p><strong>25H2 時点で Copilot+ PC 固有のもの</strong>：Click to Do、Recall（プレビュー）、改善された Windows 検索（セマンティック インデックス作成）、設定のエージェント。S-09</p>
+
+<h2 id="c8"><span class="num">8.</span>エディション別の上限値</h2>
+
+<h3>8.1 物理メモリ上限</h3>
+<p>Windows 11 の物理メモリ上限はエディションで大きく異なる。<strong>Enterprise は 6 TB、Pro は 2 TB</strong> であり、これは Enterprise エディションを選ぶ数少ない技術的な理由の 1 つである。S-11</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:280px">エディション</th><th style="width:150px">x64 の上限</th><th style="width:150px">ARM64 の上限</th></tr></thead>
+<tbody>
+<tr><td><strong>Windows 11 Enterprise</strong></td><td><strong>6 TB</strong></td><td><strong>6 TB</strong></td></tr>
+<tr><td>Windows 11 Pro for Workstations</td><td>6 TB</td><td>6 TB</td></tr>
+<tr><td>Windows 11 Education</td><td>2 TB</td><td>2 TB</td></tr>
+<tr><td>Windows 11 Pro</td><td>2 TB</td><td>2 TB</td></tr>
+<tr><td>Windows 11 Home</td><td>128 GB</td><td>128 GB</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+<p><strong>Education が 2 TB である点。</strong>Windows 11 Education は Enterprise と同じライフサイクル（36 か月）を持つが、<strong>物理メモリ上限は Pro と同じ 2 TB</strong> である。Enterprise と Education を同等として扱う設計は、メモリ上限の観点では成立しない。S-11</p>
+</div>
+
+<h3>8.2 アドレス空間とプールの上限（64 ビット Windows 共通）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:320px">メモリ種別</th><th>64 ビット Windows での上限</th></tr></thead>
+<tbody>
+<tr><td>32 ビット プロセスのユーザーモード仮想アドレス空間</td><td>既定 2 GB／<code>IMAGE_FILE_LARGE_ADDRESS_AWARE</code> 設定時 4 GB</td></tr>
+<tr><td>64 ビット プロセスのユーザーモード仮想アドレス空間</td><td><strong>128 TB</strong>（x64、Windows 8.1／Server 2012 R2 以降）。フラグ未設定時は 2 GB</td></tr>
+<tr><td>カーネルモード仮想アドレス空間</td><td><strong>128 TB</strong></td></tr>
+<tr><td>ページ プール</td><td>384 GB またはシステム コミット制限のいずれか小さい方</td></tr>
+<tr><td>非ページ プール</td><td>RAM または 128 GB のいずれか小さい方（アドレス空間は RAM の 2 倍に制限）</td></tr>
+<tr><td>システム キャッシュ仮想アドレス空間</td><td>物理 RAM にかかわらず常に <strong>1 TB</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 S-11。なお 32 ビット システム向けの <code>PagedPoolLimit</code>／<code>NonPagedPoolLimit</code> などのレジストリ キーは <strong>64 ビット システムでは効果がない</strong>と明記されている。S-12（詳細は第IV編 MEM 区分）</p>
+
+<h2 id="c9"><span class="num">9.</span>ライセンス体系と使用権</h2>
+
+<h3>9.1 Enterprise E3 と E5</h3>
+<p>Windows 11 Enterprise には E3 と E5 の 2 つの中核オファーがあり、<strong>いずれもユーザー単位（per-user）のサブスクリプション</strong>で、<strong>Commercial Licensing（CSP プログラムを含む）でのみ購入できる</strong>。資格要件として Windows Pro が前提 OS となる。S-03</p>
+<ul>
+<li><strong>E3</strong>：Windows Enterprise エディション＋クラウド機能＋サブスクリプション使用権</li>
+<li><strong>E5</strong>：E3 のすべて＋<strong>Microsoft Defender for Endpoint Plan 2</strong></li>
+</ul>
+
+<h3>9.2 Enterprise E3 の使用権</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:300px">使用権</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><strong>ライセンス ユーザー 1 人あたり 5 インスタンス</strong></td><td>ノート PC、クラウド PC、LTSC の専用デバイスなどを同時に利用できる</td></tr>
+<tr><td><strong>年次機能更新の 36 か月サポート</strong></td><td>Pro では得られない（Pro は 24 か月）</td></tr>
+<tr><td>Azure Virtual Desktop／Windows 365 Enterprise／VDA</td><td>仮想化アクセス権を含む。仮想デスクトップ環境での一貫したプロファイル体験のため FSLogix を含む</td></tr>
+<tr><td>Microsoft 365 管理センターの Windows リリース ヘルス</td><td>月次の品質更新・機能更新に関する情報</td></tr>
+<tr><td>Windows 機能更新のデバイス準備状況レポート</td><td>デバイス単位の互換性リスク情報</td></tr>
+<tr><td>Windows 機能更新の互換性リスク レポート</td><td>上位の互換性リスクのサマリー ビュー</td></tr>
+<tr><td><strong>Windows LTSC Enterprise</strong></td><td>規制・認証等により変更を限定する必要がある特殊デバイス向け</td></tr>
+<tr><td>Microsoft Desktop Optimization Pack (MDOP)</td><td><strong>ただし MDOP 自体が非推奨で、延長サポートは 2026-04-14 に終了済み</strong> S-08</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>9.3 Microsoft 365 F3 に含まれる Enterprise E3 との差</h3>
+<p>Microsoft 365 F3 に含まれる Windows Enterprise E3 サブスクリプション ライセンスは、OS 機能とクラウド サービスの大半を含むが、<strong>次の 3 つを含まない</strong>と明記されている。S-03</p>
+<ul>
+<li>Microsoft Desktop Optimization Pack (MDOP)</li>
+<li><strong>Windows LTSC Enterprise</strong></li>
+<li><strong>Windows Autopatch</strong></li>
+</ul>
+
+<h3>9.4 Pro デバイスのまま Enterprise USL を使う</h3>
+<p>Microsoft は「Enterprise のユーザー サブスクリプション ライセンスを取得した場合、Pro デバイスを Enterprise エディションにアップグレードすることを推奨する」としつつ、<strong>Pro のまま据え置く正当なケース</strong>を明示している。S-03</p>
+<ul>
+<li>適切にプロビジョニングされておらず自動的に Enterprise へアップグレードされないデバイス</li>
+<li>情報システム部門の管理外で取得されたデバイス</li>
+<li>ベンダーが一時的に利用し IT 基盤に追加されたがアップグレードしていないデバイス</li>
+<li>Pro でテスト・認定する必要があるアプリケーションの開発者</li>
+<li>Pro でのみ認定されている特定用途向けに事前構成されたデバイス</li>
+</ul>
+<p>Microsoft は「これらのシナリオを Enterprise E3 サブスクリプションがブロックすることはない」と明記している。ただし、この場合 <strong>Credential Guard・PDE・Windows Experience customization・組織のメッセージ・36 か月サポートは利用できない</strong>。S-03</p>
+
+<h3>9.5 VDA サブスクリプション ライセンス</h3>
+<p>Windows VDA サブスクリプション ライセンスは、VDA 権を含む Commercial Licensing でカバーされないデバイス（シン クライアントなど）から仮想 Windows デスクトップ環境にアクセスする権利を提供する。<strong>デバイス単位とユーザー単位の両方で利用できる。</strong>S-03</p>
+
+<h2 id="c10"><span class="num">10.</span>アップグレード パスと展開</h2>
+
+<h3>10.1 更新方式</h3>
+<p>24H2 → 25H2 の更新は<strong>有効化パッケージ（enablement package, eKB）</strong>で行われる。25H2 のファイルの大半は、最近の月次セキュリティ更新が適用された 24H2 デバイスにすでに存在している。新機能の多くは 24H2 の時点ですでに有効になっており、一部は「一時的な企業向け機能制御」により休止状態にある。eKB は小さく短時間でインストールでき、25H2 の機能を一斉に有効化するスイッチとして機能する。S-09</p>
+<p>Windows 10 デバイスは、Windows 10 を展開したときと同じプロセス・ポリシー・管理ソリューションで 25H2 へアップグレードできる。S-09</p>
+
+<h3>10.2 提供チャネル</h3>
+<p>25H2 は次の経路で提供される。S-09</p>
+<ul>
+<li>Windows Server Update Services（Configuration Manager を含む）</li>
+<li>Windows Update クライアント ポリシー</li>
+<li>Microsoft 365 管理センター</li>
+</ul>
+<p><strong>WSUS／Configuration Manager 経由では、一般提供日（2025-09-30）ではなく 2025-10-14 から提供された。</strong>年次更新の展開計画では、この時間差を考慮する必要がある。S-09</p>
+
+<h3>10.3 管理対象デバイスと非管理対象デバイス</h3>
+<p>Windows Update クライアント ポリシーを使用する組織には次の利点があると明記されている。S-06</p>
+<ul>
+<li>最小ハードウェア要件を満たさないデバイスに、Windows 11 へのアップグレードが自動提供されないようにできる</li>
+<li>セーフガード ホールド（safeguard hold）の可視性が高まり、<strong>個々のデバイスでどのセーフガード ホールドがアップグレードを妨げているかを確認できる</strong></li>
+</ul>
+<p>また、Windows 11 には新しい Microsoft ソフトウェア ライセンス条項があり、<strong>Windows Update クライアント ポリシーまたは WSUS で展開する場合、組織のユーザーに代わってこの新しいライセンス条項に同意したことになる</strong>と明記されている。S-06</p>
+
+<h3>10.4 アプリケーション互換性</h3>
+<p>Microsoft は Windows 10 の互換性の約束が Windows 11 でも維持されるとし、App Assure プログラムのデータでは企業組織における Windows 10 互換性率が <strong>99.7% 超</strong>であるとしている。App Assure は <strong>150 デバイス超</strong>の対象顧客に無償で提供される。2018 年以降、約 <strong>80 万</strong>のアプリを評価したとされる。S-06</p>
+
+<h2 id="c11"><span class="num">11.</span>サービシング モデル</h2>
+
+<h3>11.1 更新の種類</h3>
+<ul>
+<li><strong>品質更新（Quality updates）</strong>：毎月の累積更新。セキュリティ修正と不具合修正</li>
+<li><strong>機能更新（Feature updates）</strong>：年 1 回、暦年の後半に提供</li>
+<li><strong>継続的イノベーション</strong>：新機能はまず任意の非セキュリティ プレビュー リリースで導入され、段階的にロールアウトされたのち、月次セキュリティ更新の一部として提供される S-09</li>
+</ul>
+
+<h3>11.2 更新リリースの呼称</h3>
+<p>Microsoft のリリース情報ページは、月次更新を「年－月＋週を示す英字」で表記する。S-01</p>
+<ul>
+<li><strong>B</strong>：その月の第 2 週（毎月第 2 火曜日のセキュリティ更新）</li>
+<li><strong>D</strong>：その月の第 4 週（任意の非セキュリティ プレビュー更新）</li>
+<li><strong>OOB</strong>：帯域外（out-of-band）更新</li>
+</ul>
+<p>この表記は Microsoft Intune の表示と一致する。実際、2026 年 1 月〜9 月の 25H2 の履歴では、B リリース 9 回・D リリース 8 回に加え、<strong>OOB が 6 回</strong>発生している（2026-01 に 2 回、2026-03 に 2 回、2026-07 に 1 回、2026-09 に 1 回）。S-01 <span class="tag meas">集計</span></p>
+
+<div class="note">
+<p><strong>OOB の頻度。</strong>2026 年は 9 か月で 6 回の OOB が発生しており、平均すると 1.5 か月に 1 回である。更新リングの設計では、定例の B／D に加えて OOB が一定頻度で発生する前提を置くほうが実態に合う。この集計は本書による Microsoft 公式リリース履歴表の数え上げであり、Microsoft が公表している統計値ではない。</p>
+</div>
+
+<h2 id="c12"><span class="num">12.</span>一時的な企業向け機能制御</h2>
+
+<p>「一時的な企業向け機能制御（Temporary enterprise feature control）」は、月次の累積更新で導入された特定の機能を、管理対象の Windows 11 デバイスで<strong>一時的にオフにする</strong>仕組みである。制御は次の機能更新（eKB）が適用された時点で解除される。S-09</p>
+
+<h3>12.1 「管理対象」の定義</h3>
+<p>この仕組みにおける「管理対象」は次のように定義されている。S-09</p>
+<ul>
+<li>Windows Update クライアント ポリシーまたは WSUS から更新を受け取るように構成されたシステム</li>
+<li><strong>Microsoft Configuration Manager および Microsoft Intune から更新を受け取るクライアントも、最終的に WSUS または Windows Update for Business 経由であるため管理対象とみなされる</strong></li>
+</ul>
+
+<h3>12.2 24H2 → 25H2 で制御下にあった機能</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:240px">機能</th><th style="width:220px">導入 KB</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>設定のエージェント（Agent in Settings）</td><td>KB5062660（2025-07-22）</td><td><strong>恒久的な制御も別途存在する</strong></td></tr>
+<tr><td>改善された Windows 検索</td><td>KB5055627（2025-04-25）</td><td>既存の検索ポリシーを引き続き尊重。<strong>25H2 適用後も CFR により即時に利用可能とは限らない</strong></td></tr>
+<tr><td>Click to Do</td><td>KB5055627（2025-04-25）</td><td>恒久的な制御も別途存在する</td></tr>
+<tr><td>エクスプローラーの AI アクション</td><td>KB5065789（2025-09-24）</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+<p><strong>25H2 への更新で AI 機能が一斉に有効化される。</strong>上表の 4 機能は、25H2 の eKB を適用した時点で一時的制御が解除される。AI 機能の利用を制限したい組織は、<strong>25H2 へ更新する前に、それぞれの恒久的な制御（Click to Do の管理、設定のエージェントの構成、検索ポリシー）を設定しておく必要がある。</strong>S-09</p>
+</div>
+
+<h2 id="c13"><span class="num">13.</span>Hotpatch 更新</h2>
+
+<p>Hotpatch 更新は、<strong>デバイスの即時再起動を必要とせずにインストールされ有効になる、月次 B リリースのセキュリティ更新</strong>である。Microsoft Intune では<strong>対象となるすべてのデバイスで既定で有効</strong>になっている。S-13</p>
+
+<h3>13.1 前提条件</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:200px">項目</th><th>要件</th></tr></thead>
+<tbody>
+<tr><td>ライセンス</td><td>Windows 11 Enterprise E3／E5、Microsoft 365 F3、Windows 11 Education A3／A5、Microsoft 365 Business Premium、Windows 365 Enterprise のいずれか S-14</td></tr>
+<tr><td>OS バージョン</td><td>Windows 11 <strong>24H2 以降</strong> S-14</td></tr>
+<tr><td>CPU アーキテクチャ</td><td>x64（AMD／Intel）。Arm64 は追加条件あり（下記） S-14</td></tr>
+<tr><td>VBS</td><td><strong>仮想化ベースのセキュリティ（VBS）が有効であること</strong>。有効でないデバイスには Hotpatch 更新が提供されない S-13</td></tr>
+<tr><td>ベースライン</td><td>最新のベースライン リリース バージョンであること S-14</td></tr>
+<tr><td>管理</td><td>Intune の品質更新ポリシー、または Windows Autopatch のテナント設定 S-13</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>13.2 Arm64 における CHPE の無効化</h3>
+<p>Arm64 CPU のデバイスでは、すべての Hotpatch 更新を確実に適用するために <strong>CHPE（Compiled Hybrid Portable Executable）の使用を無効化する必要がある</strong>。S-13</p>
+<ul>
+<li>キー パス：<code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management</code></li>
+<li>値の名前：<code>HotPatchRestrictions</code>（DWORD）</li>
+<li>値：<strong>1</strong>（CHPE を無効化）／<strong>0</strong>（CHPE を有効に戻す）</li>
+<li>設定は 1 回で済み、<strong>更新をまたいで保持される</strong>。設定後は再起動が必要</li>
+</ul>
+<p>Microsoft は「<strong>CHPE を有効にした Arm64 デバイスで Hotpatch 更新をサポートする予定はない</strong>」と明記している。Hotpatch 更新は CHPE OS バイナリのサービシングと互換性がない。AMD／Intel CPU には CHPE が存在しないため、この要件は適用されない。S-13</p>
+<p>本機（x64）では <code>HotPatchRestrictions</code> は<strong>設定されていない</strong>ことを確認した。<span class="tag meas">実機確認</span></p>
+
+<h3>13.3 リリース カレンダー</h3>
+<p>Hotpatch 対応 OS では、<strong>年間で Hotpatch 月が 8 回、ベースライン月が 4 回</strong>と決まっており、日付はすべての Hotpatch 対応 OS で共通である。S-13</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:110px">四半期</th><th style="width:230px">ベースライン更新（再起動が必要）</th><th>Hotpatch（再起動不要）</th></tr></thead>
+<tbody>
+<tr><td>第 1 四半期</td><td><strong>1 月</strong></td><td>2 月・3 月</td></tr>
+<tr><td>第 2 四半期</td><td><strong>4 月</strong></td><td>5 月・6 月</td></tr>
+<tr><td>第 3 四半期</td><td><strong>7 月</strong></td><td>8 月・9 月</td></tr>
+<tr><td>第 4 四半期</td><td><strong>10 月</strong></td><td>11 月・12 月</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>13.4 運用上の要点</h3>
+<ul>
+<li><strong>Hotpatch 月に最新のベースラインでないデバイス</strong>は、最新ベースライン更新（再起動が必要）と最新 Hotpatch 更新の<strong>両方</strong>を受け取る S-13</li>
+<li><strong>ベースライン月に Windows バージョンをアップグレードした場合</strong>（例：24H2 → 25H2）は、Hotpatch サイクルを維持したまま Hotpatch 更新を受け取り続ける</li>
+<li><strong>Hotpatch 月に Windows バージョンをアップグレードした場合</strong>は、標準更新に切り替わり、<strong>次のベースライン リリースまで再起動が必要になる</strong> S-13</li>
+<li>前提条件を満たさないデバイスは、自動的に LCU（最新累積更新）が提供される。LCU は再起動が必要だが、デバイスは完全にセキュリティ保護・コンプライアンス準拠の状態に保たれる S-13</li>
+<li><strong>Hotpatch 更新の自動ロールバックはサポートされない。</strong>アンインストールは可能だが、アンインストールには再起動が必要 S-13</li>
+<li>Hotpatch を有効にしても、既存の更新リング（期限駆動・スケジュール インストール・延期・アクティブ時間）の設定は変更されない S-13</li>
+</ul>
+
+<h3>13.5 有効・無効の判定</h3>
+<p>デバイス側での確認手順は次のとおり。S-13</p>
+<ol>
+<li><strong>VBS の状態</strong>：msinfo32.exe →「システムの要約」→「仮想化ベースのセキュリティ」が「実行中」であること</li>
+<li><strong>ポリシーの反映</strong>：設定 → Windows Update → 詳細オプション → 構成された更新ポリシー →「利用可能な場合はホットパッチを有効にする」の有無</li>
+<li><strong>イベント</strong>：イベント ビューアーで <code>AllowRebootlessUpdates</code> をフィルターし、<code>Update/AllowRebootlessUpdates: true</code> であること</li>
+<li><strong>エラー</strong>：Windows アプリケーション ログを <code>hotpatch</code> でフィルター。受信監視サービスが重大なエラーを検出した場合、デバイスは標準の LCU をインストールする</li>
+</ol>
+
+<h2 id="c14"><span class="num">14.</span>Windows Update の制御パラメータ</h2>
+
+<p>Windows Update の動作は Update Policy CSP（および対応するグループ ポリシー）で制御する。主要な値の範囲と既定値は次のとおりである。S-15</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:290px">ポリシー</th><th style="width:130px">設定可能範囲</th><th style="width:90px">既定値</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td><code>DeferFeatureUpdatesPeriodInDays</code></td><td>0 〜 <strong>365</strong></td><td>0</td><td>一般提供チャネルは最大 365 日。プレリリースは最大 14 日</td></tr>
+<tr><td><code>DeferQualityUpdatesPeriodInDays</code></td><td>0 〜 <strong>30</strong></td><td>0</td><td>セキュリティ上、3 日未満が推奨される</td></tr>
+<tr><td><code>PauseFeatureUpdatesStartTime</code></td><td>yyyy-mm-dd</td><td>—</td><td><strong>一時停止は開始日から 35 日間</strong></td></tr>
+<tr><td><code>PauseQualityUpdatesStartTime</code></td><td>yyyy-mm-dd</td><td>—</td><td><strong>一時停止は開始日から 35 日間</strong></td></tr>
+<tr><td><code>ActiveHoursStart</code></td><td>0 〜 23</td><td><strong>8</strong></td><td>24 時間表記の時</td></tr>
+<tr><td><code>ActiveHoursEnd</code></td><td>0 〜 23</td><td><strong>17</strong></td><td>24 時間表記の時</td></tr>
+<tr><td><code>ActiveHoursMaxRange</code></td><td>8 〜 18</td><td><strong>18</strong></td><td>開始時刻からの最大時間数</td></tr>
+<tr><td><code>ConfigureDeadlineForQualityUpdates</code></td><td>0 〜 30</td><td><strong>7</strong></td><td>自動インストールまでの日数。0〜1 が推奨</td></tr>
+<tr><td><code>ConfigureDeadlineForFeatureUpdates</code></td><td>0 〜 30</td><td><strong>2</strong></td><td>アクティブ時間を無視して自動インストールするまでの日数</td></tr>
+<tr><td><code>ConfigureDeadlineGracePeriod</code></td><td>0 〜 7</td><td><strong>2</strong></td><td>インストールから自動再起動までの最短日数（品質更新）</td></tr>
+<tr><td><code>ConfigureDeadlineGracePeriodForFeatureUpdates</code></td><td>0 〜 7</td><td><strong>7</strong></td><td>同（機能更新）</td></tr>
+<tr><td><code>ConfigureDeadlineNoAutoRebootForQualityUpdates</code></td><td>0／1</td><td>0</td><td>1 で猶予期間終了まで自動再起動を遅延</td></tr>
+<tr><td><code>ConfigureDeadlineNoAutoRebootForFeatureUpdates</code></td><td>0／1</td><td>0</td><td>同上</td></tr>
+<tr><td><code>ScheduledInstallTime</code></td><td>0 〜 23</td><td><strong>3</strong></td><td>スケジュール インストールの時刻</td></tr>
+<tr><td><code>ScheduledInstallDay</code></td><td>0 〜 7</td><td>0</td><td>0＝毎日、1＝日曜 … 7＝土曜</td></tr>
+<tr><td><code>AllowAutoUpdate</code>（旧 AUOptions）</td><td>0 〜 5</td><td><strong>2</strong></td><td>0＝ダウンロード前に通知／1＝自動インストールし再起動のスケジュールを通知／2＝自動インストールし再起動（アクティブ時間を尊重）／3＝スケジュール時刻に自動インストールし再起動／4＝ユーザー制御なしで自動インストールし再起動／5＝自動更新を無効化</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+<p><strong>この表の取得方法。</strong>Update Policy CSP のページは分量が大きく、取得結果が原文マークダウンではなく<strong>要約形式で返った</strong>。したがって上記の数値は原文の逐語ではない。<strong>設計に用いる前に S-15 の URL で原文を確認すること。</strong>特に <code>AllowRebootlessUpdates</code>（Hotpatch の実体となるポリシー）と <code>EngagedRestartDeadline</code> については、要約応答では値域が得られなかったため、本書では未確認として扱う。</p>
+</div>
+
+<h2 id="c15"><span class="num">15.</span>Windows 10 Extended Security Updates</h2>
+
+<p>Windows 10 の ESU プログラムは、2025-10-14 のサポート終了後も重要・緊急のセキュリティ更新を受け取るための有償サブスクリプションである。Windows 11 Enterprise への移行計画に直接影響するため、本書に含める。S-16</p>
+
+<h3>15.1 条件と期間</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>対象デバイスの前提</td><td>Windows 10 <strong>バージョン 22H2</strong> で動作していること</td></tr>
+<tr><td>最大期間</td><td>商用・教育機関は<strong>サポート終了から最大 3 年</strong></td></tr>
+<tr><td>年 1 の開始</td><td><strong>2025 年 11 月</strong></td></tr>
+<tr><td>価格（商用・年 1）</td><td><strong>61 USD／台</strong>（ボリューム ライセンス）。<strong>以後毎年 2 倍</strong>、最大 3 年</td></tr>
+<tr><td>購入単位</td><td><strong>年単位でのみ購入可能。</strong>6 か月などの部分期間は購入できない</td></tr>
+<tr><td>累積性</td><td><strong>年 2 から購入する場合、年 1 の分も支払う必要がある</strong>（ESU は累積的）</td></tr>
+<tr><td>最小購入数</td><td><strong>1 ライセンス</strong></td></tr>
+<tr><td>MAK の利用可能時期</td><td>ボリューム ライセンスで購入できるが、<strong>Microsoft 365 管理センターに表示される ESU MAK は Windows 10 のサポート終了日まで使用できない</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>15.2 追加費用なしで ESU が付与される環境</h3>
+<p>次のサービス上の Windows 10 仮想マシンには、追加費用なしで ESU が提供される。S-16</p>
+<ul>
+<li>Windows 365／Azure Virtual Desktop／Azure 仮想マシン／Azure Dedicated Host</li>
+<li>Azure VMware Solution（Citrix、Omnissa Horizon on AVS を含む）</li>
+<li>Nutanix Cloud Clusters on Azure／Azure Local／Azure Stack Hub／Azure Stack Edge</li>
+</ul>
+<p>また、<strong>Windows 365 Cloud PC に接続する Windows 10 エンドポイント</strong>は、有効な Windows 365 サブスクリプション ライセンスがあれば最大 3 年間 ESU の対象となる。S-16</p>
+
+<h3>15.3 ESU に含まれないもの</h3>
+<ul>
+<li>新機能</li>
+<li>顧客要求による非セキュリティ更新</li>
+<li>設計変更要求</li>
+<li><strong>一般的なテクニカル サポート。</strong>ESU に含まれるのは ESU 自体のライセンス認証・インストール・リグレッションに関するサポートのみで、それ以外は別途 Microsoft Unified 等のサポート プランが必要 S-16</li>
+</ul>
+
+<h2 id="c16"><span class="num">16.</span>セキュリティ基盤（VBS・HVCI・Credential Guard・LSA 保護）</h2>
+
+<h3>16.1 Credential Guard の既定有効化</h3>
+<p><strong>Windows 11 22H2 以降および Windows Server 2025 では、要件を満たすデバイスで Credential Guard が既定で有効</strong>になっている。S-17</p>
+<ul>
+<li>システム管理者は明示的に有効化・無効化でき、<strong>明示的に構成された値は再起動後に既定の有効化状態を上書きする</strong></li>
+<li><strong>新しいバージョンへ更新する前に Credential Guard が明示的に無効化されていたデバイスは、更新後も無効のままになる</strong></li>
+<li>Credential Guard は<strong>ドメイン参加の前、またはドメイン ユーザーが初めてサインインする前に有効化すべき</strong>である。ドメイン参加後に有効化した場合、ユーザーとデバイスのシークレットが既に侵害されている可能性がある</li>
+</ul>
+
+<h3>16.2 レジストリによる構成</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:340px">キー パス</th><th style="width:230px">値の名前／型</th><th>値の意味</th></tr></thead>
+<tbody>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard</td><td><code>EnableVirtualizationBasedSecurity</code><br>REG_DWORD</td><td>1＝VBS を有効化</td></tr>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard</td><td><code>RequirePlatformSecurityFeatures</code><br>REG_DWORD</td><td>1＝セキュア ブートを使用／<strong>3＝セキュア ブートと DMA 保護を使用</strong></td></tr>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Control\Lsa</td><td><code>LsaCfgFlags</code><br>REG_DWORD</td><td>1＝UEFI ロック付きで有効／2＝ロックなしで有効／<strong>0＝無効</strong></td></tr>
+<tr><td class="k">HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard</td><td><code>LsaCfgFlags</code><br>REG_DWORD</td><td>0＝無効（ポリシー側）</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+<p><strong>無効化は「削除」ではなく「0 を設定」。</strong>Microsoft は「<strong>これらのレジストリ設定を削除しても Credential Guard が無効にならない場合がある。値 0 を設定する必要がある</strong>」と明記している。S-17 レジストリ値の削除で無効化できるという想定は誤りである。</p>
+</div>
+
+<h3>16.3 UEFI ロックの解除</h3>
+<p>UEFI ロック付きで有効化した Credential Guard を無効化するには、設定が EFI（ファームウェア）変数に保持されているため、<code>SecConfig.efi</code> を EFI システム パーティションにコピーし、<code>bcdedit</code> で <code>DISABLE-LSA-ISO</code> を読み込みオプションに設定したブート エントリを作成して再起動する手順が必要である。<strong>このシナリオは、変更を承認するためにマシンの物理的な存在（ファンクション キーの押下）が必要</strong>である。S-17</p>
+
+<h3>16.4 動作確認</h3>
+<p>Microsoft は「タスク マネージャーで <code>LsaIso.exe</code> が実行中かを確認する方法は推奨されない」としている。推奨される確認方法は次の 3 つ。S-17</p>
+<ol>
+<li><strong>msinfo32.exe</strong>：「システムの要約」→「仮想化ベースのセキュリティで実行中のサービス」に Credential Guard が表示されること</li>
+<li><strong>PowerShell</strong>：<code>(Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard).SecurityServicesRunning</code> → 0＝無効、1＝有効</li>
+<li><strong>イベント ビューアー</strong>：Windows ログ → システム → ソース <code>WinInit</code>。イベント ID 13（開始）、14（構成：第 1 変数 0x1／0x2 は実行構成、第 2 変数 0 は保護モード）、15（構成済みだがセキュア カーネル未実行）、16（起動失敗）、17（UEFI 構成読み取りエラー）</li>
+</ol>
+
+<h3>16.5 本機の実測値</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:380px">キー パス ＼ 値の名前</th><th style="width:120px">実測値</th><th>解釈</th></tr></thead>
+<tbody>
+<tr><td class="k">…\Control\DeviceGuard \ EnableVirtualizationBasedSecurity</td><td><strong>未設定</strong></td><td>明示的なポリシー構成がない（既定動作）</td></tr>
+<tr><td class="k">…\Control\DeviceGuard \ RequirePlatformSecurityFeatures</td><td><strong>未設定</strong></td><td>同上</td></tr>
+<tr><td class="k">…\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity \ Enabled</td><td><strong>1</strong></td><td>HVCI（メモリ整合性）が有効</td></tr>
+<tr><td class="k">…\DeviceGuard\Scenarios\CredentialGuard \ Enabled</td><td><strong>0</strong></td><td>Credential Guard は無効。<strong>本機は Pro エディションのため（Credential Guard は Enterprise 機能）</strong></td></tr>
+<tr><td class="k">…\Control\Lsa \ RunAsPPL</td><td><strong>2</strong></td><td>LSA 保護が UEFI ロックなしで有効</td></tr>
+<tr><td class="k">…\Control\Lsa \ RunAsPPLBoot</td><td><strong>2</strong></td><td>同上（ブート時）</td></tr>
+<tr><td class="k">…\Control\Lsa \ NoLMHash</td><td><strong>1</strong></td><td>LM ハッシュを保存しない</td></tr>
+<tr><td class="k">…\Control\Lsa \ LimitBlankPasswordUse</td><td><strong>1</strong></td><td>空パスワードのローカル アカウントをコンソール ログオンのみに制限</td></tr>
+<tr><td class="k">…\Control\Lsa \ RestrictAnonymousSAM</td><td><strong>1</strong></td><td>SAM アカウントの匿名列挙を許可しない</td></tr>
+<tr><td class="k">…\Control\Lsa \ RestrictAnonymous</td><td><strong>0</strong></td><td>SAM アカウントと共有の匿名列挙は制限しない（既定）</td></tr>
+<tr><td class="k">…\Control\Lsa \ LmCompatibilityLevel</td><td><strong>未設定</strong></td><td>既定動作（明示構成なし）</td></tr>
+<tr><td class="k">…\Control\SecureBoot\State \ UEFISecureBootEnabled</td><td><strong>0</strong></td><td>本機ではセキュア ブートが無効。<code>SystemStartOptions</code> にも <code>FLIGHTSIGNING</code> が含まれる（Insider ビルドのため）</td></tr>
+</tbody>
+</table>
+</div>
+<p>すべて <span class="tag meas">実機確認</span>。<strong>本機は Insider（Release Preview）環境であり、企業の標準構成を代表するものではない。</strong>特に <code>UEFISecureBootEnabled=0</code> と <code>FLIGHTSIGNING</code> は通常の企業環境では想定されない状態である。</p>
+
+<h2 id="c17"><span class="num">17.</span>UAC と Administrator protection</h2>
+
+<h3>17.1 UAC の仕組み</h3>
+<p>管理者がサインインすると、<strong>標準ユーザー アクセス トークンと管理者アクセス トークンの 2 つが作成される</strong>。標準ユーザー トークンはデスクトップ（<code>explorer.exe</code>）の起動に使われ、<strong>すべてのユーザー起動プロセスはこの親プロセスからトークンを継承する</strong>ため、同意または資格情報を提供しない限り標準ユーザーとして動作する。S-18</p>
+<p>昇格プロンプトは既定でセキュア デスクトップに表示される。セキュア デスクトップには Windows プロセスのみがアクセスできる。<strong>Windows Server 2019 以降は、セキュア デスクトップにクリップボードの内容を貼り付けられない</strong>（現行のサポート対象 Windows クライアント OS も同じ動作）。S-18</p>
+<p>昇格プロンプトの色分けは次のとおり。S-18</p>
+<ul>
+<li><strong>灰色の背景</strong>：Windows の管理アプリ（コントロール パネル項目など）、または検証済み発行元による署名アプリ</li>
+<li><strong>黄色の背景</strong>：未署名、または署名されているが信頼されていないアプリ</li>
+</ul>
+
+<h3>17.2 UAC のレジストリ値と既定値</h3>
+<p>UAC のレジストリ キーはすべて <code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</code> 配下にある。S-19</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:290px">設定名</th><th style="width:230px">値の名前</th><th>値と既定値</th></tr></thead>
+<tbody>
+<tr><td>すべての管理者を管理者承認モードで実行する</td><td><code>EnableLUA</code></td><td>0＝無効／<strong>1（既定）＝有効</strong></td></tr>
+<tr><td>管理者承認モードでの管理者に対する昇格時のプロンプトの動作</td><td><code>ConsentPromptBehaviorAdmin</code></td><td>0＝プロンプトなしで昇格／1＝セキュア デスクトップで資格情報を要求／2＝セキュア デスクトップで同意を要求／3＝資格情報を要求／4＝同意を要求／<strong>5（既定）＝Windows 以外のバイナリに対して同意を要求</strong></td></tr>
+<tr><td>標準ユーザーに対する昇格時のプロンプトの動作</td><td><code>ConsentPromptBehaviorUser</code></td><td>0＝昇格要求を自動的に拒否／1＝セキュア デスクトップで資格情報を要求／<strong>3（既定）＝資格情報を要求</strong></td></tr>
+<tr><td>昇格時にセキュア デスクトップに切り替える</td><td><code>PromptOnSecureDesktop</code></td><td>0＝無効／<strong>1（既定）＝有効</strong></td></tr>
+<tr><td>ファイルとレジストリの書き込みエラーをユーザー別の場所に仮想化する</td><td><code>EnableVirtualization</code></td><td>0＝無効／<strong>1（既定）＝有効</strong></td></tr>
+<tr><td>ビルトイン Administrator アカウントの管理者承認モード</td><td><code>FilterAdministratorToken</code></td><td><strong>0（既定）＝無効</strong>／1＝有効</td></tr>
+<tr><td>アプリケーションのインストールを検出し昇格を要求する</td><td><code>EnableInstallerDetection</code></td><td>1＝有効（<strong>Home のみ既定</strong>）／<strong>0＝無効（既定）</strong></td></tr>
+<tr><td>署名され検証された実行可能ファイルのみ昇格する</td><td><code>ValidateAdminCodeSignatures</code></td><td><strong>0（既定）＝無効</strong>／1＝有効</td></tr>
+<tr><td>安全な場所にインストールされた UIAccess アプリのみ昇格する</td><td><code>EnableSecureUIAPaths</code></td><td>0＝無効／<strong>1（既定）＝有効</strong></td></tr>
+<tr><td>UIAccess アプリがセキュア デスクトップを使用せず昇格を要求できるようにする</td><td><code>EnableUIADesktopToggle</code></td><td><strong>0（既定）＝無効</strong>／1＝有効</td></tr>
+<tr><td>キャッシュされたログオンよりネットワーク ログオンを優先する</td><td><code>InteractiveLogonFirst</code></td><td><strong>0（既定）＝無効</strong>／1＝有効</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>安全な場所</strong>として認められるのは次の 3 つのみである。S-19</p>
+<ul>
+<li><code>%ProgramFiles%</code>（サブフォルダーを含む）</li>
+<li><code>%SystemRoot%\system32\</code></li>
+<li><code>%ProgramFiles(x86)%</code>（サブフォルダーを含む）</li>
+</ul>
+<p>なお「<strong>この設定の状態にかかわらず、UIAccess 整合性レベルで実行を要求する対話型アプリにはデジタル署名の検証が適用される</strong>」と明記されている。S-19</p>
+
+<h3>17.3 本機の実測値</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:290px">値の名前</th><th style="width:100px">実測値</th><th style="width:100px">公式既定値</th><th>評価</th></tr></thead>
+<tbody>
+<tr><td><code>EnableLUA</code></td><td>1</td><td>1</td><td>既定どおり</td></tr>
+<tr><td><code>ConsentPromptBehaviorAdmin</code></td><td><strong>2</strong></td><td>5</td><td><strong>既定と異なる。</strong>「セキュア デスクトップで同意を要求」。既定（5、Windows 以外のバイナリのみ同意）より厳格</td></tr>
+<tr><td><code>ConsentPromptBehaviorUser</code></td><td>3</td><td>3</td><td>既定どおり</td></tr>
+<tr><td><code>PromptOnSecureDesktop</code></td><td>1</td><td>1</td><td>既定どおり</td></tr>
+<tr><td><code>EnableVirtualization</code></td><td>1</td><td>1</td><td>既定どおり</td></tr>
+<tr><td><code>FilterAdministratorToken</code></td><td>未設定</td><td>0</td><td>既定どおり（未設定＝0 扱い）</td></tr>
+<tr><td><code>TypeOfAdminApprovalMode</code></td><td><strong>1</strong></td><td>—</td><td>Administrator protection 関連（次節）。1＝従来の管理者承認モード</td></tr>
+<tr><td><code>LocalAccountTokenFilterPolicy</code></td><td>未設定</td><td>—</td><td>リモート接続時のローカル管理者トークンのフィルター（既定動作）</td></tr>
+</tbody>
+</table>
+</div>
+<p>すべて <span class="tag meas">実機確認</span>。<code>ConsentPromptBehaviorAdmin=2</code> は既定値 5 と異なる。<strong>この差がどの機能によってもたらされたかは特定できていない</strong>（26H2 の既定値変更の可能性、Administrator protection 関連の連動、OEM／セキュリティ製品による設定のいずれも考えられる）。<span class="tag est">推測</span></p>
+
+<h3>17.4 Administrator protection</h3>
+<p>Administrator protection は「ユーザーを必要最小限の権限で動作させ、必要なときにだけ、ユーザーの明示的な承認を得て管理者権限に昇格させる」Windows 11 のプラットフォーム セキュリティ機能である。S-20</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:210px">項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>利用可能になった更新</td><td><strong>KB5120998</strong>（2026-08、Windows 11 24H2／25H2 用）</td></tr>
+<tr><td>既定の状態</td><td><strong>オフ</strong></td></tr>
+<tr><td>対応エディション</td><td>Windows 11 Home、Pro、Enterprise、Education</td></tr>
+<tr><td>対象外</td><td><strong>Windows 365 Cloud PC、Azure Virtual Desktop セッション ホスト、Windows Server エディション</strong>（将来のリリースで対応予定）</td></tr>
+<tr><td>認証</td><td><strong>Windows Hello 統合認証</strong>による本人確認が必要</td></tr>
+<tr><td>再起動</td><td><strong>有効化には再起動が必要</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>17.4.1 アーキテクチャ</h4>
+<ul>
+<li><strong>ジャストインタイム昇格</strong>：ユーザーは権限を落とした状態を維持し、管理操作中のみ昇格権限が付与される。管理者トークンは使用後に破棄され、次のタスクで再生成される</li>
+<li><strong>プロファイル分離</strong>：<strong>隠しのシステム生成・プロファイル分離されたユーザー アカウント</strong>を使って分離された管理者トークンを作成する</li>
+<li><strong>自動昇格なし</strong>：すべての管理操作をユーザーが対話的に承認する必要がある</li>
+<li><strong>Windows Hello 統合</strong>：承認は Windows Hello で行う</li>
+</ul>
+
+<h4>17.4.2 構成方法</h4>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:120px">方法</th><th>設定内容</th></tr></thead>
+<tbody>
+<tr><td>レジストリ</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</code> の <code>TypeOfAdminApprovalMode</code> を <strong>2</strong> に設定（1＝従来の管理者承認モード）<span class="tag est">値の定義は公式ページに数値の明記がなく、CSP／GPO の選択肢と実機値からの整理</span></td></tr>
+<tr><td>GPO</td><td>コンピューターの構成 → Windows の設定 → セキュリティの設定 → ローカル ポリシー → セキュリティ オプション →「ユーザー アカウント制御: 管理者承認モードの種類を構成する」→「Administrator protection による管理者承認モード」</td></tr>
+<tr><td>CSP／Intune</td><td>LocalPoliciesSecurityOptions CSP の <code>UserAccountControl_TypeOfAdminApprovalMode</code>（有効化）と <code>UserAccountControl_BehaviorOfTheElevationPromptForAdministratorProtection</code>（プロンプト種別）</td></tr>
+<tr><td>Windows セキュリティ アプリ</td><td>アカウントの保護 → Administrator protection のトグル（プレビュー）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>17.4.3 監視（ETW イベント）</h4>
+<p>昇格を追跡するため、既存の <strong>Microsoft-Windows-LUA</strong> プロバイダー（GUID <code>{93c05d69-51a3-485e-877f-1806a8731346}</code>）に 2 つのイベントが追加された。S-20</p>
+<ul>
+<li><strong>15031</strong> — Elevation Approved：ユーザーの認証が成功し昇格が許可された</li>
+<li><strong>15032</strong> — Elevation Denied/Fail：昇格が拒否・失敗・タイムアウトした</li>
+</ul>
+<p>記録される内容：昇格をトリガーしたユーザーの SID、アプリケーション名とパス、昇格の結果（承認／拒否／タイムアウト）、タスク実行に使用されたシステム管理アカウント、認証方法（パスワード／PIN／Windows Hello）。</p>
+
+<div class="warn">
+<p><strong>有効化してはいけないケース（公式に明記）。</strong>S-20</p>
+<ul>
+<li>Windows 365 Cloud PC（Enterprise／Flex／Business）</li>
+<li>Azure Virtual Desktop セッション ホスト</li>
+<li><strong>Hyper-V または WSL を必要とするデバイス</strong></li>
+<li>プロファイルをまたいだ Edge 拡張機能・共有ファイルにアクセスできないアプリを使用している場合（WebView2 を内部利用するインストーラーが「Microsoft Edge がデータ ディレクトリを読み書きできません」を表示する例が挙げられている）</li>
+</ul>
+<p><strong>その他の運用上の制約。</strong>昇格アプリに標準セッションの SSO 資格情報が引き継がれない（昇格セッション内で再認証が必要）／昇格アプリからネットワーク ドライブ・リソースにアクセスできない／通常プロファイルと昇格プロファイルの間でアプリの設定データが引き継がれない／「最上位の特権で実行」するタスク スケジューラやスクリプトは <strong>ローカル SYSTEM または専用サービス アカウントを使うよう設計し直す必要がある</strong>／リモート ログオン（Windows 365・AVD）、ローミング プロファイル、バックアップ管理者はサポートされない／一部アプリはインストール後にスタート メニューにアイコンが出ず、<code>AppData\Roaming\Microsoft\Windows\Start Menu\Programs\&lt;App name&gt;</code> を手動で辿る必要がある。</p>
+</div>
+
+<h2 id="c18"><span class="num">18.</span>BitLocker・デバイス暗号化・Personal Data Encryption</h2>
+
+<h3>18.1 エディション要件</h3>
+<p>BitLocker の有効化をサポートするエディションは <strong>Windows Pro、Windows Enterprise、Windows Pro Education／SE、Windows Education</strong> である。ライセンス上の資格は Windows Pro／Pro Education／SE、Enterprise E3、Enterprise E5、Education A3、Education A5 のいずれかで付与される。S-21</p>
+<p>なお Microsoft は「<strong>BitLocker の有効化に関するライセンス要件と、BitLocker の管理に関するライセンス要件は異なる</strong>」と注記している。S-21</p>
+
+<h3>18.2 システム要件</h3>
+<ul>
+<li>TPM のシステム整合性チェックを使う場合、<strong>TPM 1.2 以降</strong>が必要。TPM がないデバイスではリムーバブル ドライブへのスタートアップ キー保存が必須</li>
+<li>TPM を持つデバイスは <strong>TCG 準拠の BIOS／UEFI ファームウェア</strong>が必要で、TCG が規定する Static Root of Trust Measurement のサポートを含む必要がある</li>
+<li><strong>TPM 2.0 は BIOS のレガシ モードおよび CSM モードではサポートされない。</strong>ネイティブ UEFI のみに構成する必要がある</li>
+<li>ディスクは最低 2 つのドライブに分割されている必要がある。システム ドライブは <strong>UEFI では FAT32、BIOS では NTFS</strong>、サイズは <strong>約 350 MB</strong> が推奨され、BitLocker 有効化後に<strong>約 250 MB の空き</strong>が必要</li>
+<li>パスワード オプションは「<strong>パスワード ロックアウト ロジックがなくブルート フォース攻撃の対象になるため安全ではない</strong>」とされ、<strong>既定で無効</strong>である S-21</li>
+</ul>
+
+<h3>18.3 デバイス暗号化（24H2 の重要な変更）</h3>
+<p>デバイス暗号化は、一定の条件を満たすデバイスで BitLocker 暗号化を自動的に有効にする機能である。<strong>すべての Windows バージョンで利用できる。</strong>S-21</p>
+
+<div class="warn">
+<p><strong>24H2 で前提条件が撤廃された。</strong>従来はモダン スタンバイまたは HSTI セキュリティ要件を満たし、DMA アクセスを許す外部アクセス可能ポートがないことが条件だった。<strong>Windows 11 バージョン 24H2 以降、DMA と HSTI／モダン スタンバイの前提条件が削除された。</strong>結果として、自動および手動のデバイス暗号化の対象となるデバイスが大幅に増えた。S-21</p>
+</div>
+
+<p>デバイス暗号化の動作は次のとおり。S-21</p>
+<ol>
+<li>クリーン インストールと OOBE 完了後、OS ドライブと固定データ ドライブで<strong>クリア キー</strong>（標準 BitLocker の一時停止状態に相当）による初期化が行われる。この状態ではエクスプローラーに警告アイコンが表示される</li>
+<li><strong>Microsoft Entra 参加</strong>：ユーザーが Entra ID に認証した時点で回復パスワードが自動作成され、Entra ID にバックアップされ、TPM 保護機能が作成され、クリア キーが削除される</li>
+<li><strong>AD DS 参加</strong>：コンピューターがドメインに参加した時点で回復パスワードが自動作成され、AD DS にバックアップされる</li>
+<li><strong>どちらでもない場合</strong>：管理者権限を持つ Microsoft アカウントでのサインインが必要。サインインでクリア キーが削除され、回復キーがオンラインの Microsoft アカウントにアップロードされる</li>
+<li><strong>ローカル アカウントのみの場合、データは暗号化されているが保護されない状態のままになる</strong></li>
+</ol>
+
+<p>回復キーのバックアップには、「<strong>BitLocker で保護されたオペレーティング システム ドライブを回復する方法を選択する</strong>」ポリシーが有効である必要がある。S-21</p>
+
+<h3>18.4 既定の暗号化方式と変更の制約</h3>
+<ul>
+<li>デバイス暗号化の既定の暗号化方式は <strong>XTS-AES 128 ビット</strong></li>
+<li>別の方式を指定する場合、<strong>登録ステータス ページ（ESP）</strong>を使うことで既定の方式で暗号化が始まるのを防げる。BitLocker は OOBE の終了時（ESP のデバイス構成フェーズ完了後）まで暗号化を開始しないロジックを持つ</li>
+<li><strong>既に暗号化されているデバイスで暗号化方式や暗号強度を変更するには、まず復号する必要がある</strong> S-21</li>
+</ul>
+
+<h3>18.5 デバイス暗号化の抑止</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:360px">キー パス</th><th style="width:200px">値の名前／型</th><th>値</th></tr></thead>
+<tbody>
+<tr><td class="k">HKLM\SYSTEM\CurrentControlSet\Control\BitLocker</td><td><code>PreventDeviceEncryption</code><br>REG_DWORD</td><td><strong>0x1</strong>＝自動デバイス暗号化を抑止</td></tr>
+</tbody>
+</table>
+</div>
+<p>Microsoft は「サポートするすべてのシステムでデバイス暗号化を有効のままにすることを推奨する」としたうえで、この抑止方法を案内している。また「<strong>デバイス暗号化をオフにすると、以後自動的に再有効化されることはなく、ユーザーが設定から手動で有効にする必要がある</strong>」と明記している。S-21</p>
+<p>デバイス暗号化の要件充足は <code>msinfo32.exe</code> の「デバイス暗号化のサポート」が「前提条件を満たしています」と表示されるかで確認できる。S-21</p>
+
+<h3>18.6 Personal Data Encryption（PDE）</h3>
+<p>PDE は Windows Hello for Business を用いて暗号化キーをユーザー資格情報に結び付け、個々のコンテンツを暗号化する機能である。<strong>Enterprise エディション固有の機能であり、Pro では利用できない。</strong>S-03</p>
+
+<h2 id="c19"><span class="num">19.</span>アプリケーション制御</h2>
+
+<h3>19.1 AppLocker のエディション要件</h3>
+<p><strong>KB5024351 以降、Windows 10 バージョン 2004 以降およびすべての Windows 11 バージョンでは、AppLocker ポリシーの適用（enforce）に特定の Windows エディションを必要としない。</strong>S-22</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:190px">OS</th><th style="width:100px">構成可否</th><th style="width:100px">適用可否</th><th style="width:250px">利用可能なルール</th><th>注記</th></tr></thead>
+<tbody>
+<tr><td>Windows 10／Windows 11</td><td>可</td><td>可</td><td>パッケージ アプリ／実行可能ファイル／Windows インストーラー／スクリプト／DLL</td><td><strong>KB5024351 適用の Windows 10 2004 以降と全 Windows 11 では全エディションでサポート。</strong>2004 より前（Windows Server 2019 を含む）は GP 経由が Enterprise／Server に限定され、MDM 経由は全エディション</td></tr>
+<tr><td>Windows Server 2019／2016／2012 R2</td><td>可</td><td>可</td><td>同上</td><td>—</td></tr>
+<tr><td>Windows 8.1 Pro</td><td>可</td><td><span class="tag na">不可</span></td><td>—</td><td>—</td></tr>
+<tr><td>Windows 8.1 Enterprise</td><td>可</td><td>可</td><td>同上</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>AppLocker の利用には次が必要である。S-22</p>
+<ul>
+<li>ルールを作成するためのサポート対象 OS のデバイス（ドメイン コントローラーでもよい）</li>
+<li>グループ ポリシーで展開する場合、GPMC または RSAT がインストールされたデバイスが少なくとも 1 台</li>
+<li>AppLocker ルールを適用するサポート対象 OS のデバイス</li>
+</ul>
+
+<h3>19.2 App Control for Business（旧 WDAC）</h3>
+<p>Microsoft の文書体系では、従来の Windows Defender Application Control（WDAC）が <strong>App Control for Business</strong> に改称されており、AppLocker はその配下の文書群に統合されている（URL パスが <code>app-control-for-business/applocker/</code> となっている）。S-22 <span class="tag meas">文書構造から確認</span></p>
+<p>また、Software Restriction Policies（SRP）は 1803 で非推奨となっており、代替として AppLocker または App Control for Business の使用が案内されている。S-08</p>
+
+<h2 id="c20"><span class="num">20.</span>ID とサインイン</h2>
+
+<h3>20.1 Windows Hello の要件</h3>
+<p>Windows Hello には、近赤外線（IR）イメージング用に構成されたカメラまたは指紋リーダーが必要である。生体センサーを持たないデバイスは、<strong>PIN または携帯可能な Microsoft 互換セキュリティ キー</strong>で Windows Hello を利用できる。S-07</p>
+
+<h3>20.2 Enhanced Sign-in Security（ESS）</h3>
+<p>Recall は「<strong>Hello Enhanced Sign-in Security（ESS）で保護されたジャストインタイム復号</strong>」を利用し、暗号化キーは TPM によって保護され、ユーザーの Windows Hello ESS ID に結び付けられる。キーは <strong>VBS エンクレーブ</strong>内の操作からのみ使用できる。Recall を使うには、顔認識または指紋のうち<strong>少なくとも 1 つの生体サインイン オプションを有効にして ESS に登録する</strong>必要がある。S-10</p>
+
+<h3>20.3 UI の変更（25H2）</h3>
+<ul>
+<li>Windows Hello のインターフェイスが再設計され、複数の認証フローにまたがる高速で明確なコミュニケーションをサポートする</li>
+<li>パスキーの Windows セキュリティ資格情報エクスペリエンスが刷新され、パスキーや接続済みデバイスなどの認証オプション間の切り替えが容易になった S-09</li>
+</ul>
+
+<h3>20.4 NPLogonNotify／NPPasswordChangeNotify（24H2 の変更）</h3>
+<p><strong>Windows 11 バージョン 24H2 以降、MPR 通知へのパスワード ペイロードの包含がグループ ポリシーにより既定で無効化された。</strong>これらの API は呼び出し元がユーザーのパスワードを取得できるため、パスワード漏えいと悪意あるユーザーによる収集のリスクがある。パスワード ペイロードを含めるには <code>EnableMPRNotifications</code> ポリシーを有効にする必要がある。これらの API は将来のリリースで削除される可能性がある。S-08</p>
+
+<div class="warn">
+<p><strong>実務上の影響。</strong>サードパーティーの資格情報プロバイダーやシングル サインオン製品が <code>NPLogonNotify</code> でパスワードを受け取る実装をしている場合、24H2 への更新で動作しなくなる。24H2／25H2 移行時の検証項目に含めること。</p>
+</div>
+
+<h2 id="c21"><span class="num">21.</span>ネットワークと SMB の堅牢化</h2>
+
+<h3>21.1 SMB 暗号化</h3>
+<ul>
+<li>Windows Server 2022 および Windows 11 で <strong>AES-256-GCM と AES-256-CCM</strong> が SMB 3.1.1 の暗号化スイートとして導入された。対応するコンピューターに接続する際に自動的にネゴシエートされる</li>
+<li><strong>既定では SMB 3.1.1 で AES-128-GCM がネゴシエートされる</strong>（セキュリティと性能のバランスのため）。AES-128-GCM／AES-128-CCM も引き続きサポートされる</li>
+<li>SMB Direct も暗号化をサポートするようになった。データは配置前に暗号化されるため、性能低下は比較的軽微になった S-23</li>
+</ul>
+
+<h3>21.2 SMB 署名</h3>
+<p>Windows Server 2022 および Windows 11 で <strong>AES-128-GMAC</strong> が SMB 3.1.1 の署名に導入された。AES-128-CMAC も引き続きサポートされる。SMB 3.0／3.02 は AES-CMAC を使用し、SMB 2.0 は HMAC-SHA256 を使用していた。S-23</p>
+
+<h3>21.3 既定の拒否動作</h3>
+<ul>
+<li>共有またはサーバーで SMB 暗号化を有効にすると、<strong>既定では SMB 3.0／3.02／3.1.1 クライアントのみがアクセスできる</strong></li>
+<li><code>RejectUnencryptedAccess</code> の既定値は <strong><code>$true</code></strong> であり、暗号化に対応した SMB 3.x クライアントのみがアクセスできる（SMB 1.0 クライアントも拒否される）</li>
+<li>非暗号化アクセスを許可する場合は <code>Set-SmbServerConfiguration –RejectUnencryptedAccess $false</code>。<strong>Microsoft は暗号化を展開する際にこれを行わないことを推奨</strong></li>
+<li>SMB 3.1.1 の<strong>事前認証整合性（preauthentication integrity）は必須機能</strong>であり、SMB 3.1.1 から SMB 2.x へのダウングレード攻撃を防ぐ。<strong>ただし SMB 1.0 へのダウングレードは防げない</strong>。検出時は接続が切断され、Microsoft-Windows-SmbServer/Operational にイベント ID 1005 が記録される S-23</li>
+<li>SMB 1.0 は Windows 10 バージョン 1709／Windows Server version 1709 以降、既定でインストールされない S-23</li>
+</ul>
+
+<h3>21.4 24H2 で削除された認証関連機能</h3>
+<ul>
+<li><strong>NTLMv1</strong>：Windows 11 24H2 および Windows Server 2025 以降で<strong>削除</strong> S-24</li>
+<li><strong>DES</strong>（Data Encryption Standard）：Windows 11 24H2 以降および Windows Server 2025 以降で<strong>削除</strong>（Windows 7／Server 2008 R2 以降は既定で無効だった） S-24</li>
+<li><strong>NTLM 全般</strong>：LANMAN、NTLMv1、NTLMv2 を含むすべてのバージョンが<strong>非推奨</strong>。Negotiate（Kerberos を試行し、必要な場合のみ NTLM にフォールバック）への置き換えが推奨される S-08</li>
+</ul>
+
+<h2 id="c22"><span class="num">22.</span>AI 機能（Recall・Click to Do・Windows AI ポリシー）</h2>
+
+<h3>22.1 Recall の既定状態</h3>
+<p><strong>管理対象デバイスでは、Recall は既定で無効かつ削除されている。</strong>IT 管理者が組織で Recall の利用を許可するかを選択でき、<strong>Allow Recall ポリシーが無効の場合、ユーザーは自分では有効化できない</strong>。一方で <strong>IT 管理者が独自にエンド ユーザーのスナップショット保存を開始させることもできない</strong>。Recall はエンド ユーザーの同意を必要とするオプトイン体験である。S-10</p>
+
+<h3>22.2 「管理対象の商用デバイス」の定義</h3>
+<p>Recall の文脈における定義は次のとおり。S-10</p>
+<ul>
+<li><strong>市販の商用デバイス</strong>：Enterprise（ENT）または Education（EDU）SKU のデバイス、あるいは IT 管理者によって管理されている（Microsoft Endpoint Manager その他の管理ソリューションを問わない）プレミアム SKU デバイス、ボリューム ライセンス キーを持つデバイス、ドメインに参加しているデバイス</li>
+<li><strong>OOBE 中の商用デバイス</strong>：ENT または EDU SKU のデバイス、あるいはボリューム ライセンス キーを持つ、または Microsoft Entra 参加のプレミアム SKU デバイス</li>
+</ul>
+
+<h3>22.3 システム要件とストレージ</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:250px">項目</th><th>値</th></tr></thead>
+<tbody>
+<tr><td>デバイス</td><td>Secured-core 標準を満たす Copilot+ PC</td></tr>
+<tr><td>NPU</td><td>40 TOPS</td></tr>
+<tr><td>メモリ</td><td>16 GB</td></tr>
+<tr><td>論理プロセッサ</td><td>8</td></tr>
+<tr><td>ストレージ容量</td><td>256 GB</td></tr>
+<tr><td><strong>有効化に必要な空き容量</strong></td><td><strong>50 GB 以上</strong></td></tr>
+<tr><td><strong>保存が自動停止する空き容量</strong></td><td><strong>25 GB 未満</strong></td></tr>
+<tr><td>暗号化</td><td>デバイス暗号化または BitLocker の有効化が必要</td></tr>
+<tr><td>生体認証</td><td>Windows Hello ESS への登録と、生体サインイン オプションの少なくとも 1 つの有効化が必要</td></tr>
+<tr><td>最適化言語</td><td>英語、中国語（簡体字）、フランス語、ドイツ語、<strong>日本語</strong>、スペイン語</td></tr>
+</tbody>
+</table>
+</div>
+<p>出典 S-10。</p>
+
+<h3>22.4 ストレージ割り当ての既定値</h3>
+<p>ポリシー未構成の場合、OS がデバイスのストレージ容量に応じてスナップショットの割り当てを決める。S-10</p>
+<ul>
+<li>デバイス ストレージ容量 <strong>256 GB</strong> → <strong>25 GB</strong> 割り当て</li>
+<li>デバイス ストレージ容量 <strong>512 GB</strong> → <strong>75 GB</strong> 割り当て</li>
+<li>デバイス ストレージ容量 <strong>1 TB 以上</strong> → <strong>150 GB</strong> 割り当て</li>
+</ul>
+<p>ポリシーで明示する場合、設定可能な値は <strong>10／25／50／75／100／150 GB</strong> のいずれか。ストレージ上限に達すると<strong>古いスナップショットから削除される</strong>。保持期間は <strong>30／60／90／180 日</strong>から選択でき、未構成の場合は上限到達まで削除されない。<strong>これらのストレージ関連ポリシーは Enterprise および Education エディションにのみ適用される。</strong>S-10</p>
+
+<h3>22.5 主要ポリシー</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:290px">ポリシー（CSP 名）</th><th style="width:100px">スコープ</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>WindowsAI/AllowRecallEnablement</code></td><td>Device</td><td>Recall オプション コンポーネントをユーザーが有効化できるか。<strong>無効にすると Recall のビットがデバイスから削除され、既存のスナップショットも削除される</strong>（削除には再起動が必要）</td></tr>
+<tr><td><code>WindowsAI/DisableAIDataAnalysis</code></td><td>Device／User</td><td>スナップショット保存の可否。<strong>有効にすると既存のスナップショットが削除される</strong>。管理者がユーザーに代わって保存を有効にはできない</td></tr>
+<tr><td><code>WindowsAI/SetMaximumStorageSpaceForRecallSnapshots</code></td><td>Device／User</td><td>最大ストレージ（10／25／50／75／100／150 GB）。<strong>Enterprise・Education のみ</strong></td></tr>
+<tr><td><code>WindowsAI/SetMaximumStorageDurationForRecallSnapshots</code></td><td>Device／User</td><td>最大保持期間（30／60／90／180 日）。<strong>Enterprise・Education のみ</strong></td></tr>
+<tr><td><code>WindowsAI/SetDenyUriListForRecall</code></td><td>Device／User</td><td>スナップショットから除外する URI のリスト（セミコロン区切り、URL スキーム必須）。<strong>Enterprise・Education のみ。変更は再起動後に有効</strong></td></tr>
+<tr><td><code>WindowsAI/SetDenyAppListForRecall</code></td><td>Device／User</td><td>除外アプリのリスト（AUMID または実行ファイル名、セミコロン区切り）。<strong>Enterprise・Education のみ。変更は再起動後に有効</strong></td></tr>
+<tr><td><code>WindowsAI/SetDataLossPreventionProvider</code></td><td>Device</td><td>DLP プロバイダーの指定。Purview の例：<code>key:HKEY_LOCAL_MACHINE\software\microsoft\windows defender; value:InstallLocation; binary:endpointdlp.dll; minversion:4.18.25080.5</code>。<strong>現時点で対応する DLP プロバイダーは Purview のみ</strong></td></tr>
+<tr><td><code>WindowsAI/AllowRecallExport</code></td><td>Device</td><td>スナップショットのエクスポート可否。<strong>欧州経済領域（EEA）のデバイスにのみ適用</strong>。既定は無効。変更は再起動後に有効</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>22.6 運用上の注意</h3>
+<ul>
+<li><strong>一部の商用環境では Recall パッケージが自動展開されない。</strong>展開するには <code>Enable-WindowsOptionalFeature -Online -FeatureName "Recall"</code> を手動実行する必要がある（将来の更新で修正予定とされている） S-10</li>
+<li><strong>既定でフィルターされるリモート デスクトップ クライアント</strong>：mstsc.exe、VMConnect.exe、Azure Virtual Desktop（MSI）、RAIL。<strong>ただしクライアントが画面キャプチャ保護を実装していない場合は Recall に保存される</strong></li>
+<li><strong>非管理対象の Copilot+ PC では Recall が既定で利用可能</strong>（保存にはユーザーのオプトインが必要）。BYOD では、複数ユーザーがサインインする場合、<strong>各ユーザーが個別に判断する</strong>ことになる</li>
+<li><strong>非管理対象デバイス向けの Recall 用の組み込み条件付きアクセス ポリシーは、Intune にも Entra にも現時点で存在しない</strong> S-10</li>
+<li>機微情報フィルタリング設定は<strong>既定で有効</strong>で、NPU と Microsoft Classification Engine（MCE、Purview と同じ技術）を用いて、機微情報が検出されたスナップショットを保存しない S-10</li>
+<li>Recall は DRM コンテンツを保存しない。音声の録音や連続的なビデオ保存も行わない。ゲーム モード有効時のゲーム映像も保存しない S-10</li>
+</ul>
+
+<h3>22.7 Click to Do のポリシーとの関係</h3>
+<p><strong>Click to Do を管理するポリシーは、Recall 内の Click to Do には影響しない。</strong>Recall でスナップショットを開くと Click to Do が有効になり、スナップショット上の個々の要素を操作できる。S-10 これは Click to Do を無効化しているつもりでも、Recall 経由では動作するという点で注意が必要である。</p>
+
+<h2 id="c23"><span class="num">23.</span>仮想化機能と回復機能</h2>
+
+<h3>23.1 クライアント Hyper-V</h3>
+<p>SLAT 対応プロセッサが必要で、<strong>Windows Pro 以上のエディション</strong>で利用できる。S-07</p>
+
+<h3>23.2 quick machine recovery（25H2）</h3>
+<p>quick machine recovery は、起動を妨げる重大なエラーが発生した Windows デバイスの回復を可能にする機能である。<strong>クラウド上の修復策を自動的に検索し、広範囲の起動障害から回復する</strong>。複数のデバイスが影響を受けた場合の IT 管理者の負担を大幅に軽減するとされる。S-09</p>
+
+<h3>23.3 Windows Backup for Organizations（25H2 で一般提供）</h3>
+<p>ユーザー設定と Microsoft Store アプリのバックアップ・復元により、デバイスの移行を円滑にする機能。<strong>複数の Windows 11 バージョンで利用でき、Windows 10 バージョン 22H2 でも、サポート対象の Windows 11 へ復元する場合には利用できる。</strong>S-09</p>
+
+<h3>23.4 プレインストール Microsoft Store アプリのポリシーによる削除（25H2）</h3>
+<p><strong>Windows 11 25H2 以降の Enterprise および Education エディション</strong>で、プレインストールされた Microsoft Store アプリ（受信トレイ アプリ）をポリシーで削除できるようになった。削除したアプリ（Microsoft Clipchamp、メディア プレーヤー、Microsoft Teams など）が再出現することを防げる。ポリシーは ApplicationManagement Policy CSP の <code>RemoveDefaultMicrosoftStorePackages</code>。S-09</p>
+
+<h3>23.5 その他 25H2 の企業向け変更</h3>
+<ul>
+<li><strong>Wi-Fi 7 エンタープライズ アクセス ポイントのサポート</strong>：25H2、または KB5065789 以降を適用した 24H2 のデバイス、Wi-Fi 7 対応ノート PC、認定 Wi-Fi 7 ドライバー、エンタープライズ グレードの Wi-Fi 7 AP が必要 S-09</li>
+<li><strong>タスクバーのピン留め改善</strong>：ポリシー適用に <code>explorer.exe</code> の再起動が不要になった。適用後、<strong>更新間隔に応じて約 8 時間以内</strong>にピンが表示される。<code>PinGeneration</code> オプションで有効化し、23H2 以降のデバイスで利用可能 S-09</li>
+<li><strong>エナジー セーバー設定</strong>：Power Policy CSP の <code>EnableEnergySaver</code> で管理可能 S-09</li>
+<li><strong>タスク マネージャー</strong>：DDR 速度の単位が MHz から <strong>MT/s</strong> に変更。CPU 負荷の表示が業界標準の指標に統一され、従来の値は「詳細」タブの <strong>CPU 利用率（CPU Utility）</strong>列で確認できる S-09</li>
+</ul>
+
+<h2 id="c24"><span class="num">24.</span>セキュリティ ベースライン</h2>
+
+<p>セキュリティ ベースラインは、Microsoft が推奨する構成設定のグループであり、それぞれのセキュリティ上の影響を説明したものである。Microsoft のセキュリティ エンジニアリング チーム、製品グループ、パートナー、顧客からのフィードバックに基づく。S-25</p>
+
+<h3>24.1 ベースラインが必要な理由</h3>
+<p>Microsoft は「Windows 10 には <strong>3,000 を超えるグループ ポリシー設定</strong>があり、これには <strong>1,800 を超える Internet Explorer 11 の設定</strong>が含まれていない。この 4,800 の設定のうち、セキュリティに関連するのは一部にすぎない」と説明している。S-25</p>
+
+<h3>24.2 ベースラインの設計原則</h3>
+<ol>
+<li>ベースラインは、<strong>標準エンド ユーザーが管理者権限を持たない、適切に管理されたセキュリティ意識の高い組織</strong>向けに設計されている</li>
+<li>ベースラインは、<strong>現代的なセキュリティ脅威を緩和し、かつ緩和するリスクより悪い運用上の問題を引き起こさない場合にのみ</strong>設定を強制する</li>
+<li>ベースラインは、<strong>権限を持つユーザーによって安全でない状態に設定される可能性が高い場合にのみ</strong>既定値を強制する
+  <ul>
+  <li>非管理者が安全でない状態を設定できる場合は、既定値を強制する</li>
+  <li>安全でない状態の設定に管理者権限が必要な場合は、情報不足の管理者が誤った選択をする可能性が高い場合にのみ既定値を強制する</li>
+  </ul>
+</li>
+</ol>
+
+<h3>24.3 入手方法</h3>
+<ul>
+<li><strong>Security Compliance Toolkit（SCT）</strong>：Microsoft ダウンロード センターから。ベースラインに加え、管理を支援するツールを含む</li>
+<li><strong>MDM セキュリティ ベースライン</strong>：グループ ポリシー ベースのベースラインと同様に機能し、既存の MDM 管理ツールに統合できる</li>
+<li><strong>Microsoft Intune</strong>：Windows 10／Windows 11 のデバイスで構成できる</li>
+</ul>
+<p>対応エディションは Windows Pro、Enterprise、Pro Education／SE、Education のすべてであり、ライセンス資格も Pro 以上のすべてで付与される。S-25</p>
+
+<h2 id="c25"><span class="num">25.</span>非推奨機能と削除済み機能</h2>
+
+<h3>25.1 非推奨と削除の違い</h3>
+<p>Microsoft は両者を区別している。<strong>非推奨（deprecated）</strong>は「積極的な開発が行われておらず、将来の更新で削除される可能性がある」状態、<strong>削除（removed）</strong>は「Windows クライアントのインストール済み製品イメージから削除され、その機能に依存するアプリケーションやコードが動作しない」状態である。S-08／S-24</p>
+
+<h3>25.2 企業影響が大きい削除済み機能</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">機能</th><th style="width:120px">削除時期</th><th>内容と代替</th></tr></thead>
+<tbody>
+<tr><td><strong>WMIC</strong></td><td><strong>2026-08</strong></td><td>24H2 以降から削除され、<strong>Feature on Demand（FoD）としても提供されない</strong>。代替は PowerShell for WMI。<strong>WMI 自体は影響を受けない</strong>。25H2 の機能更新を適用すると WMIC はアンインストールされる。オプション機能や DISM で再インストールできるが、将来完全に削除されるため非推奨 S-08／S-24／S-09</td></tr>
+<tr><td><strong>Windows PowerShell 2.0</strong></td><td><strong>2025-08</strong></td><td>24H2 で 2025-08 から、Windows Server 2025 で 2025-09 から含まれなくなった。<strong>25H2 でも削除</strong>。PowerShell 5.1 と 7.x は引き続き利用可能 S-24／S-09</td></tr>
+<tr><td><strong>NTLMv1</strong></td><td>24H2</td><td>Windows 11 24H2 および Windows Server 2025 以降で削除 S-24</td></tr>
+<tr><td><strong>DES</strong></td><td>2025-09</td><td>24H2 以降および Windows Server 2025 以降で削除 S-24</td></tr>
+<tr><td><strong>Windows Information Protection (WIP)</strong></td><td>24H2</td><td>24H2 以降で削除。代替は Microsoft Purview Information Protection と Purview DLP S-08／S-24</td></tr>
+<tr><td><strong>Microsoft Defender Application Guard for Edge</strong></td><td>24H2</td><td>Windows Isolated App Launcher API を含め、24H2 以降で利用不可。<strong>非対応ブラウザーをブロックしたい場合は AppLocker ポリシーまたは Microsoft Edge 管理サービスの利用が推奨されている</strong> S-08／S-24</td></tr>
+<tr><td><strong>WordPad</strong></td><td>24H2</td><td>全エディションから削除。代替は Word（.doc／.rtf）と メモ帳（.txt） S-08／S-24</td></tr>
+<tr><td><strong>Windows Mixed Reality</strong></td><td>24H2</td><td>Mixed Reality ポータル アプリ、WMR for SteamVR、Steam VR Beta を含む。既存デバイスは 23H2 に留まれば <strong>2026 年 11 月まで</strong> Steam で動作。<strong>2026-11 以降は更新・サポートが一切提供されない</strong> S-08／S-24</td></tr>
+<tr><td><strong>PNRP API</strong></td><td>24H2</td><td>Peer Name Resolution Protocol の API を削除。代替は DNS-SD と mDNS S-24</td></tr>
+<tr><td>Windows To Go</td><td>2004</td><td>1903 で非推奨、2004 で削除済み S-24</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>25.3 企業影響が大きい非推奨機能</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">機能</th><th style="width:120px">非推奨の告知</th><th>内容と代替</th></tr></thead>
+<tbody>
+<tr><td><strong>DirectAccess</strong></td><td>2024-06</td><td>将来の Windows リリースで削除予定。<strong>Always On VPN への移行が推奨</strong> S-08</td></tr>
+<tr><td><strong>NTLM（全バージョン）</strong></td><td>2024-06</td><td>LANMAN／NTLMv1／NTLMv2 を含むすべてが非推奨。次期 Windows Server と次期 Windows 年次リリースでは動作するが、<strong>Negotiate への置き換えが推奨</strong> S-08</td></tr>
+<tr><td><strong>VBScript</strong></td><td>2023-10</td><td>将来のリリースでは FoD として提供され、その後 OS から削除される S-08</td></tr>
+<tr><td><strong>MDOP（UE-V を含む）</strong></td><td>2019-09</td><td><strong>延長サポート終了は 2026-04-14</strong>（調査基準日時点で終了済み）。UE-V クライアントも対象。<strong>App-V クライアントは 2024-11 に非推奨を解除</strong>され、固定の延長サポート ライフサイクルで継続 S-08</td></tr>
+<tr><td><strong>Software Restriction Policies</strong></td><td>1803</td><td>AppLocker または App Control for Business への移行 S-08</td></tr>
+<tr><td><strong>MSDT</strong></td><td>2023-01</td><td>将来のリリースで削除予定 S-08</td></tr>
+<tr><td><strong>Steps Recorder (psr.exe)</strong></td><td>2023-11</td><td>Snipping Tool、Xbox Game Bar、Clipchamp で代替 S-08</td></tr>
+<tr><td><strong>WebClient (WebDAV) サービス</strong></td><td>2023-11</td><td>既定で開始されない S-08</td></tr>
+<tr><td><strong>リモート メールスロット</strong></td><td>2023-11</td><td>既定で無効化済み S-08</td></tr>
+<tr><td><strong>Computer Browser</strong></td><td>2023-11</td><td>SMB1 サービスの削除に伴い Windows 10 で既定無効化済み S-08</td></tr>
+<tr><td><strong>TLS 1.0／1.1</strong></td><td>2023-08</td><td>2023-09 の Insider ビルド以降、<strong>既定で無効</strong>。再有効化は可能 S-08</td></tr>
+<tr><td><strong>2048 ビット未満の RSA 鍵を使う TLS サーバー認証証明書</strong></td><td>2024-03</td><td>2048 ビット以上でなければ Windows が有効と見なさない。<strong>エンタープライズ／テスト CA が発行した証明書は影響を受けない</strong>が、更新が推奨される S-08</td></tr>
+<tr><td><strong>レガシ コンソール モード</strong></td><td>2023-12</td><td>将来のリリースで FoD として提供される。<strong>既定ではインストールされない</strong> S-08</td></tr>
+<tr><td><strong>Driver Verifier GUI (verifiergui.exe)</strong></td><td>2024-05</td><td>コマンドライン版（verifier.exe）で代替 S-08</td></tr>
+<tr><td><strong>ダイナミック ディスク</strong></td><td>2004</td><td>将来のリリースで記憶域スペースに完全に置き換えられる S-08</td></tr>
+<tr><td><strong>Windows 音声認識</strong></td><td>2023-12</td><td><strong>音声アクセス</strong>で置き換え。音声アクセスは英語 5 ロケールのみ対応 S-08</td></tr>
+<tr><td><strong>システム イメージ バックアップ（SIB）</strong></td><td>1709</td><td>「バックアップと復元（Windows 7）」レガシ コントロール パネル。<strong>フルディスク バックアップはサードパーティー製品を探すよう案内されている</strong> S-08</td></tr>
+<tr><td><strong>3D Viewer</strong></td><td>2026-02</td><td><strong>2026-07-01</strong> に Microsoft Store から削除 S-08</td></tr>
+<tr><td><strong>レガシ Web View／UWP HTML アプリ／レガシ PWA／EdgeHTML DevTools</strong></td><td>2025-09</td><td>EdgeHTML ベースのコンポーネント群。<strong>具体的な提供終了日は未確定</strong>だが、将来のバージョンから削除される。WebView2／Chromium ベース PWA への移行が強く推奨される S-08</td></tr>
+<tr><td><strong>デバイス メタデータ</strong></td><td>2025-05</td><td>Driver Package Container Metadata で代替 S-08</td></tr>
+<tr><td><strong>Wi-Fi の WEP／TKIP</strong></td><td>1903</td><td>将来のリリースで接続自体が許可されなくなる。WPA2／WPA3 の AES への更新が必要 S-08</td></tr>
+<tr><td><strong><code>wusa.exe /uninstall /kb: /quiet</code></strong></td><td>1507</td><td>静かに更新をアンインストールする用法が非推奨。<code>/quiet</code> 付きのアンインストールは Setup イベント ログにイベント ID 8 で失敗する S-08</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>25.4 非推奨情報の追跡方法</h3>
+<p>Microsoft は非推奨機能ページの更新を RSS で追跡できるようにしている。ロケール変数を <code>&amp;locale=ja-jp</code> に変更することも可能である。S-08</p>
+
+<h2 id="c26"><span class="num">26.</span>制約事項・落とし穴・未確認事項</h2>
+
+<h3>26.1 設計時に踏みやすい落とし穴</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:44px">#</th><th style="width:240px">落とし穴</th><th>正しい理解</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>「Enterprise 固有機能は 7 つある」</td><td>Microsoft が列挙する 7 機能のうち Pro で使えないのは 3 つのみ。うち 2 つ（MDAG、DirectAccess）は削除済み／非推奨。<strong>実質的な Enterprise 固有の OS 機能は Credential Guard・PDE・Windows Experience customization</strong></td></tr>
+<tr><td class="num">2</td><td>「AppLocker は Enterprise 限定」</td><td>KB5024351 以降、<strong>Windows 10 2004 以降と全 Windows 11 でエディション制限なし</strong></td></tr>
+<tr><td class="num">3</td><td>「LTSC は 10 年サポート」</td><td>Windows 11 <strong>Enterprise</strong> LTSC 2024 は <strong>5 年（2029-10-09）で終了</strong>。10 年は IoT Enterprise LTSC 2024 のみ</td></tr>
+<tr><td class="num">4</td><td>「Education は Enterprise と同等」</td><td>ライフサイクルは同じ 36 か月だが、<strong>物理メモリ上限は 2 TB</strong>（Enterprise は 6 TB）</td></tr>
+<tr><td class="num">5</td><td>「26H1 は新しいから移行先になる」</td><td>26H1 は<strong>新規ハードウェア専用で Windows Update 提供なし</strong>。さらに <strong>2026 年下半期の次期年次更新へ更新できない</strong></td></tr>
+<tr><td class="num">6</td><td>「レジストリ値を削除すれば Credential Guard は無効になる」</td><td><strong>削除では無効化されない場合がある。値 0 を設定する必要がある</strong></td></tr>
+<tr><td class="num">7</td><td>「Hotpatch は設定すれば全デバイスで効く」</td><td><strong>VBS 必須。</strong>未有効のデバイスは自動的に LCU（再起動あり）にフォールバック。Arm64 は CHPE 無効化が追加で必要</td></tr>
+<tr><td class="num">8</td><td>「ベースライン月にバージョンを上げれば Hotpatch は継続する」</td><td>正しい。ただし <strong>Hotpatch 月にバージョンを上げると標準更新に切り替わり、次のベースラインまで再起動が必要になる</strong></td></tr>
+<tr><td class="num">9</td><td>「25H2 の eKB は機能を変えない」</td><td><strong>一時的な企業向け機能制御が解除され、Click to Do・設定のエージェント・改善された検索・AI アクションが有効化される</strong></td></tr>
+<tr><td class="num">10</td><td>「Click to Do を無効化すれば Recall 内でも無効」</td><td><strong>Click to Do のポリシーは Recall 内の Click to Do に影響しない</strong></td></tr>
+<tr><td class="num">11</td><td>「Recall は管理者が有効にすれば使われる」</td><td>管理者は「使える状態にする」ことしかできず、<strong>スナップショット保存はユーザーの明示的オプトインが必須</strong>。逆に管理者が代理で有効化することもできない</td></tr>
+<tr><td class="num">12</td><td>「デバイス暗号化の対象機は限られる」</td><td><strong>24H2 で DMA・HSTI／モダン スタンバイ要件が撤廃され、対象が大幅に拡大した</strong></td></tr>
+<tr><td class="num">13</td><td>「Administrator protection は単に UAC の強化」</td><td><strong>Hyper-V・WSL を使うデバイスでは有効化しないこと</strong>が明記されている。昇格セッションの SSO・ネットワーク ドライブ・アプリ設定が分離される</td></tr>
+<tr><td class="num">14</td><td>「ESU は必要になってから買えばよい」</td><td><strong>ESU は累積。</strong>年 2 から買う場合、年 1 の費用も支払う必要がある</td></tr>
+<tr><td class="num">15</td><td>「WSUS でも一般提供日から機能更新が使える」</td><td>25H2 の場合、一般提供は 2025-09-30 だが <strong>WSUS／ConfigMgr 経由は 2025-10-14 から</strong></td></tr>
+<tr><td class="num">16</td><td>「BuildLab でバージョンを判定できる」</td><td>eKB 方式のため、<strong>26H2 でも BuildLab は 26100 系のまま</strong>。<code>CurrentBuild</code> と <code>DisplayVersion</code> を使う</td></tr>
+<tr><td class="num">17</td><td>「Microsoft 365 F3 の Enterprise E3 は通常の E3 と同じ」</td><td><strong>MDOP・Windows LTSC Enterprise・Windows Autopatch を含まない</strong></td></tr>
+<tr><td class="num">18</td><td>「Windows Update クライアント ポリシーでの展開は事務的な作業」</td><td>Windows 11 には新しいライセンス条項があり、<strong>この方法で展開すると組織のユーザーに代わって同意したことになる</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>26.2 未確認事項</h3>
+<p>本書の調査では、次の事項について Microsoft 公式文書上の原文を確認できなかった。第II編では <span class="tag dt">未確認</span> として扱う。</p>
+<ol>
+<li><strong>26H2 の IT 管理者向け公式仕様</strong>：whats-new ページが調査基準日時点で Microsoft Learn に存在しない。ビルド番号（26300）、Release Preview 到達日（2026-08-27）は第三者報道による。一般提供日、削除機能、新ポリシーは未確認</li>
+<li><strong>Copilot+ PC の統合的な公式要件表</strong>：40 TOPS は 25H2 の what's new に、16 GB／256 GB／8 論理プロセッサは Recall の要件として記載があるが、「Copilot+ PC の定義」としてこれらを一覧した Learn 上の表は確認できていない</li>
+<li><strong><code>AllowRebootlessUpdates</code> ポリシーの値域と既定値</strong>：Hotpatch の実体となるポリシーだが、Update Policy CSP の取得結果が要約形式となり原文を確認できなかった</li>
+<li><strong><code>EngagedRestartDeadline</code> 系ポリシーの値域</strong>：同上</li>
+<li><strong><code>TypeOfAdminApprovalMode</code> の数値定義</strong>：Administrator protection の公式ページには CSP／GPO の選択肢のみが記載され、レジストリ値の数値定義（1＝従来／2＝Administrator protection）は明示されていない。本書の記載は実機値と第三者情報からの整理であり <span class="tag est">推測</span> を含む</li>
+<li><strong>本機の <code>ConsentPromptBehaviorAdmin=2</code> の理由</strong>：公式既定値 5 と異なる。26H2 での既定値変更か、他要因かを特定できていない</li>
+<li><strong>Windows 11 の同時実行スレッド数・論理プロセッサ数の上限</strong>：Windows Server については「Comparison of locks and limits in Windows Server」が案内されているが、Windows 11 クライアントの論理プロセッサ上限を明示した Learn ページは確認できていない</li>
+<li><strong>Windows 11 Enterprise multi-session の固有制限</strong>：ライフサイクル ページでエディションとして列挙されるのみで、同時セッション数などの制限は Azure Virtual Desktop 側の文書に分散しており、本調査では確認していない</li>
+<li><strong>Enterprise LTSC 2024 に含まれない機能の完全な一覧</strong>：LTSC は Microsoft Store、Edge、Cortana などを含まないとされるが、24H2 ベースの LTSC 2024 における正確な除外一覧は本調査では確認していない</li>
+<li><strong>Smart App Control のエディション要件と既定状態</strong>：本調査では原文を確認していない</li>
+</ol>
+
+<h3>26.3 値の再確認が必要になるタイミング</h3>
+<ul>
+<li><strong>26H2 の一般提供時</strong>：バージョン表、ライフサイクル表、非推奨／削除機能表、一時的な企業向け機能制御の対象機能</li>
+<li><strong>毎年 1 月・4 月・7 月・10 月</strong>：Hotpatch のベースライン月。カレンダーと対象 OS の追加</li>
+<li><strong>2026-10-13 / 2026-11-10</strong>：24H2 Home/Pro、23H2 Enterprise のサポート終了。リリース情報ページの現行バージョン表が変わる</li>
+<li><strong>毎月第 2 火曜日</strong>：最新ビルド／リビジョンの値</li>
+<li><strong>非推奨機能ページの RSS 更新時</strong>：第25章の表</li>
+</ul>
+
+<footer>
+<p>Windows 11 Enterprise 技術仕様書（W11E-SPEC-2026-01 v1.0）／作成日 2026-09-19。<br>
+すべての記述は別冊A 出典一覧表に記載した Microsoft 公式文書（参照日 2026-09-19）に基づく。実機確認は Windows 11 Pro 26H2（10.0.26300.9457）1 台による。<br>
+数値・日付は変更されうるため、実装前には別冊Aの URL で最新の記載を確認すること。</p>
+</footer>
+
+</div>
+</body>
+</html>

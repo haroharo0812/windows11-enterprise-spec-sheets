@@ -1,0 +1,4660 @@
+{
+ "meta": {
+  "kicker": "APPENDIX B / REGISTRY SOURCE LIST",
+  "title": "Windows レジストリ出典一覧表",
+  "title_lines": [
+   "<h1>Windows レジストリ",
+   "出典一覧表</h1>"
+  ],
+  "rows": [
+   {
+    "k": "文書番号",
+    "runs": [
+     {
+      "t": "REG-SRC-2026-01（v1.0）"
+     }
+    ]
+   },
+   {
+    "k": "作成日・参照日",
+    "runs": [
+     {
+      "t": "2026-09-19（すべての出典の参照日）"
+     }
+    ]
+   },
+   {
+    "k": "収録件数",
+    "runs": [
+     {
+      "t": "21 件（Microsoft Learn 19 件／検索結果要約 2 件）"
+     }
+    ]
+   },
+   {
+    "k": "用途",
+    "runs": [
+     {
+      "t": "第III編・第IV編の各記述の一次情報への追跡、"
+     },
+     {
+      "b": true,
+      "t": "および「公式に文書化されていない領域」の明示"
+     }
+    ]
+   }
+  ]
+ },
+ "blocks": [
+  {
+   "type": "callout",
+   "kind": "warn",
+   "blocks": [
+    {
+     "type": "p",
+     "runs": [
+      {
+       "b": true,
+       "t": "本別冊の主目的は、出典の列挙だけではない。"
+      },
+      {
+       "t": "レジストリは仕様の全量が公開されていないため、"
+      },
+      {
+       "b": true,
+       "t": "「どこまでが公式に文書化されており、どこからが推測なのか」の境界を明示すること"
+      },
+      {
+       "t": "が本別冊のもう 1 つの役割である。第 4 章に公式に文書化されていない領域を、第 5 章に本書の推測箇所の一覧と検証方法を収録した。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "num": "",
+   "text": "1. 出典の採用方針",
+   "id": ""
+  },
+  {
+   "type": "list",
+   "ordered": true,
+   "items": [
+    [
+     {
+      "b": true,
+      "t": "一次情報を優先"
+     },
+     {
+      "t": "：Microsoft Learn の記載を原則として採用した。例外は R-15（RegBack）と R-21（シンボリックリンク）の 2 件で、いずれも検索結果の要約のみを得ており、表の「取得方法」列に明記した。"
+     },
+     {
+      "b": true,
+      "t": "これらに依拠する記述は第III編・第IV編で "
+     },
+     {
+      "t": "【未確認】",
+      "badge": "dt"
+     },
+     {
+      "b": true,
+      "t": " または "
+     },
+     {
+      "t": "【推測】",
+      "badge": "est"
+     },
+     {
+      "b": true,
+      "t": " として扱っている。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "文書の古さを明示"
+     },
+     {
+      "t": "：レジストリの基盤仕様を扱う Win32 リファレンスの多くは "
+     },
+     {
+      "code": true,
+      "t": "ms.date"
+     },
+     {
+      "t": " が "
+     },
+     {
+      "b": true,
+      "t": "2018-05-31"
+     },
+     {
+      "t": " である。"
+     },
+     {
+      "code": true,
+      "t": "updated_at"
+     },
+     {
+      "t": " は 2025 年だが、これはプラットフォームの一括更新による可能性があり、"
+     },
+     {
+      "b": true,
+      "t": "内容の実質的な見直しが行われたことを意味しない"
+     },
+     {
+      "t": "。表に両方の日付を記載した。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "公式文書間の不整合を隠さない"
+     },
+     {
+      "t": "：調査の過程で 5 件の不整合を確認した（第III編 26.3）。本別冊の第 3 章に、どの出典どうしが食い違っているかを整理した。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "404 となった URL を記録する"
+     },
+     {
+      "t": "："
+     },
+     {
+      "code": true,
+      "t": "/windows/win32/sysinfo/run-and-runonce-registry-keys"
+     },
+     {
+      "t": " は HTTP 404 を返し、代替の正規 URL を特定できなかった。"
+     },
+     {
+      "b": true,
+      "t": "推測で補わず、未確認として記録した"
+     },
+     {
+      "t": "（第 4 章）。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "実機実測は出典ではない"
+     },
+     {
+      "t": "：本書の "
+     },
+     {
+      "t": "【実機】",
+      "badge": "meas"
+     },
+     {
+      "t": " 表記は Windows 11 Pro 26H2（10.0.26300.9457、Insider Release Preview）1 台での非昇格の観測であり、"
+     },
+     {
+      "b": true,
+      "t": "出典 ID を付けず「—」と表記している"
+     },
+     {
+      "t": "。観測環境の特殊性（Insider ビルド、セキュア ブート無効、"
+     },
+     {
+      "code": true,
+      "t": "FLIGHTSIGNING"
+     },
+     {
+      "t": "）に留意すること。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "採用しなかった情報"
+     },
+     {
+      "t": "：ハイブ ファイル（regf）のバイナリ形式に関する第三者の解析、レジストリ関連のセキュリティ研究記事、レジストリ「最適化」ツールの主張、コミュニティで流布する「高速化」設定。これらはいずれも値の根拠として採用していない。"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "h2",
+   "num": "",
+   "text": "2. 出典一覧",
+   "id": ""
+  },
+  {
+   "type": "h3",
+   "num": "",
+   "text": "2.1 基盤仕様（Win32 SysInfo）",
+   "id": ""
+  },
+  {
+   "type": "table",
+   "cols": [
+    56,
+    230,
+    110,
+    100,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "ID"
+       }
+      ],
+      "w": 56,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "原題"
+       }
+      ],
+      "w": 230,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "文書更新日"
+       }
+      ],
+      "w": 110,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "取得方法"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "URL／主な参照箇所"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-01"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Registry Hives"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2018-05-31"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-03-11）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives",
+         "t": "learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "ハイブの定義、ユーザー プロファイル ハイブ、"
+        },
+        {
+         "b": true,
+         "t": "standard／latest 形式と standard のままのハイブ 4 つ"
+        },
+        {
+         "t": "、支援ファイルの場所（"
+        },
+        {
+         "code": true,
+         "t": "%SystemRoot%\\System32\\Config"
+        },
+        {
+         "t": "）、拡張子（なし／"
+        },
+        {
+         "code": true,
+         "t": ".alt"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": ".log"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": ".sav"
+        },
+        {
+         "t": "）の意味、"
+        },
+        {
+         "b": true,
+         "t": "標準ハイブと支援ファイルの対応表"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-02"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Predefined Keys"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2018-05-31"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-03-11）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/predefined-keys",
+         "t": "learn.microsoft.com/en-us/windows/win32/sysinfo/predefined-keys"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "定義済みキー 9 種の説明、"
+        },
+        {
+         "b": true,
+         "t": "HKCU のマッピングがプロセス単位・初回参照時に確定し以後変わらないこと"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "code": true,
+         "t": "HKEY_USERS\\.Default"
+        },
+        {
+         "t": " へのフォールバック、"
+        },
+        {
+         "code": true,
+         "t": "RegOpenCurrentUser"
+        },
+        {
+         "t": " の使用、"
+        },
+        {
+         "b": true,
+         "t": "HKCU\\Software\\Classes を除く全エントリがローミング対象であること"
+        },
+        {
+         "t": "、HKCC が CurrentControlSet のエイリアスであること、"
+        },
+        {
+         "code": true,
+         "t": "RegOverridePredefKey"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "RegDisablePredefinedCacheEx"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "定義済みハンドルはスレッド セーフでないこと"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-03"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Registry value types"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2023-02-08"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-03-11）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-value-types",
+         "t": "learn.microsoft.com/en-us/windows/win32/sysinfo/registry-value-types"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "winnt.h で定義される 11 種の値の型、"
+        },
+        {
+         "code": true,
+         "t": "REG_LINK"
+        },
+        {
+         "t": " と "
+        },
+        {
+         "code": true,
+         "t": "REG_OPTION_CREATE_LINK"
+        },
+        {
+         "t": " の関係、"
+        },
+        {
+         "b": true,
+         "t": "文字列値の終端 null に関する注意（読み取り時の確認、"
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "strlen+1"
+        },
+        {
+         "b": true,
+         "t": "、"
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "REG_MULTI_SZ"
+        },
+        {
+         "b": true,
+         "t": " の 2 重終端、長さ 0 の文字列を含められないこと）"
+        },
+        {
+         "t": "、エンディアンの説明"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-04"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Registry element size limits"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2022-07-22"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-03-11）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-element-size-limits",
+         "t": "learn.microsoft.com/en-us/windows/win32/sysinfo/registry-element-size-limits"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "キー名 255 文字（絶対パス全体を含む）、値の名前 16,383 文字、値のサイズ（latest＝利用可能メモリ／standard＝1 MB）、ツリー 512 階層・1 回の API 呼び出しで 32 階層"
+        },
+        {
+         "t": "、2,048 バイト超の値をファイル化すべきこと、バックスラッシュのエスケープ"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-05"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Registry Storage Space"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2018-05-31"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-04-15）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-storage-space",
+         "t": "learn.microsoft.com/en-us/windows/win32/sysinfo/registry-storage-space"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "1〜2 KB 超はファイル化すべきこと、"
+        },
+        {
+         "b": true,
+         "t": "実行可能バイナリ コードをレジストリに格納してはならないこと"
+        },
+        {
+         "t": "、値エントリとキーの領域効率、"
+        },
+        {
+         "b": true,
+         "t": "レジストリ ファイルのビューはページ プールにマップされること"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "ハイブ最大 2 GB／System ハイブは x64 で物理メモリの 50%・最大 1.5 GB"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "code": true,
+         "t": "RegistrySizeLimit"
+        },
+        {
+         "t": "（Windows 2000 の見出しの下）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-06"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Registry Key Security and Access Rights"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2018-05-31"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-03-11）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights",
+         "t": "learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "既定のセキュリティ記述子の ACL は直接の親キーから継承されること"
+        },
+        {
+         "t": "、有効な標準アクセス権 4 種と "
+        },
+        {
+         "b": true,
+         "t": "SYNCHRONIZE 非サポート"
+        },
+        {
+         "t": "、固有アクセス権 12 種と数値、"
+        },
+        {
+         "code": true,
+         "t": "SE_TAKE_OWNERSHIP_NAME"
+        },
+        {
+         "t": " による対処、"
+        },
+        {
+         "code": true,
+         "t": "ACCESS_SYSTEM_SECURITY"
+        },
+        {
+         "t": "、regedit の［編集］→［アクセス許可］"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-07"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Registry Virtualization"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2018-05-31"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-04-15）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-virtualization",
+         "t": "learn.microsoft.com/en-us/windows/win32/sysinfo/registry-virtualization"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "「暫定的な互換性技術であり将来の Windows から削除する意向」"
+        },
+        {
+         "t": "、仮想ストアの場所、Open／Write／Read 仮想化の 3 形態と"
+        },
+        {
+         "b": true,
+         "t": "仮想値の優先"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "有効・無効となる条件の全列挙"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "IPC に使った場合の具体的な失敗例"
+        },
+        {
+         "t": "、3 つの制御フラグと "
+        },
+        {
+         "code": true,
+         "t": "reg flags"
+        },
+        {
+         "t": " の実行例、"
+        },
+        {
+         "b": true,
+         "t": "仮想化監査イベント"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-10"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Registry files"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2018-05-31"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-04-15）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-files",
+         "t": "learn.microsoft.com/en-us/windows/win32/sysinfo/registry-files"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "standard／latest 形式、"
+        },
+        {
+         "code": true,
+         "t": "RegSaveKey"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "RegSaveKeyEx"
+        },
+        {
+         "t": " と "
+        },
+        {
+         "code": true,
+         "t": "REG_STANDARD_FORMAT"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "REG_LATEST_FORMAT"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "ファイルの作成場所（ローカル＝プロセスの現在のディレクトリ／リモート＝"
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "%systemroot%\\system32"
+        },
+        {
+         "b": true,
+         "t": "）とアーカイブ属性"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "code": true,
+         "t": "RegLoadKey"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "RegReplaceKey"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "RegRestoreKey"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "RegConnectRegistry"
+        },
+        {
+         "t": " の動作の違い"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "num": "",
+   "text": "2.2 WOW64（Win32 WinProg64）",
+   "id": ""
+  },
+  {
+   "type": "table",
+   "cols": [
+    56,
+    230,
+    110,
+    100,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "ID"
+       }
+      ],
+      "w": 56,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "原題"
+       }
+      ],
+      "w": 230,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "文書更新日"
+       }
+      ],
+      "w": 110,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "取得方法"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "URL／主な参照箇所"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-08"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Registry Redirector"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2018-05-31"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-04-15）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/winprog64/registry-redirector",
+         "t": "learn.microsoft.com/en-us/windows/win32/winprog64/registry-redirector"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "リダイレクターの役割、"
+        },
+        {
+         "b": true,
+         "t": "Windows 10 on ARM の 32 ビット ARM 用論理ビュー"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "code": true,
+         "t": "Wow6432Node"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "WowAA32Node"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "物理位置はシステム予約であり直接アクセスすべきでないこと"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "レジストリ リフレクションが Windows 7／Server 2008 R2 以降で削除されたこと"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "code": true,
+         "t": "%ProgramFiles%"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "%commonprogramfiles%"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "system32"
+        },
+        {
+         "t": " の自動置換と 4 つの適用条件"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-09"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Registry Keys Affected by WOW64"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2021-01-23"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 "
+        },
+        {
+         "b": true,
+         "t": "2025-10-23"
+        },
+        {
+         "t": "）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/winprog64/shared-registry-keys",
+         "t": "learn.microsoft.com/en-us/windows/win32/winprog64/shared-registry-keys"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "リダイレクト／共有／リフレクトの全対応表"
+        },
+        {
+         "t": "（HKLM・HKCU の約 45 キー）、"
+        },
+        {
+         "b": true,
+         "t": "「サブキーは親の動作を継承する。親が表にないキーは共有」の原則"
+        },
+        {
+         "t": "、WOW64 シンボリックリンク 4 種、"
+        },
+        {
+         "b": true,
+         "t": "HKCU が "
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "HKU\\[SID]"
+        },
+        {
+         "b": true,
+         "t": " へのリンク、"
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "HKU\\[SID]\\SOFTWARE\\Classes"
+        },
+        {
+         "b": true,
+         "t": " が "
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "HKU\\[SID]_Classes"
+        },
+        {
+         "b": true,
+         "t": " へのリンクであること"
+        },
+        {
+         "t": "、HKCR のマージ ビューとリダイレクトの関係。"
+        },
+        {
+         "b": true,
+         "t": "本別冊の出典で最も更新が新しい（2025-10-23）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "num": "",
+   "text": "2.3 トラブルシューティング文書・コマンド リファレンス",
+   "id": ""
+  },
+  {
+   "type": "table",
+   "cols": [
+    56,
+    230,
+    110,
+    100,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "ID"
+       }
+      ],
+      "w": 56,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "原題"
+       }
+      ],
+      "w": 230,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "文書更新日"
+       }
+      ],
+      "w": 110,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "取得方法"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "URL／主な参照箇所"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-11"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Windows registry for advanced users"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（KB 256986）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "2026-02-12"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-02-19）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users",
+         "t": "learn.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "レジストリの定義（Microsoft Computer Dictionary 第 5 版）、ハイブと支援ファイルの表、"
+        },
+        {
+         "b": true,
+         "t": "定義済みキー 5 種の説明と HKCR のマージ／書き込み先の規則"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "データ型 11 種の説明（REG_RESOURCE_LIST ほか 3 種を含む）"
+        },
+        {
+         "t": "、値の名前・値の最大サイズ、"
+        },
+        {
+         "b": true,
+         "t": "「1 キーの全値の合計に 64K 制限」"
+        },
+        {
+         "t": "、バックアップと復元の手順、"
+        },
+        {
+         "code": true,
+         "t": "%SystemRoot%\\Repair"
+        },
+        {
+         "t": "、編集手段 8 種、"
+        },
+        {
+         "b": true,
+         "t": "レジストリ エディターでできる 5 操作"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "リモート接続では HKU と HKLM の 2 つのみ表示されること"
+        },
+        {
+         "t": "、レジストリ編集の警告文。"
+        },
+        {
+         "b": true,
+         "t": "本別冊の出典で最も新しい実質更新（2026-02）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-12"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "reg commands"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2017-10-16"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-02-16）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg",
+         "t": "learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "サブコマンド 11 種（add／compare／copy／delete／export／import／load／query／restore／save／unload）"
+        },
+        {
+         "t": "とそれぞれの説明、"
+        },
+        {
+         "b": true,
+         "t": "リモート操作ではパラメーターが制限される旨"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "「レジストリ エディターは標準の保護機構を迂回する」という警告文"
+        },
+        {
+         "t": "。"
+        },
+        {
+         "b": true,
+         "t": "この一覧に "
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "flags"
+        },
+        {
+         "b": true,
+         "t": " は含まれていない"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-13"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "HKLM\\SYSTEM\\CurrentControlSet\\Services Registry Tree"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2024-09-18"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-07-18）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-services-registry-tree",
+         "t": "learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-services-registry-tree"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "Services ツリーの役割と "
+        },
+        {
+         "code": true,
+         "t": "DriverEntry"
+        },
+        {
+         "t": " の "
+        },
+        {
+         "code": true,
+         "t": "RegistryPath"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "Start"
+        },
+        {
+         "b": true,
+         "t": " 5 値・"
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "Type"
+        },
+        {
+         "b": true,
+         "t": " 4 値・"
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "ErrorControl"
+        },
+        {
+         "b": true,
+         "t": " 4 値の完全な定義"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "code": true,
+         "t": "ImagePath"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "DisplayName"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "Description"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "code": true,
+         "t": "Parameters"
+        },
+        {
+         "t": " と "
+        },
+        {
+         "code": true,
+         "t": "Performance"
+        },
+        {
+         "t": " サブキー、"
+        },
+        {
+         "code": true,
+         "t": "IoOpenDriverRegistryKey"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "WdfDriverOpenParametersRegistryKey"
+        },
+        {
+         "t": "。"
+        },
+        {
+         "b": true,
+         "t": "ページに "
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "ai-usage: ai-assisted"
+        },
+        {
+         "b": true,
+         "t": " のメタデータが付されている"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-14"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Memory Management Registry Keys"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2018-05-31"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-03-12）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/memory/memory-management-registry-keys",
+         "t": "learn.microsoft.com/en-us/windows/win32/memory/memory-management-registry-keys"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "5 キー（"
+        },
+        {
+         "code": true,
+         "t": "NonPagedPoolLimit"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "PagedPoolLimit"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "SessionSpaceLimit"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "SystemCacheLimit"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "SystemPtesLimit"
+        },
+        {
+         "t": "）の説明、"
+        },
+        {
+         "b": true,
+         "t": "REG_DWORD・値域 0〜2,048 MB・既定 0（制限なし）"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "PAE 有効 2 MB／無効 4 MB の丸め境界"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "「64 ビット システムでは効果がない」"
+        },
+        {
+         "t": "、明示的に作成する必要があること"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-15"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "The system registry is no longer backed up to the RegBack folder starting in Windows 10 version 1803"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "未確認"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "検索結果の要約のみ"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "（本文未取得）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/system-registry-no-backed-up-regback-folder",
+         "t": "learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/system-registry-no-backed-up-regback-folder"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "1803 以降 RegBack への自動バックアップが停止したこと（理由は Windows のサイズ削減）、"
+        },
+        {
+         "code": true,
+         "t": "EnablePeriodicBackup"
+        },
+        {
+         "t": " のパス・名前・型・値、バックアップ対象 5 ハイブ、"
+        },
+        {
+         "code": true,
+         "t": "RegIdleBackup"
+        },
+        {
+         "t": " タスク、システムの復元の推奨。"
+        },
+        {
+         "b": true,
+         "t": "原文を取得していないため、第III編 25.2 と第IV編 BAK 区分では全項目を "
+        },
+        {
+         "t": "【未確認】",
+         "badge": "dt"
+        },
+        {
+         "b": true,
+         "t": " として扱う"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "num": "",
+   "text": "2.4 機能別文書（レジストリ値が公式に文書化されているもの）",
+   "id": ""
+  },
+  {
+   "type": "table",
+   "cols": [
+    56,
+    230,
+    110,
+    100,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "ID"
+       }
+      ],
+      "w": 56,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "原題"
+       }
+      ],
+      "w": 230,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "文書更新日"
+       }
+      ],
+      "w": 110,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "取得方法"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "URL／主な参照箇所"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-16"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Configure Credential Guard"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-03-29"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-03-31）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure",
+         "t": "learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure"
+        },
+        {
+         "brk": true
+        },
+        {
+         "code": true,
+         "t": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\DeviceGuard"
+        },
+        {
+         "t": " の "
+        },
+        {
+         "code": true,
+         "t": "EnableVirtualizationBasedSecurity"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "RequirePlatformSecurityFeatures"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "code": true,
+         "t": "…\\Control\\Lsa"
+        },
+        {
+         "t": " と "
+        },
+        {
+         "code": true,
+         "t": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceGuard"
+        },
+        {
+         "t": " の "
+        },
+        {
+         "code": true,
+         "t": "LsaCfgFlags"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "「値を削除しても無効にならない場合があり、0 を設定する必要がある」"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-17"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "User Account Control settings and configuration"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-05-14"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-05-15）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/settings-and-configuration",
+         "t": "learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/settings-and-configuration"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System"
+        },
+        {
+         "b": true,
+         "t": " 配下の UAC レジストリ値 11 種の名前・値・既定値の完全な表"
+        },
+        {
+         "t": "、GPO 名と既定値、CSP 名、"
+        },
+        {
+         "b": true,
+         "t": "UIAccess の「安全な場所」3 か所"
+        },
+        {
+         "t": "、署名検証が設定によらず常に適用される旨。"
+        },
+        {
+         "b": true,
+         "t": "本書で最も詳細にレジストリ値が文書化されている機能別ページ"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-18"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "BitLocker Overview"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-08-24"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-08-24）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/",
+         "t": "learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/"
+        },
+        {
+         "brk": true
+        },
+        {
+         "code": true,
+         "t": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\BitLocker"
+        },
+        {
+         "t": " の "
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "PreventDeviceEncryption"
+        },
+        {
+         "b": true,
+         "t": "（REG_DWORD、0x1＝自動デバイス暗号化を抑止）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-19"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Use Hotpatch With Windows Quality Updates - Microsoft Intune"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-01-13"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-04-29）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-hotpatch",
+         "t": "learn.microsoft.com/en-us/intune/device-updates/windows/configure-hotpatch"
+        },
+        {
+         "brk": true
+        },
+        {
+         "code": true,
+         "t": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management"
+        },
+        {
+         "t": " の "
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "HotPatchRestrictions"
+        },
+        {
+         "b": true,
+         "t": "（Arm64 で 1＝CHPE を無効化）"
+        },
+        {
+         "t": "、設定が更新をまたいで保持されること、再起動が必要なこと"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-20"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Manage Recall for Windows clients"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2025-12-10"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-12-10）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/client-management/manage-recall",
+         "t": "learn.microsoft.com/en-us/windows/client-management/manage-recall"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "DLP プロバイダー指定の文字列に含まれるレジストリ参照："
+        },
+        {
+         "code": true,
+         "t": "key:HKEY_LOCAL_MACHINE\\software\\microsoft\\windows defender; value:InstallLocation; binary:endpointdlp.dll; minversion:4.18.25080.5"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "R-21"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "レジストリ シンボリックリンクに関する第三者情報"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "—"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "検索結果のみ"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "（本文未取得）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "検索エンジン経由で複数の技術記事・セキュリティ研究を確認。"
+        },
+        {
+         "code": true,
+         "t": "SymbolicLinkValue"
+        },
+        {
+         "t": " という値の名前、"
+        },
+        {
+         "code": true,
+         "t": "\\Registry\\"
+        },
+        {
+         "t": " で始まる絶対パス、"
+        },
+        {
+         "b": true,
+         "t": "同一ハイブ内の制限（MS10-020 に由来するとされる）"
+        },
+        {
+         "t": "。"
+        },
+        {
+         "b": true,
+         "t": "Microsoft が統合的に解説した公式ページを特定できなかったため、第III編 12.2 と第IV編 LNK 区分では "
+        },
+        {
+         "t": "【推測】",
+         "badge": "est"
+        },
+        {
+         "b": true,
+         "t": " として扱う"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "num": "",
+   "text": "3. 公式文書間の不整合",
+   "id": ""
+  },
+  {
+   "type": "p",
+   "runs": [
+    {
+     "t": "調査の過程で、複数の Microsoft 公式文書のあいだに次の不整合を確認した。いずれも第III編の該当章に記載している。"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "cols": [
+    40,
+    200,
+    150,
+    150,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "#"
+       }
+      ],
+      "w": 40,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "論点"
+       }
+      ],
+      "w": 200,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "出典 A の記載"
+       }
+      ],
+      "w": 150,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "出典 B の記載"
+       }
+      ],
+      "w": 150,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "本書の扱い"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "1"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "t": "HKCC の支援ファイル"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "R-01"
+        },
+        {
+         "t": "：System, System.alt, System.log, System.sav"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "R-11"
+        },
+        {
+         "t": "：上記＋Ntuser.dat, Ntuser.dat.log"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "両方を併記し、"
+        },
+        {
+         "b": true,
+         "t": "差異があることを明示"
+        },
+        {
+         "t": "（第III編 4.2、第IV編 HIV-008）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "2"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "t": "1 キーの値の合計サイズ"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "R-11"
+        },
+        {
+         "t": "："
+        },
+        {
+         "b": true,
+         "t": "64K 制限がある"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "R-04"
+        },
+        {
+         "t": "：記載なし"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "R-11 を採用しつつ、"
+        },
+        {
+         "b": true,
+         "t": "R-04 に記載がないことを明示"
+        },
+        {
+         "t": "（第III編 7.2、第IV編 LIM-008）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "3"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "reg flags"
+        },
+        {
+         "t": " の扱い"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "R-07"
+        },
+        {
+         "t": "：実行例を掲載"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "R-12"
+        },
+        {
+         "t": "：サブコマンド一覧に含まれない"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "R-07 を採用しつつ、"
+        },
+        {
+         "b": true,
+         "t": "R-12 に含まれないことを明示"
+        },
+        {
+         "t": "（第III編 24.2、第IV編 TOL-013／VIR-014）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "4"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "t": "WMIC の案内"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "R-11"
+        },
+        {
+         "t": "：レジストリ編集手段として案内"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "別冊A S-08／S-24"
+        },
+        {
+         "t": "：WMIC は 2026-08 に削除済み"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "公式文書が現行の製品状態に追随していない例"
+        },
+        {
+         "t": "として明示（第III編 24.1、第IV編 TOL-018）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "5"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "t": "基盤文書の更新状況"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "R-01／R-02／R-06／R-07／R-08／R-10 の "
+        },
+        {
+         "code": true,
+         "t": "ms.date"
+        },
+        {
+         "t": " は "
+        },
+        {
+         "b": true,
+         "t": "2018-05-31"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "updated_at"
+        },
+        {
+         "t": " は 2025 年"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "両方を表に記載。"
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "updated_at"
+        },
+        {
+         "b": true,
+         "t": " の更新が内容の実質的な見直しを意味するとは限らないことを明示"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "num": "",
+   "text": "4. 公式に文書化されていない領域",
+   "id": ""
+  },
+  {
+   "type": "p",
+   "runs": [
+    {
+     "t": "本調査で「Microsoft の公式文書に体系的な説明が見つからなかった」領域を列挙する。"
+    },
+    {
+     "b": true,
+     "t": "これらは本書で "
+    },
+    {
+     "t": "【推測】",
+     "badge": "est"
+    },
+    {
+     "b": true,
+     "t": " または "
+    },
+    {
+     "t": "【未確認】",
+     "badge": "dt"
+    },
+    {
+     "b": true,
+     "t": " として扱っている。"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "cols": [
+    40,
+    270,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "#"
+       }
+      ],
+      "w": 40,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "領域"
+       }
+      ],
+      "w": 270,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "状況と影響"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "1"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "Run／RunOnce キーの仕様"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "/windows/win32/sysinfo/run-and-runonce-registry-keys"
+        },
+        {
+         "t": " が "
+        },
+        {
+         "b": true,
+         "t": "HTTP 404"
+        },
+        {
+         "t": "。代替の正規 URL を特定できなかった。実行順序、接頭辞（"
+        },
+        {
+         "code": true,
+         "t": "!"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "*"
+        },
+        {
+         "t": "）、RunOnce の自動削除、RunOnceEx、セーフ モードの扱いがすべて未確認。"
+        },
+        {
+         "b": true,
+         "t": "本書で最も検証優先度が高い"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "2"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "HKLM\\SYSTEM\\Select"
+        },
+        {
+         "t": " の 4 値"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "Current"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "Default"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "Failed"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "LastKnownGood"
+        },
+        {
+         "t": " の定義を記載した現行ページを特定できなかった"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "3"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "Winlogon の値"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "Shell"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "Userinit"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "AutoRestartShell"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "CachedLogonsCount"
+        },
+        {
+         "t": " ほか 11 値を一覧として説明した現行の公式リファレンスを特定できなかった。個別のセキュリティ ポリシー文書や KB に断片的に現れるのみ"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "4"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "CurrentControlSet\\Control"
+        },
+        {
+         "t": " 配下の大半のサブキー"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本機では 100 超のサブキーが存在するが、公式の体系的説明があるのは DeviceGuard・Lsa・BitLocker・Session Manager\\Memory Management など一部のみ"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "5"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "Control\\Session Manager"
+        },
+        {
+         "t": " 直下の 21 値"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "ProtectionMode"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "GlobalFlag"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "CriticalSectionTimeout"
+        },
+        {
+         "t": " ほか。現行の公式リファレンスを特定できなかった"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "6"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "Control"
+        },
+        {
+         "t": " 直下の値"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "SvcHostSplitThresholdInKB"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "DirtyShutdownCount"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "BootDriverFlags"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "EarlyStartServices"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "PreshutdownOrder"
+        },
+        {
+         "t": " ほか"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "7"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion"
+        },
+        {
+         "t": " 配下 173 サブキー"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "大半に体系的な公式説明がない"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "8"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "HKLM\\SYSTEM\\Setup"
+        },
+        {
+         "t": " の値"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "CloneTag"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "UPGOldOsPieces"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "LastMigrationScope"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "HypervisorLaunchTypeReflect"
+        },
+        {
+         "t": " ほか"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "9"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "レジストリ シンボリックリンクの仕様"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "SymbolicLinkValue"
+        },
+        {
+         "t": "、ターゲット パス形式、同一ハイブ制限、揮発性リンク。統合的な公式解説を特定できなかった（R-21）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "10"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": ".reg ファイルの形式仕様"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "ヘッダー（"
+        },
+        {
+         "code": true,
+         "t": "Windows Registry Editor Version 5.00"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "REGEDIT4"
+        },
+        {
+         "t": "）、"
+        },
+        {
+         "code": true,
+         "t": "hex(N)"
+        },
+        {
+         "t": " の型対応、キー・値の削除記法。本調査では公式ページを取得していない"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "11"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "ハイブ ファイル（regf）のバイナリ形式"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Microsoft の公開仕様を確認できなかった"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "12"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "t": "バイナリ値の内部構造"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "ProductPolicy"
+        },
+        {
+         "t": "（約 72 KB）、"
+        },
+        {
+         "code": true,
+         "t": "DigitalProductId"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "code": true,
+         "t": "DigitalProductId4"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "13"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "t": "仮想化監査イベントのイベント ID"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "R-07 はイベントが生成されることのみ述べ、ID を記載していない"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "14"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "reg.exe"
+        },
+        {
+         "t": " の "
+        },
+        {
+         "code": true,
+         "t": "/reg:32"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "/reg:64"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "R-12 の一覧ページに記載がない（各サブコマンドの個別ページは本調査で未取得）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "15"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "regedit.exe"
+        },
+        {
+         "t": " の内部設定キー"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "…\\Applets\\Regedit"
+        },
+        {
+         "t": " の "
+        },
+        {
+         "code": true,
+         "t": "LastKey"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "Favorites"
+        },
+        {
+         "t": " ほか"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "16"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "t": "レジストリ トランザクション（KTM）の現行仕様"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本調査では扱っていない"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "17"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "RegNotifyChangeKeyValue"
+        },
+        {
+         "t": " の詳細"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "KEY_NOTIFY"
+        },
+        {
+         "t": " の存在は確認したが、API の詳細は扱っていない"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "18"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "t": "Windows 11 26H2 におけるレジストリ仕様の変更点"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "26H2 の IT 管理者向け文書が未公開のため確認できない"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "num": "",
+   "text": "5. 推測箇所と検証方法",
+   "id": ""
+  },
+  {
+   "type": "p",
+   "runs": [
+    {
+     "t": "第III編 25.3 に 31 項目の一覧を収録した。優先度の高い 5 項目を再掲する。"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "cols": [
+    40,
+    250,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "優先"
+       }
+      ],
+      "w": 40,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "推測箇所"
+       }
+      ],
+      "w": 250,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "検証方法"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "1"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "Run／RunOnce の実行順序・接頭辞・自動削除"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "テスト機で "
+        },
+        {
+         "code": true,
+         "t": "RunOnce"
+        },
+        {
+         "t": " に値を作成し、再起動後に値が消えるかを確認する。"
+        },
+        {
+         "code": true,
+         "t": "!"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "*"
+        },
+        {
+         "t": " 接頭辞も同様に実測する"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "2"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "code": true,
+         "t": "EnablePeriodicBackup"
+        },
+        {
+         "b": true,
+         "t": " の仕様"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "R-15 の URL で原文を取得する。テスト機で値を設定して再起動し、"
+        },
+        {
+         "code": true,
+         "t": "RegBack"
+        },
+        {
+         "t": " にファイルが生成されるか、"
+        },
+        {
+         "code": true,
+         "t": "RegIdleBackup"
+        },
+        {
+         "t": " タスクが有効になるかを確認する"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "3"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "シンボリックリンクの同一ハイブ制限"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "code": true,
+         "t": "RegCreateKeyEx"
+        },
+        {
+         "t": " を "
+        },
+        {
+         "code": true,
+         "t": "REG_OPTION_CREATE_LINK"
+        },
+        {
+         "t": " 付きで呼び、HKCU から HKLM へのリンク作成を試みて失敗することを確認する"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "4"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "HKCU の値に 1 MB 制限がかかること"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "HKCU 配下に 1 MB を超える "
+        },
+        {
+         "code": true,
+         "t": "REG_BINARY"
+        },
+        {
+         "t": " 値の作成を試み、失敗することを確認する"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "5"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": true
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "code": true,
+         "t": "Select"
+        },
+        {
+         "b": true,
+         "t": " の 4 値の意味"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "テスト機で "
+        },
+        {
+         "code": true,
+         "t": "ControlSet002"
+        },
+        {
+         "t": " が生成される状況（ドライバー障害後の LastKnownGood 起動）を作り、値の変化を観測する"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "num": "",
+   "text": "6. 更新時の再確認手順",
+   "id": ""
+  },
+  {
+   "type": "list",
+   "ordered": true,
+   "items": [
+    [
+     {
+      "b": true,
+      "t": "年次機能更新の提供時"
+     },
+     {
+      "t": "：第III編 第18章（"
+     },
+     {
+      "code": true,
+      "t": "CurrentVersion"
+     },
+     {
+      "t": " の値）と第13章（"
+     },
+     {
+      "code": true,
+      "t": "Setup"
+     },
+     {
+      "t": " の値）を、更新後の実機で再取得する。特に "
+     },
+     {
+      "code": true,
+      "t": "DisplayVersion"
+     },
+     {
+      "t": "／"
+     },
+     {
+      "code": true,
+      "t": "CurrentBuild"
+     },
+     {
+      "t": "／"
+     },
+     {
+      "code": true,
+      "t": "UBR"
+     },
+     {
+      "t": "／"
+     },
+     {
+      "code": true,
+      "t": "LCUVer"
+     },
+     {
+      "t": "／"
+     },
+     {
+      "code": true,
+      "t": "UninstallSourceVersion"
+     },
+     {
+      "t": "。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "R-09（WOW64 の対応表）の更新時"
+     },
+     {
+      "t": "：本別冊の出典で最も更新が新しい（2025-10-23）。リダイレクト／共有の区分が変わると影響が大きいため、更新を監視する。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "R-11（KB 256986）の更新時"
+     },
+     {
+      "t": "：実質的な更新が行われている唯一の基盤文書（2026-02）。データ型・サイズ上限・編集手段の記載を確認する。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "レジストリ仮想化の廃止告知が出た場合"
+     },
+     {
+      "t": "：R-07 は「将来のバージョンから削除する意向」と明記している。第III編 第11章と第IV編 VIR 区分を全面的に見直す。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "Run／RunOnce の公式ページが再公開された場合"
+     },
+     {
+      "t": "：第III編 第22章と第IV編 RUN 区分の "
+     },
+     {
+      "t": "【推測】",
+      "badge": "est"
+     },
+     {
+      "t": " をすべて "
+     },
+     {
+      "t": "【公式】",
+      "badge": "fact"
+     },
+     {
+      "t": " に置き換えられるか確認する。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "26H2 の IT 管理者向け文書が公開された場合"
+     },
+     {
+      "t": "：レジストリ仕様の変更点を確認し、本書の実機観測と突き合わせる。"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "h2",
+   "num": "",
+   "text": "7. 扱わなかった領域",
+   "id": ""
+  },
+  {
+   "type": "list",
+   "ordered": false,
+   "items": [
+    [
+     {
+      "t": "ハイブ ファイル（regf）のバイナリ解析、フォレンジック用途のレジストリ解析手法"
+     }
+    ],
+    [
+     {
+      "t": "レジストリを対象とした攻撃手法（永続化、権限昇格）の具体的な実装"
+     }
+    ],
+    [
+     {
+      "t": "サードパーティー製アプリケーションが作成するキーの意味"
+     }
+    ],
+    [
+     {
+      "t": "レジストリ「最適化」「クリーンアップ」ツールの主張と、コミュニティで流布する「高速化」設定"
+     }
+    ],
+    [
+     {
+      "t": "Windows Server 固有のレジストリ キー（Active Directory、IIS、Hyper-V ホストなど）"
+     }
+    ],
+    [
+     {
+      "t": "グループ ポリシー ADMX／ADML テンプレートと、それが生成するレジストリ値の完全な対応表（数千件規模のため）"
+     }
+    ],
+    [
+     {
+      "t": "Policy CSP の全ポリシーとレジストリ値の対応（同上）"
+     }
+    ],
+    [
+     {
+      "t": "レジストリ トランザクション（KTM）、"
+     },
+     {
+      "code": true,
+      "t": "RegNotifyChangeKeyValue"
+     },
+     {
+      "t": " による変更通知の実装"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "footer",
+   "runs": [
+    {
+     "t": "Windows レジストリ出典一覧表（REG-SRC-2026-01 v1.0）／作成日・参照日 2026-09-19。"
+    },
+    {
+     "brk": true
+    },
+    {
+     "t": " 全 21 件。Microsoft Learn 19 件、検索結果要約 2 件（R-15・R-21、本文未取得）。"
+    },
+    {
+     "brk": true
+    },
+    {
+     "t": " 実機確認は Windows 11 Pro 26H2（10.0.26300.9457、Insider Release Preview）1 台による非昇格の実測であり、出典ではない。"
+    },
+    {
+     "brk": true
+    },
+    {
+     "t": " "
+    },
+    {
+     "b": true,
+     "t": "第 4 章に「公式に文書化されていない領域」18 項目、第III編 25.3 に推測箇所 31 項目を収録している。"
+    }
+   ]
+  }
+ ]
+}

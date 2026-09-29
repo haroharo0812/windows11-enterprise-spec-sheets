@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第II編 パラメータシート — Windows 11 Enterprise</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html" class="current">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊A 出典一覧表</a>
+  <a href="04_registry_spec.html">第III編 レジストリ技術仕様書</a>
+  <a href="05_registry_parameter_sheet.html">第IV編 レジストリ パラメータシート</a>
+  <a href="06_registry_source_list.html">別冊B レジストリ出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT II / PARAMETER SHEET</p>
+  <h1>Windows 11 Enterprise<br>パラメータシート</h1>
+  <table>
+    <tr><th>文書番号</th><td>W11E-PARAM-2026-01（v1.0）</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>収録件数</th><td>18 区分・442 パラメータ</td></tr>
+    <tr><th>列の意味</th><td>ID／パラメータ／既定値／設定可能範囲・上限／単位／適用スコープ／確度／出典（別冊Aの出典 ID）</td></tr>
+    <tr><th>凡例</th><td><span class="tag fact">公式</span> 公式文書に原文あり　<span class="tag meas">実機</span> 本機実測　<span class="tag est">推測</span> 公式記載なし・推論　<span class="tag dt">未確認</span> 原文未確認　<span class="tag na">非サポート</span>　「—」該当なし・既定値なし</td></tr>
+  </table>
+</div>
+
+<div class="filter">
+  <input id="q" type="search" placeholder="キーワード検索（例：TOPS、Hotpatch、6 TB、365、LsaCfgFlags、25H2）">
+  <select id="grp">
+    <option value="">すべての区分</option>
+    <option value="EDI">EDI｜エディション・製品体系（25）</option>
+    <option value="VER">VER｜バージョン・ビルド・ライフサイクル（48）</option>
+    <option value="HWR">HWR｜ハードウェア要件（36）</option>
+    <option value="CPP">CPP｜Copilot+ PC・AI ハードウェア（11）</option>
+    <option value="CAP">CAP｜エディション別上限・メモリ（14）</option>
+    <option value="LIC">LIC｜ライセンス・使用権（15）</option>
+    <option value="UPD">UPD｜更新・サービシング（16）</option>
+    <option value="HOT">HOT｜Hotpatch（27）</option>
+    <option value="WUP">WUP｜Windows Update 制御値（19）</option>
+    <option value="ESU">ESU｜Windows 10 ESU（16）</option>
+    <option value="SEC">SEC｜セキュリティ基盤（VBS・CG・LSA）（30）</option>
+    <option value="UAC">UAC｜UAC・Administrator protection（44）</option>
+    <option value="BDE">BDE｜BitLocker・暗号化（24）</option>
+    <option value="APP">APP｜アプリケーション制御（10）</option>
+    <option value="IDN">IDN｜ID・サインイン（13）</option>
+    <option value="NET">NET｜ネットワーク・SMB（23）</option>
+    <option value="AIF">AIF｜AI 機能・Recall（38）</option>
+    <option value="DEP">DEP｜非推奨・削除（33）</option>
+  </select>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl" id="ps">
+<thead>
+<tr>
+  <th style="width:78px">ID</th>
+  <th style="width:230px">パラメータ</th>
+  <th style="width:130px">既定値</th>
+  <th>設定可能範囲・上限／内容</th>
+  <th style="width:62px">単位</th>
+  <th style="width:106px">適用スコープ</th>
+  <th style="width:66px">確度</th>
+  <th style="width:66px">出典</th>
+</tr>
+</thead>
+<tbody>
+
+<tr class="grp"><td colspan="8">EDI｜エディション・製品体系（25 件）</td></tr>
+<tr><td class="id">EDI-001</td><td>小売（FPP）で提供されるエディション</td><td>—</td><td>Windows 11 Home／Windows 11 Pro</td><td>—</td><td>製品</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-002</td><td>OEM プレインストールで提供されるエディション</td><td>—</td><td>Windows 11 Home／Windows 11 Pro</td><td>—</td><td>製品</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-003</td><td>Commercial Licensing で提供されるエディション</td><td>—</td><td>Windows 11 Pro／<strong>Windows 11 Enterprise</strong>／<strong>Windows 11 Enterprise LTSC</strong></td><td>—</td><td>製品</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-004</td><td>Enterprise エディションの取得経路</td><td>—</td><td><strong>Commercial Licensing のみ</strong>（CSP プログラムを含む）。小売・OEM では提供されない</td><td>—</td><td>製品</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-005</td><td>Enterprise E3／E5 のライセンス単位</td><td>—</td><td><strong>ユーザー単位（per-user）</strong>。前提 OS として Windows Pro が必要</td><td>—</td><td>ユーザー</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-006</td><td>Enterprise LTSC のライセンス単位</td><td>—</td><td>ボリューム ライセンス プログラムに応じて<strong>ユーザー単位・デバイス単位の両方</strong></td><td>—</td><td>製品</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-007</td><td>VDA サブスクリプション ライセンスの単位</td><td>—</td><td><strong>デバイス単位とユーザー単位の両方</strong></td><td>—</td><td>製品</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-008</td><td>Microsoft が列挙する Enterprise 固有 OS 機能の数</td><td>—</td><td><strong>7</strong>（Credential Guard／MDAG for Edge／Modern BitLocker Management／PDE／DirectAccess／Always On VPN デバイス トンネル／Windows Experience customization）</td><td>件</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-009</td><td>上記 7 機能のうち Pro で利用できないもの</td><td>—</td><td><strong>3</strong>：Credential Guard／Personal Data Encryption／Windows Experience customization</td><td>件</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-010</td><td>Credential Guard の対応エディション</td><td>—</td><td>Enterprise のみ。<span class="tag na">Pro 不可</span></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-011</td><td>Personal Data Encryption (PDE) の対応エディション</td><td>—</td><td>Enterprise のみ。<span class="tag na">Pro 不可</span></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-012</td><td>Windows Experience customization の対応エディション</td><td>—</td><td>Enterprise のみ（Shell Launcher・Unified Write Filter を含む）。<span class="tag na">Pro 不可</span></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-013</td><td>組織のメッセージ（Organizational messages）の対応エディション</td><td>—</td><td>Enterprise のみ。<span class="tag na">Pro 不可</span></td><td>—</td><td>クラウド</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-014</td><td>Enterprise のクラウド機能の数</td><td>—</td><td><strong>6</strong>（サブスクリプション ライセンス認証／Windows Autopatch／ユニバーサル印刷／Microsoft Connected Cache／Endpoint analytics プロアクティブ修復／組織のメッセージ）</td><td>件</td><td>クラウド</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-015</td><td>Microsoft 365 F3 の Enterprise E3 に含まれないもの</td><td>—</td><td><strong>3</strong>：MDOP／Windows LTSC Enterprise／<strong>Windows Autopatch</strong></td><td>件</td><td>ライセンス</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-016</td><td>Enterprise E5 が E3 に追加するもの</td><td>—</td><td><strong>Microsoft Defender for Endpoint Plan 2</strong></td><td>—</td><td>ライセンス</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">EDI-017</td><td>Enterprise multi-session のライフサイクル扱い</td><td>—</td><td>Education・Enterprise と同一（Windows 11 Enterprise and Education のライフサイクル ページに列挙）</td><td>—</td><td>製品</td><td><span class="tag fact">公式</span></td><td class="src">S-04</td></tr>
+<tr><td class="id">EDI-018</td><td>IoT Enterprise の 26H1 対応</td><td>—</td><td><span class="tag na">非対応</span>（「IoT Enterprise edition is not supported on Windows 11, version 26H1」）</td><td>—</td><td>製品</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">EDI-019</td><td>S モードの対応エディション（Windows 11）</td><td>—</td><td><strong>Home のみ</strong>。他エディションはアップグレード前に S モード解除が必要</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">EDI-020</td><td>S モードの解除</td><td>—</td><td><strong>解除すると S モードに戻せない</strong>。解除にもインターネット接続が必要</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">EDI-021</td><td>Home の初回セットアップ要件</td><td>—</td><td><strong>インターネット接続と Microsoft アカウントが必須</strong>（Pro／Enterprise には同記載なし）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">EDI-022</td><td>ReFS ボリュームの作成可能エディション</td><td>—</td><td>Enterprise および Pro for Workstations。他エディションは読み書きのみ（Windows 10 1709 時点の記載）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-24</td></tr>
+<tr><td class="id">EDI-023</td><td>BitLocker To Go の対応エディション</td><td>—</td><td><strong>Windows Pro 以上</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">EDI-024</td><td>クライアント Hyper-V の対応エディション</td><td>—</td><td><strong>Windows Pro 以上</strong>（SLAT 対応プロセッサが必要）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">EDI-025</td><td>本機の CompositionEditionID</td><td>—</td><td><strong>Enterprise</strong>（<code>EditionID</code> は <code>Professional</code>）。両者は一致しない場合がある</td><td>—</td><td>OS</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">VER｜バージョン・ビルド・ライフサイクル（48 件）</td></tr>
+<tr><td class="id">VER-001</td><td>Windows 11 の機能更新の頻度</td><td>—</td><td><strong>年 1 回</strong>。暦年の後半にリリース</td><td>回／年</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01／S-06</td></tr>
+<tr><td class="id">VER-002</td><td>月次セキュリティ更新のリリース日</td><td>—</td><td><strong>毎月第 2 火曜日</strong>。累積的</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-003</td><td>サポート期間（Home／Pro／Pro Edu／Pro WS）</td><td>—</td><td><strong>24</strong> か月（一般提供日から）</td><td>か月</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01／S-06</td></tr>
+<tr><td class="id">VER-004</td><td>サポート期間（Enterprise／Education／IoT Ent／multi-session）</td><td>—</td><td><strong>36</strong> か月（一般提供日から）</td><td>か月</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01／S-06</td></tr>
+<tr><td class="id">VER-005</td><td>26H1 の OS ビルド</td><td>—</td><td><strong>28000</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-006</td><td>26H1 の提供開始日</td><td>—</td><td><strong>2026-02-10</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01／S-05</td></tr>
+<tr><td class="id">VER-007</td><td>26H1 の更新終了日（Home／Pro 系）</td><td>—</td><td><strong>2028-03-14</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-008</td><td>26H1 の更新終了日（Enterprise 系）</td><td>—</td><td><strong>2029-03-13</strong>（ライフサイクル ページでは 2029-03-14 06:59:59 PT 表記）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01／S-04</td></tr>
+<tr><td class="id">VER-009</td><td>26H1 の提供形態</td><td>—</td><td><strong>新規デバイスへのプレインストールのみ。Windows Update では提供されない</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01／S-05</td></tr>
+<tr><td class="id">VER-010</td><td>26H1 のインプレース更新</td><td>—</td><td><span class="tag na">不可</span>（既存デバイスへの 24H2／25H2 からのインプレース更新は提供されない）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01／S-05</td></tr>
+<tr><td class="id">VER-011</td><td>26H1 から次期年次更新への更新</td><td>—</td><td><span class="tag na">不可</span>。<strong>26H1 は異なる Windows コアに基づくため、2026 年下半期の次期年次更新に更新できない</strong>（将来のリリースで更新パスが提供される予定）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-05</td></tr>
+<tr><td class="id">VER-012</td><td>26H1 の最初の対象シリコン</td><td>—</td><td>Qualcomm Snapdragon X2 シリーズ</td><td>—</td><td>HW</td><td><span class="tag fact">公式</span></td><td class="src">S-05</td></tr>
+<tr><td class="id">VER-013</td><td>25H2 の OS ビルド</td><td>—</td><td><strong>26200</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-014</td><td>25H2 の提供開始日</td><td>—</td><td><strong>2025-09-30</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-015</td><td>25H2 の更新終了日（Home／Pro 系）</td><td>—</td><td><strong>2027-10-12</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-016</td><td>25H2 の更新終了日（Enterprise 系）</td><td>—</td><td><strong>2028-10-10</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-017</td><td>25H2 の WSUS／ConfigMgr 経由の提供開始日</td><td>—</td><td><strong>2025-10-14</strong>（一般提供日 2025-09-30 と 14 日の差）</td><td>—</td><td>更新基盤</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">VER-018</td><td>24H2 の OS ビルド</td><td>—</td><td><strong>26100</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-019</td><td>24H2 の提供開始日</td><td>—</td><td><strong>2024-10-01</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-020</td><td>24H2 の更新終了日（Home／Pro 系）</td><td>—</td><td><strong>2026-10-13</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-021</td><td>24H2 の更新終了日（Enterprise 系）</td><td>—</td><td><strong>2027-10-12</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-022</td><td>23H2 の OS ビルド</td><td>—</td><td><strong>22631</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-023</td><td>23H2 の更新終了日（Home／Pro 系）</td><td>—</td><td><strong>終了済み</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-024</td><td>23H2 の更新終了日（Enterprise 系）</td><td>—</td><td><strong>2026-11-10</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-025</td><td>22H2 の更新終了日（Enterprise 系）</td><td>—</td><td>2025-10-14（終了済み）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-04</td></tr>
+<tr><td class="id">VER-026</td><td>21H2 の更新終了日（Enterprise 系）</td><td>—</td><td>2024-10-08（終了済み）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-04</td></tr>
+<tr><td class="id">VER-027</td><td>Windows 11 Enterprise LTSC 2024 の提供開始</td><td>—</td><td><strong>2024-10-01</strong>（ビルド 26100）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-028</td><td>Windows 11 Enterprise LTSC 2024 のメインストリーム終了</td><td>—</td><td><strong>2029-10-09</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-029</td><td>Windows 11 Enterprise LTSC 2024 の延長サポート</td><td>—</td><td><span class="tag na">存在しない</span>。<strong>2029-10-09 が更新終了日</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-030</td><td>Windows 11 IoT Enterprise LTSC 2024 の延長サポート終了</td><td>—</td><td><strong>2034-10-10</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-031</td><td>2026-09-14 時点の最新ビルド（26H1）</td><td>—</td><td>28000.2956（KB5129194、2026-09 OOB）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-032</td><td>2026-09-14 時点の最新ビルド（25H2）</td><td>—</td><td>26200.9457（KB5129195、2026-09 OOB）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-033</td><td>2026-09-14 時点の最新ビルド（24H2・LTSC 2024）</td><td>—</td><td>26100.9457（KB5129195、2026-09 OOB）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-034</td><td>2026-09-14 時点の最新ビルド（23H2）</td><td>—</td><td>22631.7584（KB5129242、2026-09 OOB）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-035</td><td>26H2 の OS ビルド</td><td>—</td><td><strong>26300</strong></td><td>—</td><td>OS</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">VER-036</td><td>26H2 の Release Preview 到達日</td><td>—</td><td>2026-08-27（ビルド 26300.9278）</td><td>—</td><td>OS</td><td><span class="tag dt">未確認</span></td><td class="src">S-26</td></tr>
+<tr><td class="id">VER-037</td><td>26H2 の一般提供日</td><td>—</td><td><strong>未定</strong>（2026 年内とされる）。Microsoft Learn に IT 管理者向けページが未公開</td><td>—</td><td>OS</td><td><span class="tag dt">未確認</span></td><td class="src">S-26</td></tr>
+<tr><td class="id">VER-038</td><td>本機の CurrentBuild／CurrentBuildNumber</td><td>—</td><td><strong>26300</strong></td><td>—</td><td>OS</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">VER-039</td><td>本機の UBR</td><td>—</td><td>0x24f1 ＝ <strong>9457</strong></td><td>—</td><td>OS</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">VER-040</td><td>本機の DisplayVersion</td><td>—</td><td><strong>26H2</strong></td><td>—</td><td>OS</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">VER-041</td><td>本機の BuildLab</td><td>—</td><td><code>26100.ge_release.240331-1435</code>。<strong>26H2 でも 26100 系のまま</strong>（eKB 方式のため）</td><td>—</td><td>OS</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">VER-042</td><td>本機の LCUVer</td><td>—</td><td><code>10.0.26100.9457</code>。<strong>26H2 でも 26100 系のまま</strong></td><td>—</td><td>OS</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">VER-043</td><td>バージョン判定に使うべき値</td><td>—</td><td><code>CurrentBuild</code>（26300／26200／26100）と <code>DisplayVersion</code>。<strong><code>BuildLab</code>・<code>ProductName</code>・<code>ReleaseId</code> は使わない</strong></td><td>—</td><td>運用</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">VER-044</td><td>月次更新の呼称（B）</td><td>—</td><td>その月の<strong>第 2 週</strong>（毎月第 2 火曜日のセキュリティ更新）</td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-045</td><td>月次更新の呼称（D）</td><td>—</td><td>その月の<strong>第 4 週</strong>（任意の非セキュリティ プレビュー更新）</td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-046</td><td>月次更新の呼称（OOB）</td><td>—</td><td>帯域外更新（out-of-band）</td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-047</td><td>2026 年 1〜9 月の 25H2 における OOB 回数</td><td>—</td><td><strong>6 回</strong>（01 月 2 回・03 月 2 回・07 月 1 回・09 月 1 回）。公式リリース履歴表からの数え上げ</td><td>回</td><td>更新</td><td><span class="tag meas">集計</span></td><td class="src">S-01</td></tr>
+<tr><td class="id">VER-048</td><td>Windows Updates API での取得</td><td>—</td><td>Microsoft Graph の Windows Updates API（beta）でリリース情報をプログラムから取得可能</td><td>—</td><td>運用</td><td><span class="tag fact">公式</span></td><td class="src">S-01</td></tr>
+
+<tr class="grp"><td colspan="8">HWR｜ハードウェア要件（36 件）</td></tr>
+<tr><td class="id">HWR-001</td><td>プロセッサ動作周波数（最小）</td><td>—</td><td><strong>1 GHz</strong> 以上</td><td>GHz</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-002</td><td>プロセッサ コア数（最小）</td><td>—</td><td><strong>2</strong> 以上</td><td>個</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-003</td><td>プロセッサ アーキテクチャ</td><td>—</td><td>互換性のある <strong>64 ビット</strong> プロセッサまたは SoC（対応プロセッサ一覧への準拠が必要）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-004</td><td>メモリ（最小）</td><td>—</td><td><strong>4 GB</strong> 以上</td><td>GB</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-005</td><td>ストレージ（最小）</td><td>—</td><td><strong>64 GB</strong> 以上の利用可能ディスク領域。<strong>更新・機能有効化で追加容量が必要になりうる</strong></td><td>GB</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-006</td><td>グラフィックス</td><td>—</td><td><strong>DirectX 12 以降</strong>に対応、<strong>WDDM 2.0</strong> ドライバー</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-007</td><td>システム ファームウェア</td><td>—</td><td><strong>UEFI、セキュア ブート対応</strong>（「対応」であり有効化までは最小要件に含まれない）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-008</td><td>TPM バージョン</td><td>—</td><td><strong>2.0</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-009</td><td>ディスプレイ解像度</td><td>—</td><td><strong>720p</strong>（高解像度）以上</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-010</td><td>ディスプレイ サイズ</td><td>—</td><td><strong>9 インチ</strong>以上</td><td>インチ</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-011</td><td>ディスプレイ色深度</td><td>—</td><td><strong>8 ビット／カラー チャネル</strong></td><td>bit</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-012</td><td>Windows 10 からの直接アップグレード元バージョン</td><td>—</td><td>Windows 10 <strong>バージョン 2004 以降</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-013</td><td>Windows 10 からの直接アップグレードに必要な更新</td><td>—</td><td><strong>2021 年 9 月 14 日のセキュリティ更新以降</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-014</td><td>仮想マシンの世代</td><td>—</td><td><strong>第 2 世代</strong>。<span class="tag na">第 1 世代 VM からのインプレース アップグレードは不可</span></td><td>—</td><td>VM</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-015</td><td>VM のストレージ</td><td>—</td><td><strong>64 GB</strong> 以上</td><td>GB</td><td>VM</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-016</td><td>VM のメモリ</td><td>—</td><td><strong>4 GB</strong> 以上</td><td>GB</td><td>VM</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-017</td><td>VM の仮想プロセッサ数</td><td>—</td><td><strong>2</strong> 以上</td><td>個</td><td>VM</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-018</td><td>VM ホストのプロセッサ要件</td><td>—</td><td><strong>ホストのプロセッサも Windows 11 のプロセッサ要件を満たす必要がある</strong>（Mac での利用など一部例外あり）</td><td>—</td><td>VM</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-019</td><td>VM のセキュリティ（Azure）</td><td>—</td><td><strong>Trusted launch</strong> を vTPM 有効で使用</td><td>—</td><td>VM</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-020</td><td>VM のセキュリティ（Hyper-V）</td><td>—</td><td>セキュア ブート対応かつ仮想 TPM 有効。<strong>仮想 TPM 2.0 はゲスト内でエミュレートされ、ホストの TPM の有無・バージョンに依存しない</strong></td><td>—</td><td>VM</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-021</td><td>スナップ 3 列レイアウトの要件</td><td>—</td><td>有効幅 <strong>1920 ピクセル</strong>以上の画面</td><td>px</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-022</td><td>DirectStorage の要件</td><td>—</td><td>標準 NVM Express コントローラー ドライバーを使う NVMe SSD ＋ シェーダー モデル 6.0 対応の DirectX 12 GPU</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-023</td><td>Windows Hello の要件</td><td>—</td><td>近赤外線（IR）イメージング対応カメラ、または指紋リーダー。センサーなしの場合は PIN または Microsoft 互換セキュリティ キー</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-024</td><td>2 要素認証の要件</td><td>—</td><td>PIN、生体認証（指紋リーダーまたは IR カメラ）、または Wi-Fi／Bluetooth 対応の電話</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-025</td><td>Wi-Fi 6E の要件</td><td>—</td><td>新しい WLAN IHV ハードウェアとドライバー、Wi-Fi 6E 対応 AP／ルーター</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-026</td><td>Wi-Fi 7（エンタープライズ AP）の要件</td><td>—</td><td>25H2 または <strong>KB5065789 以降を適用した 24H2</strong>、Wi-Fi 7 対応ノート PC、認定 Wi-Fi 7 ドライバー、エンタープライズ グレードの Wi-Fi 7 AP</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">HWR-027</td><td>Windows Projection の要件</td><td>—</td><td>WDDM 2.0 対応ディスプレイ アダプター ＋ Wi-Fi Direct 対応 Wi-Fi アダプター</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-028</td><td>Wake on Voice の要件</td><td>—</td><td>モダン スタンバイ電源モデル ＋ マイク</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-029</td><td>5G の要件</td><td>—</td><td>5G 対応モデム</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-030</td><td>Auto HDR の要件</td><td>—</td><td>HDR モニター</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-031</td><td>Presence の要件</td><td>—</td><td>人体との距離または操作意図を検知できるセンサー</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-032</td><td>インテリジェント ビデオ会議の要件</td><td>—</td><td>ビデオ カメラ、マイク、スピーカー（音声出力）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-033</td><td>タッチの要件</td><td>—</td><td>マルチタッチ対応の画面またはモニター</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-034</td><td>音声入力の要件</td><td>—</td><td>マイクを備えた PC</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">HWR-035</td><td>BitLocker の TPM バージョン要件</td><td>—</td><td><strong>TPM 1.2 以降</strong>（Windows 11 の最小要件は 2.0 だが、BitLocker 単体の要件は 1.2 以降と記載）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">HWR-036</td><td>TPM 2.0 の BIOS モード要件</td><td>—</td><td><strong>ネイティブ UEFI のみ。</strong>レガシ／CSM モードでは <span class="tag na">非サポート</span></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+
+<tr class="grp"><td colspan="8">CPP｜Copilot+ PC・AI ハードウェア（11 件）</td></tr>
+<tr><td class="id">CPP-001</td><td>Copilot+ PC の定義（NPU 性能）</td><td>—</td><td><strong>40 TOPS</strong>（毎秒 40 兆回）を超える演算が可能な NPU</td><td>TOPS</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">CPP-002</td><td>Recall の NPU 要件</td><td>—</td><td><strong>40 TOPS</strong></td><td>TOPS</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">CPP-003</td><td>Recall のメモリ要件</td><td>—</td><td><strong>16 GB</strong></td><td>GB</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">CPP-004</td><td>Recall の論理プロセッサ要件</td><td>—</td><td><strong>8</strong></td><td>個</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">CPP-005</td><td>Recall のストレージ容量要件</td><td>—</td><td><strong>256 GB</strong></td><td>GB</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">CPP-006</td><td>Recall のセキュリティ基準要件</td><td>—</td><td><strong>Secured-core 標準</strong>を満たす Copilot+ PC</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">CPP-007</td><td>Copilot+ PC の OS 要件</td><td>—</td><td>Windows 11 <strong>24H2 以降</strong></td><td>—</td><td>OS</td><td><span class="tag est">推測</span></td><td class="src">—</td></tr>
+<tr><td class="id">CPP-008</td><td>24H2 で導入された Copilot+ PC 固有機能</td><td>—</td><td>Live Captions／Windows Studio Effects／Cocreator in Paint／Auto Super Resolution／Photos の Restyle Image・Image Creator（<strong>5 件</strong>）</td><td>件</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">CPP-009</td><td>25H2 時点の Copilot+ PC 固有機能</td><td>—</td><td>Click to Do／Recall（プレビュー）／改善された Windows 検索／設定のエージェント（<strong>4 件</strong>）</td><td>件</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">CPP-010</td><td>Live Captions の対応言語数</td><td>—</td><td><strong>44 言語</strong>から英語字幕への翻訳</td><td>言語</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">CPP-011</td><td>改善された Windows 検索のインデックス方式</td><td>—</td><td>従来のインデックスに加えて<strong>セマンティック インデックス</strong>を作成。既存の検索ポリシーを引き続き尊重</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+
+<tr class="grp"><td colspan="8">CAP｜エディション別上限・メモリ（14 件）</td></tr>
+<tr><td class="id">CAP-001</td><td>物理メモリ上限（Windows 11 Enterprise・x64）</td><td>—</td><td><strong>6 TB</strong></td><td>TB</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-002</td><td>物理メモリ上限（Windows 11 Enterprise・ARM64）</td><td>—</td><td><strong>6 TB</strong></td><td>TB</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-003</td><td>物理メモリ上限（Windows 11 Pro for Workstations）</td><td>—</td><td>6 TB（x64／ARM64 とも）</td><td>TB</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-004</td><td>物理メモリ上限（Windows 11 Education）</td><td>—</td><td><strong>2 TB</strong>（Enterprise と異なる）</td><td>TB</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-005</td><td>物理メモリ上限（Windows 11 Pro）</td><td>—</td><td><strong>2 TB</strong></td><td>TB</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-006</td><td>物理メモリ上限（Windows 11 Home）</td><td>—</td><td><strong>128 GB</strong></td><td>GB</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-007</td><td>64 ビット プロセスのユーザーモード仮想アドレス空間</td><td>—</td><td><strong>128 TB</strong>（x64、<code>IMAGE_FILE_LARGE_ADDRESS_AWARE</code> 設定時＝既定）。未設定時は 2 GB</td><td>TB</td><td>プロセス</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-008</td><td>32 ビット プロセスのユーザーモード仮想アドレス空間（64 ビット Windows 上）</td><td>2 GB</td><td>既定 2 GB／<code>IMAGE_FILE_LARGE_ADDRESS_AWARE</code> 設定時 <strong>4 GB</strong></td><td>GB</td><td>プロセス</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-009</td><td>カーネルモード仮想アドレス空間</td><td>—</td><td><strong>128 TB</strong></td><td>TB</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-010</td><td>ページ プールの上限（64 ビット）</td><td>—</td><td><strong>384 GB</strong> またはシステム コミット制限のいずれか小さい方</td><td>GB</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-011</td><td>非ページ プールの上限（64 ビット）</td><td>—</td><td>RAM または <strong>128 GB</strong> のいずれか小さい方（アドレス空間は RAM の 2 倍に制限）</td><td>GB</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-012</td><td>システム キャッシュ仮想アドレス空間（64 ビット）</td><td>—</td><td><strong>常に 1 TB</strong>（物理 RAM にかかわらず）</td><td>TB</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-11</td></tr>
+<tr><td class="id">CAP-013</td><td>32 ビット向けメモリ管理レジストリ キーの 64 ビットでの効果</td><td>—</td><td><span class="tag na">効果なし</span>（64 ビットのシステム VA 空間は断片化による枯渇の対象にならないため）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-12</td></tr>
+<tr><td class="id">CAP-014</td><td>Windows 11 の論理プロセッサ数上限</td><td>—</td><td>Learn 上で明示したページを確認できず</td><td>—</td><td>OS</td><td><span class="tag dt">未確認</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">LIC｜ライセンス・使用権（15 件）</td></tr>
+<tr><td class="id">LIC-001</td><td>ライセンス ユーザーあたりの Windows インスタンス数（E3）</td><td>—</td><td><strong>5</strong>（ノート PC・クラウド PC・LTSC 専用デバイス等を同時利用可）</td><td>インスタンス</td><td>ユーザー</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">LIC-002</td><td>年次機能更新のサポート期間（E3 使用権）</td><td>—</td><td><strong>36 か月（3 年）</strong>。<span class="tag na">Pro では得られない</span></td><td>か月</td><td>ユーザー</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">LIC-003</td><td>仮想化アクセス権（E3）</td><td>—</td><td>Azure Virtual Desktop／Windows 365 Enterprise／VDA。<strong>FSLogix を含む</strong></td><td>—</td><td>ユーザー</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">LIC-004</td><td>Windows LTSC Enterprise の利用権</td><td>—</td><td>E3 使用権に含まれる。<span class="tag na">Microsoft 365 F3 の E3 には含まれない</span></td><td>—</td><td>ユーザー</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">LIC-005</td><td>MDOP の利用権</td><td>—</td><td>E3 使用権に含まれるが、<strong>MDOP 自体の延長サポートは 2026-04-14 に終了済み</strong></td><td>—</td><td>ユーザー</td><td><span class="tag fact">公式</span></td><td class="src">S-03／S-08</td></tr>
+<tr><td class="id">LIC-006</td><td>Windows Autopatch の利用権</td><td>—</td><td>Enterprise E3／E5。<span class="tag na">Microsoft 365 F3 の E3 には含まれない</span></td><td>—</td><td>ユーザー</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">LIC-007</td><td>Pro デバイスのまま E3 USL を使う場合の制限</td><td>—</td><td>Credential Guard・PDE・Windows Experience customization・組織のメッセージ・36 か月サポートが利用不可。<strong>Microsoft はこのシナリオをブロックしないと明記</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">LIC-008</td><td>サブスクリプション ライセンス認証</td><td>—</td><td>Windows Pro エディションから Enterprise エディションへ<strong>ステップアップ</strong>。ライセンス キー管理と Enterprise イメージ展開が不要になる</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+<tr><td class="id">LIC-009</td><td>BitLocker 有効化のライセンス資格</td><td>—</td><td>Windows Pro／Pro Education／SE、Enterprise E3、Enterprise E5、Education A3、Education A5</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">LIC-010</td><td>BitLocker 管理のライセンス要件</td><td>—</td><td><strong>有効化のライセンス要件とは異なる</strong>（Microsoft が明記。詳細は BitLocker 構成ガイドを参照）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">LIC-011</td><td>セキュリティ ベースラインのライセンス資格</td><td>—</td><td>Windows Pro／Pro Education／SE、Enterprise E3／E5、Education A3／A5（<strong>全エディションで利用可</strong>）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-25</td></tr>
+<tr><td class="id">LIC-012</td><td>Hotpatch のライセンス要件</td><td>—</td><td>Windows 11 Enterprise E3／E5、Microsoft 365 F3、Windows 11 Education A3／A5、Microsoft 365 Business Premium、Windows 365 Enterprise のいずれか</td><td>—</td><td>ユーザー</td><td><span class="tag dt">未確認</span></td><td class="src">S-14</td></tr>
+<tr><td class="id">LIC-013</td><td>Windows 11 展開時のライセンス条項への同意</td><td>—</td><td><strong>Windows Update クライアント ポリシーまたは WSUS で展開すると、組織のユーザーに代わって新しいライセンス条項に同意したことになる</strong></td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-06</td></tr>
+<tr><td class="id">LIC-014</td><td>App Assure の対象</td><td>—</td><td><strong>150 デバイス超</strong>の対象顧客に無償。2018 年以降 約 <strong>80 万</strong>アプリを評価</td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-06</td></tr>
+<tr><td class="id">LIC-015</td><td>Windows 10 の企業互換性率（App Assure データ）</td><td>—</td><td><strong>99.7% 超</strong>（LOB アプリを含む）</td><td>%</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-06</td></tr>
+
+<tr class="grp"><td colspan="8">UPD｜更新・サービシング（16 件）</td></tr>
+<tr><td class="id">UPD-001</td><td>24H2 → 25H2 の更新方式</td><td>—</td><td><strong>有効化パッケージ（eKB）</strong>。ファイルの大半は最近の月次更新を適用した 24H2 にすでに存在</td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-002</td><td>25H2 の提供チャネル</td><td>—</td><td>WSUS（ConfigMgr を含む）／Windows Update クライアント ポリシー／Microsoft 365 管理センター</td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-003</td><td>一時的な企業向け機能制御の対象</td><td>—</td><td>Windows Update クライアント ポリシーまたは WSUS から更新を受け取る「管理対象」システム。<strong>ConfigMgr・Intune 経由も管理対象に含まれる</strong></td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-004</td><td>一時的な企業向け機能制御の解除タイミング</td><td>—</td><td><strong>次の機能更新（eKB）の適用時</strong></td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-005</td><td>24H2→25H2 で制御下にあった機能</td><td>—</td><td><strong>4 件</strong>：設定のエージェント（KB5062660）／改善された Windows 検索（KB5055627）／Click to Do（KB5055627）／エクスプローラーの AI アクション（KB5065789）</td><td>件</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-006</td><td>25H2 で削除された機能</td><td>—</td><td><strong>PowerShell 2.0</strong>。また <strong>WMIC は 25H2 の機能更新適用時にアンインストールされる</strong></td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-007</td><td>25H2 の新ポリシー（受信トレイ アプリ削除）</td><td>—</td><td><code>ApplicationManagement/RemoveDefaultMicrosoftStorePackages</code>。<strong>25H2 以降の Enterprise・Education エディションのみ</strong></td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-008</td><td>タスクバー ピン留めポリシーの反映時間</td><td>—</td><td>ポリシー適用後 <strong>約 8 時間以内</strong>（更新間隔に依存）。<code>explorer.exe</code> の再起動は不要</td><td>時間</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-009</td><td>タスクバー ピン留め改善の対応バージョン</td><td>—</td><td><code>PinGeneration</code> オプションは <strong>23H2 以降</strong>のデバイスで利用可能</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-010</td><td>Windows Backup for Organizations の対応 OS</td><td>—</td><td>複数の Windows 11 バージョン。<strong>Windows 10 22H2 でも、サポート対象の Windows 11 に復元する場合は利用可</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-011</td><td>quick machine recovery の機能</td><td>—</td><td>起動を妨げる重大なエラー時に<strong>クラウド上の修復策を自動検索</strong>し、広範囲の起動障害から回復</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-012</td><td>エナジー セーバーのポリシー</td><td>—</td><td>Power Policy CSP の <code>EnableEnergySaver</code></td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-013</td><td>タスク マネージャーの DDR 速度単位（25H2）</td><td>—</td><td>MHz から <strong>MT/s</strong> に変更</td><td>—</td><td>UI</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-014</td><td>タスク マネージャーの CPU 表示（25H2）</td><td>—</td><td>業界標準の指標に統一。従来の値は「詳細」タブの<strong>「CPU 利用率（CPU Utility）」列</strong>で確認可能</td><td>—</td><td>UI</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">UPD-015</td><td>Windows Insider Program for Business の位置づけ</td><td>—</td><td>Release Preview チャネルへの参加により、デバイスとアプリの検証と新機能の確認ができる（Microsoft 推奨）</td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-06</td></tr>
+<tr><td class="id">UPD-016</td><td>セーフガード ホールドの可視性</td><td>—</td><td>Windows Update クライアント ポリシー利用時、<strong>個々のデバイスでどのセーフガード ホールドがアップグレードを妨げているかを確認できる</strong></td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-06</td></tr>
+
+<tr class="grp"><td colspan="8">HOT｜Hotpatch（27 件）</td></tr>
+<tr><td class="id">HOT-001</td><td>Hotpatch 更新の定義</td><td>—</td><td><strong>デバイスの即時再起動を必要とせずインストール・有効化される月次 B リリースのセキュリティ更新</strong></td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-002</td><td>Intune での既定状態</td><td>有効</td><td><strong>対象となるすべてのデバイスで既定で有効</strong></td><td>—</td><td>テナント</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-003</td><td>OS バージョン要件</td><td>—</td><td>Windows 11 <strong>24H2 以降</strong></td><td>—</td><td>端末</td><td><span class="tag dt">未確認</span></td><td class="src">S-14</td></tr>
+<tr><td class="id">HOT-004</td><td>CPU アーキテクチャ要件</td><td>—</td><td>x64（AMD／Intel）。Arm64 は CHPE 無効化が追加で必要</td><td>—</td><td>端末</td><td><span class="tag dt">未確認</span></td><td class="src">S-14</td></tr>
+<tr><td class="id">HOT-005</td><td>VBS 要件</td><td>—</td><td><strong>VBS が有効であること（必須）。</strong>無効なデバイスには Hotpatch 更新が提供されない</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-006</td><td>Arm64 の CHPE 無効化キー</td><td>未設定</td><td><code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management</code> の <code>HotPatchRestrictions</code>（DWORD）＝<strong>1</strong>（無効化）／0（有効に戻す）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-007</td><td>CHPE 無効化設定の永続性</td><td>—</td><td><strong>1 回設定すれば更新をまたいで保持される。</strong>設定後は再起動が必要</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-008</td><td>CHPE 有効な Arm64 デバイスの対応予定</td><td>—</td><td><span class="tag na">対応予定なし</span>（「There are no plans to support hotpatch updates on Arm64 devices with CHPE enabled」）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-009</td><td>年間の Hotpatch 月数</td><td>—</td><td><strong>8</strong>（2・3・5・6・8・9・11・12 月）</td><td>月</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-010</td><td>年間のベースライン月数</td><td>—</td><td><strong>4</strong>（1・4・7・10 月）</td><td>月</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-011</td><td>ベースライン更新の内容</td><td>—</td><td>最新のセキュリティ修正、累積的な新機能、機能強化。<strong>再起動が必要</strong></td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-012</td><td>Hotpatch 更新の内容</td><td>—</td><td>セキュリティ更新のみ。<strong>再起動不要</strong></td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-013</td><td>ベースライン未適用デバイスの Hotpatch 月の動作</td><td>—</td><td><strong>最新ベースライン（再起動あり）と最新 Hotpatch の両方</strong>を受け取る</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-014</td><td>ベースライン月のバージョン アップグレード</td><td>—</td><td>Hotpatch サイクルを<strong>維持</strong>し、シームレスに Hotpatch 更新を受け取り続ける</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-015</td><td>Hotpatch 月のバージョン アップグレード</td><td>—</td><td><strong>標準更新に切り替わり、次のベースライン リリースまで再起動が必要になる</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-016</td><td>前提条件を満たさないデバイスの動作</td><td>—</td><td>自動的に <strong>LCU（最新累積更新）</strong>が提供される。再起動は必要だが完全に保護・準拠された状態を保つ</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-017</td><td>Hotpatch の自動ロールバック</td><td>—</td><td><span class="tag na">非サポート</span>。アンインストールは可能だが<strong>再起動が必要</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-018</td><td>更新リング設定への影響</td><td>—</td><td><strong>変更されない。</strong>期限駆動・スケジュール インストール・延期・アクティブ時間の設定は引き続き適用される</td><td>—</td><td>テナント</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-019</td><td>テナント既定設定と品質更新ポリシーの優先</td><td>—</td><td><strong>品質更新ポリシーに割り当てられたデバイスは、そのポリシーの Hotpatch 設定が適用される</strong>（テナント既定は非割り当てデバイスのみ）</td><td>—</td><td>テナント</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-020</td><td>テナント設定の場所</td><td>—</td><td>Intune 管理センター → テナント管理 → Windows Autopatch → テナント管理 → テナント設定タブ →「When available, apply updates without restarting the device ("hotpatch")」を Allow／Block</td><td>—</td><td>テナント</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-021</td><td>デバイス側での有効性確認（イベント）</td><td>—</td><td>イベント ビューアーで <code>AllowRebootlessUpdates</code> をフィルター。<code>Update/AllowRebootlessUpdates: true</code> なら有効</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-022</td><td>デバイス側での有効性確認（設定 UI）</td><td>—</td><td>設定 → Windows Update → 詳細オプション → 構成された更新ポリシー →「利用可能な場合はホットパッチを有効にする」</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-023</td><td>Hotpatch のエラー確認</td><td>—</td><td>受信トレイ監視サービスが健全性を確認し、エラー時は Windows アプリケーション ログに記録。<strong>重大なエラーの場合、デバイスは標準の LCU をインストールする</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-024</td><td>Autopatch アラート</td><td>—</td><td>「Hotpatch - VBS not running」アラートで VBS の状態を確認できる</td><td>—</td><td>テナント</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-025</td><td>Hotpatch 品質更新レポートの場所</td><td>—</td><td>Intune 管理センター → レポート → Windows Autopatch → Windows 品質更新 → レポート タブ → Hotpatch 品質更新レポート</td><td>—</td><td>テナント</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-026</td><td>Hotpatch パッケージのサイズ</td><td>—</td><td>標準の累積更新より<strong>大幅に小さい</strong>（具体的な数値は未記載）</td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+<tr><td class="id">HOT-027</td><td>他 OS での Hotpatch</td><td>—</td><td>Windows Server 2025 Datacenter Azure Edition（Azure Update Manager／Azure Arc 管理）、Windows 365 でも利用可能。<strong>カレンダー日付はすべての対応 OS で共通</strong></td><td>—</td><td>更新</td><td><span class="tag fact">公式</span></td><td class="src">S-13</td></tr>
+
+<tr class="grp"><td colspan="8">WUP｜Windows Update 制御値（19 件）</td></tr>
+<tr><td class="id">WUP-001</td><td><code>DeferFeatureUpdatesPeriodInDays</code></td><td>0</td><td>0 〜 <strong>365</strong>（一般提供チャネル）／プレリリースは最大 14</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-002</td><td><code>DeferQualityUpdatesPeriodInDays</code></td><td>0</td><td>0 〜 <strong>30</strong>（セキュリティ上 3 日未満が推奨）</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-003</td><td><code>PauseFeatureUpdatesStartTime</code></td><td>—</td><td>yyyy-mm-dd 形式。<strong>一時停止は開始日から 35 日間</strong></td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-004</td><td><code>PauseQualityUpdatesStartTime</code></td><td>—</td><td>yyyy-mm-dd 形式。<strong>一時停止は開始日から 35 日間</strong></td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-005</td><td><code>ActiveHoursStart</code></td><td><strong>8</strong></td><td>0 〜 23</td><td>時</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-006</td><td><code>ActiveHoursEnd</code></td><td><strong>17</strong></td><td>0 〜 23</td><td>時</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-007</td><td><code>ActiveHoursMaxRange</code></td><td><strong>18</strong></td><td>8 〜 18</td><td>時間</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-008</td><td><code>ConfigureDeadlineForQualityUpdates</code></td><td><strong>7</strong></td><td>0 〜 30（0〜1 が推奨）</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-009</td><td><code>ConfigureDeadlineForFeatureUpdates</code></td><td><strong>2</strong></td><td>0 〜 30</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-010</td><td><code>ConfigureDeadlineGracePeriod</code></td><td><strong>2</strong></td><td>0 〜 7（品質更新）</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-011</td><td><code>ConfigureDeadlineGracePeriodForFeatureUpdates</code></td><td><strong>7</strong></td><td>0 〜 7（機能更新）</td><td>日</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-012</td><td><code>ConfigureDeadlineNoAutoRebootForQualityUpdates</code></td><td>0</td><td>0＝無効／1＝有効（猶予期間終了まで自動再起動を遅延）</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-013</td><td><code>ConfigureDeadlineNoAutoRebootForFeatureUpdates</code></td><td>0</td><td>0＝無効／1＝有効</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-014</td><td><code>ScheduledInstallTime</code></td><td><strong>3</strong></td><td>0 〜 23</td><td>時</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-015</td><td><code>ScheduledInstallDay</code></td><td>0</td><td>0＝毎日／1＝日曜 … 7＝土曜</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-016</td><td><code>AllowAutoUpdate</code>（旧 AUOptions）</td><td><strong>2</strong></td><td>0＝ダウンロード前に通知／1＝自動インストールし再起動スケジュールを通知／2＝自動インストールし再起動（アクティブ時間を尊重）／3＝スケジュール時刻に自動インストールし再起動／4＝ユーザー制御なしで自動インストールし再起動／5＝自動更新を無効化</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-017</td><td><code>SetDisablePauseUXAccess</code></td><td>—</td><td>0＝許可／1＝無効（ユーザーの一時停止 UI へのアクセスを制御）</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+<tr><td class="id">WUP-018</td><td><code>AllowRebootlessUpdates</code></td><td>—</td><td>Hotpatch の実体となるポリシー。<strong>値域と既定値は原文未確認</strong>（イベント上は true／false）</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-13／S-15</td></tr>
+<tr><td class="id">WUP-019</td><td><code>EngagedRestartDeadline</code> 系</td><td>—</td><td><strong>値域・既定値ともに原文未確認</strong>（レガシ ポリシーとして列挙されるのみ）</td><td>—</td><td>ポリシー</td><td><span class="tag dt">未確認</span></td><td class="src">S-15</td></tr>
+
+<tr class="grp"><td colspan="8">ESU｜Windows 10 Extended Security Updates（16 件）</td></tr>
+<tr><td class="id">ESU-001</td><td>Windows 10 のサポート終了日</td><td>—</td><td><strong>2025-10-14</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-002</td><td>ESU の対象バージョン</td><td>—</td><td>Windows 10 <strong>バージョン 22H2</strong> で動作していること</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-003</td><td>ESU の最大期間（商用・教育）</td><td>—</td><td><strong>3 年</strong>（サポート終了から）</td><td>年</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-004</td><td>ESU 年 1 の開始</td><td>—</td><td><strong>2025 年 11 月</strong></td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-005</td><td>ESU 年 1 の価格（商用）</td><td>—</td><td><strong>61 USD／台</strong>（Microsoft ボリューム ライセンス プログラム）</td><td>USD/台</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-006</td><td>ESU の価格上昇率</td><td>—</td><td><strong>毎年 2 倍</strong>（最大 3 年）</td><td>倍</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-007</td><td>ESU の購入単位</td><td>—</td><td><strong>年単位のみ。</strong>6 か月などの部分期間は購入不可</td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-008</td><td>ESU の累積性</td><td>—</td><td><strong>年 2 から購入する場合、年 1 の分も支払う必要がある</strong></td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-009</td><td>ESU の最小購入数</td><td>—</td><td><strong>1 ライセンス</strong></td><td>ライセンス</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-010</td><td>ESU MAK の利用開始時期</td><td>—</td><td>ボリューム ライセンスで購入できるが、<strong>Microsoft 365 管理センターに表示される MAK は Windows 10 のサポート終了日まで使用できない</strong></td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-011</td><td>ESU が追加費用なしで付与される環境</td><td>—</td><td>Windows 365／Azure Virtual Desktop／Azure VM／Azure Dedicated Host／Azure VMware Solution／Nutanix Cloud Clusters on Azure／Azure Local／Azure Stack Hub／Azure Stack Edge（<strong>9 系統</strong>）</td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-012</td><td>Windows 365 接続エンドポイントの ESU</td><td>—</td><td>Windows 365 Cloud PC に接続する Windows 10 エンドポイントは、有効な Windows 365 SL があれば<strong>最大 3 年間 ESU の対象</strong></td><td>年</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-013</td><td>ESU に含まれないもの</td><td>—</td><td>新機能／顧客要求による非セキュリティ更新／設計変更要求／<strong>一般的なテクニカル サポート</strong></td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-014</td><td>ESU に含まれるサポートの範囲</td><td>—</td><td><strong>ESU 自体のライセンス認証・インストール・リグレッションのみ。</strong>技術サポートを受けるには別途サポート プラン（Microsoft Unified 等）が必要</td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-015</td><td>Windows 10 の更新の停止内容（2025-10-14 以降）</td><td>—</td><td>テクニカル サポート／機能更新・新機能／<strong>品質更新（セキュリティと信頼性の修正を含む）</strong>が提供されなくなる</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+<tr><td class="id">ESU-016</td><td>ESU で提供される更新の重大度</td><td>—</td><td><strong>緊急（Critical）と重要（Important）</strong>のセキュリティ更新（MSRC の重大度評価システムに基づく）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-16</td></tr>
+
+<tr class="grp"><td colspan="8">SEC｜セキュリティ基盤（VBS・Credential Guard・LSA）（30 件）</td></tr>
+<tr><td class="id">SEC-001</td><td>Credential Guard の既定有効化</td><td>有効</td><td><strong>Windows 11 22H2 以降および Windows Server 2025</strong> で、要件を満たすデバイスにおいて既定で有効</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-002</td><td>明示構成と既定有効化の優先順位</td><td>—</td><td><strong>明示的に構成された値が、再起動後に既定の有効化状態を上書きする</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-003</td><td>更新前に無効化されていたデバイスの扱い</td><td>—</td><td><strong>更新後も無効のまま</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-004</td><td>Credential Guard の有効化タイミング</td><td>—</td><td><strong>ドメイン参加の前、またはドメイン ユーザーの初回サインイン前</strong>に有効化すべき。参加後の有効化ではシークレットが既に侵害されている可能性がある</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-005</td><td><code>EnableVirtualizationBasedSecurity</code></td><td>未設定</td><td><code>HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard</code>／REG_DWORD／<strong>1＝VBS を有効化</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-006</td><td><code>RequirePlatformSecurityFeatures</code></td><td>未設定</td><td>同キー／REG_DWORD／<strong>1＝セキュア ブートを使用／3＝セキュア ブートと DMA 保護を使用</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-007</td><td><code>LsaCfgFlags</code>（Control\Lsa）</td><td>—</td><td><code>HKLM\SYSTEM\CurrentControlSet\Control\Lsa</code>／REG_DWORD／<strong>1＝UEFI ロック付きで有効／2＝ロックなしで有効／0＝無効</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-008</td><td><code>LsaCfgFlags</code>（Policies）</td><td>—</td><td><code>HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard</code>／REG_DWORD／0＝無効</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-009</td><td>レジストリによる無効化の注意</td><td>—</td><td><strong>値を削除しても無効にならない場合がある。値 0 を設定する必要がある</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-010</td><td>MDM での Credential Guard 設定</td><td>—</td><td>DeviceGuard Policy CSP：<code>EnableVirtualizationBasedSecurity</code>＝1、<code>LsaCfgFlags</code>＝1（UEFI ロック）／2（ロックなし）</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-011</td><td>GPO での Credential Guard 設定パス</td><td>—</td><td>コンピューターの構成 → 管理用テンプレート → システム → Device Guard →「仮想化ベースのセキュリティを有効にする」</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-012</td><td>リモート無効化を可能にする設定</td><td>—</td><td><strong>「Enabled without lock」（ロックなしで有効）</strong>を選ぶこと</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-013</td><td>UEFI ロック解除の要件</td><td>—</td><td><strong>マシンの物理的な存在（ファンクション キーの押下）が必要</strong>。<code>SecConfig.efi</code> と <code>bcdedit</code> による手順</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-014</td><td>UEFI ロック解除時の bcdedit GUID</td><td>—</td><td><code>{0cb3b571-2f2e-4343-a879-d86a476d7215}</code>、loadoptions <code>DISABLE-LSA-ISO</code></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-015</td><td>VM の Credential Guard 無効化（ホスト側）</td><td>—</td><td><code>Set-VMSecurity -VMName &lt;名前&gt; -VirtualizationBasedSecurityOptOut $true</code></td><td>—</td><td>VM</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-016</td><td>Credential Guard 動作確認（非推奨の方法）</td><td>—</td><td><strong>タスク マネージャーで <code>LsaIso.exe</code> を確認する方法は推奨されない</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-017</td><td>Credential Guard 動作確認（PowerShell）</td><td>—</td><td><code>(Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard).SecurityServicesRunning</code>：0＝無効、1＝有効</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-018</td><td>Credential Guard 関連イベント ID</td><td>—</td><td>ソース WinInit：<strong>13</strong>＝開始、<strong>14</strong>＝構成、<strong>15</strong>＝構成済みだがセキュア カーネル未実行、<strong>16</strong>＝起動失敗、<strong>17</strong>＝UEFI 構成読み取りエラー</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-019</td><td>イベント 14 の第 2 変数</td><td>—</td><td><strong>0＝保護モード／1＝テスト モード。常に 0 であるべき</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-17</td></tr>
+<tr><td class="id">SEC-020</td><td>本機の HVCI（メモリ整合性）状態</td><td>—</td><td><code>…\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity\Enabled</code> ＝ <strong>1</strong>（有効）</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SEC-021</td><td>本機の Credential Guard 状態</td><td>—</td><td><code>…\DeviceGuard\Scenarios\CredentialGuard\Enabled</code> ＝ <strong>0</strong>（本機は Pro のため）</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SEC-022</td><td>本機の <code>RunAsPPL</code>（LSA 保護）</td><td>—</td><td><strong>2</strong>（UEFI ロックなしで有効）</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SEC-023</td><td>本機の <code>RunAsPPLBoot</code></td><td>—</td><td><strong>2</strong></td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SEC-024</td><td>本機の <code>NoLMHash</code></td><td>—</td><td><strong>1</strong>（LM ハッシュを保存しない）</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SEC-025</td><td>本機の <code>LimitBlankPasswordUse</code></td><td>—</td><td><strong>1</strong>（空パスワードのローカル アカウントをコンソール ログオンに限定）</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SEC-026</td><td>本機の <code>RestrictAnonymousSAM</code></td><td>—</td><td><strong>1</strong>（SAM アカウントの匿名列挙を許可しない）</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SEC-027</td><td>本機の <code>RestrictAnonymous</code></td><td>—</td><td><strong>0</strong></td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SEC-028</td><td>本機の <code>LmCompatibilityLevel</code></td><td>—</td><td><strong>未設定</strong>（明示構成なし）</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SEC-029</td><td>本機の <code>UEFISecureBootEnabled</code></td><td>—</td><td><strong>0</strong>（本機はセキュア ブート無効。Insider 環境のため <code>SystemStartOptions</code> に <code>FLIGHTSIGNING</code> を含む）</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">SEC-030</td><td>本機の <code>ProtectionMode</code>（Session Manager）</td><td>—</td><td><strong>1</strong>（オブジェクト名前空間の既定保護が有効）</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">UAC｜UAC・Administrator protection（44 件）</td></tr>
+<tr><td class="id">UAC-001</td><td>UAC レジストリ キーのパス</td><td>—</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</code></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-002</td><td><code>EnableLUA</code></td><td><strong>1</strong></td><td>0＝無効／1＝有効（すべての管理者を管理者承認モードで実行する）。<strong>無効にすると Windows セキュリティが OS 全体のセキュリティ低下を通知する</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-003</td><td><code>ConsentPromptBehaviorAdmin</code></td><td><strong>5</strong></td><td>0＝プロンプトなしで昇格／1＝セキュア デスクトップで資格情報／2＝セキュア デスクトップで同意／3＝資格情報／4＝同意／5＝Windows 以外のバイナリに対して同意</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-004</td><td><code>ConsentPromptBehaviorUser</code></td><td><strong>3</strong></td><td>0＝昇格要求を自動的に拒否／1＝セキュア デスクトップで資格情報／3＝資格情報</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-005</td><td><code>PromptOnSecureDesktop</code></td><td><strong>1</strong></td><td>0＝無効／1＝有効（昇格時にセキュア デスクトップに切り替える）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-006</td><td><code>EnableVirtualization</code></td><td><strong>1</strong></td><td>0＝無効／1＝有効（ファイルとレジストリの書き込みエラーをユーザー別の場所に仮想化）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-007</td><td><code>FilterAdministratorToken</code></td><td><strong>0</strong></td><td>0＝無効／1＝有効（ビルトイン Administrator の管理者承認モード）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-008</td><td><code>EnableInstallerDetection</code></td><td><strong>0</strong>（Home のみ 1）</td><td>1＝有効／0＝無効。<strong>Intune 等の委任インストール技術を使う標準ユーザー環境では無効が推奨</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-009</td><td><code>ValidateAdminCodeSignatures</code></td><td><strong>0</strong></td><td>0＝無効／1＝有効（署名され検証された実行可能ファイルのみ昇格）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-010</td><td><code>EnableSecureUIAPaths</code></td><td><strong>1</strong></td><td>0＝無効／1＝有効（安全な場所の UIAccess アプリのみ昇格）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-011</td><td><code>EnableUIADesktopToggle</code></td><td><strong>0</strong></td><td>0＝無効／1＝有効（UIAccess アプリがセキュア デスクトップを使わず昇格を要求できる）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-012</td><td><code>InteractiveLogonFirst</code></td><td><strong>0</strong></td><td>0＝無効／1＝有効（キャッシュされたログオンよりネットワーク ログオンを優先）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-013</td><td>UIAccess の「安全な場所」</td><td>—</td><td><strong>3 か所のみ</strong>：<code>%ProgramFiles%</code>（サブフォルダー含む）、<code>%SystemRoot%\system32\</code>、<code>%ProgramFiles(x86)%</code>（サブフォルダー含む）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-014</td><td>UIAccess のデジタル署名検証</td><td>—</td><td><strong>設定の状態にかかわらず常に適用される</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-015</td><td>UAC の GPO パス</td><td>—</td><td>コンピューターの構成 → Windows の設定 → セキュリティの設定 → ローカル ポリシー → セキュリティ オプション</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-016</td><td>UAC の CSP</td><td>—</td><td>LocalPoliciesSecurityOptions Policy CSP（<code>UserAccountControl_*</code> の 10 設定）</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-19</td></tr>
+<tr><td class="id">UAC-017</td><td>昇格プロンプトの色分け（灰色）</td><td>—</td><td>Windows の管理アプリ、または<strong>検証済み発行元による署名アプリ</strong></td><td>—</td><td>UI</td><td><span class="tag fact">公式</span></td><td class="src">S-18</td></tr>
+<tr><td class="id">UAC-018</td><td>昇格プロンプトの色分け（黄色）</td><td>—</td><td><strong>未署名、または署名されているが信頼されていないアプリ</strong></td><td>—</td><td>UI</td><td><span class="tag fact">公式</span></td><td class="src">S-18</td></tr>
+<tr><td class="id">UAC-019</td><td>セキュア デスクトップへの貼り付け</td><td>—</td><td><span class="tag na">不可</span>（Windows Server 2019 以降。現行のサポート対象 Windows クライアントも同じ動作）</td><td>—</td><td>UI</td><td><span class="tag fact">公式</span></td><td class="src">S-18</td></tr>
+<tr><td class="id">UAC-020</td><td>Administrator protection の提供開始</td><td>—</td><td><strong>KB5120998</strong>（2026-08、Windows 11 24H2／25H2 用）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-021</td><td>Administrator protection の既定状態</td><td><strong>オフ</strong></td><td>企業ではカスタム OMA-URI で有効化する</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-022</td><td>Administrator protection の対応エディション</td><td>—</td><td>Windows 11 <strong>Home、Pro、Enterprise、Education</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-023</td><td>Administrator protection の非対応環境</td><td>—</td><td><strong>Windows 365 Cloud PC、Azure Virtual Desktop セッション ホスト、Windows Server エディション</strong>（将来対応予定）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-024</td><td><code>TypeOfAdminApprovalMode</code></td><td>1</td><td>1＝従来の管理者承認モード／<strong>2＝Administrator protection による管理者承認モード</strong>。数値定義は公式ページに未記載</td><td>—</td><td>端末</td><td><span class="tag est">推測</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-025</td><td>Administrator protection の CSP 設定名</td><td>—</td><td><code>UserAccountControl_TypeOfAdminApprovalMode</code>（有効化）、<code>UserAccountControl_BehaviorOfTheElevationPromptForAdministratorProtection</code>（プロンプト種別）</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-026</td><td>Administrator protection の GPO 名</td><td>—</td><td>「ユーザー アカウント制御: 管理者承認モードの種類を構成する」→「Admin Approval Mode with Administrator protection」</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-027</td><td>Administrator protection の有効化に必要な操作</td><td>—</td><td><strong>再起動が必要</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-028</td><td>Administrator protection の認証方式</td><td>—</td><td><strong>Windows Hello 統合認証</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-029</td><td>Administrator protection の管理者トークン</td><td>—</td><td><strong>隠しのシステム生成・プロファイル分離されたユーザー アカウント</strong>で分離された管理者トークンを作成。<strong>プロセス終了時に破棄される</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-030</td><td>Administrator protection の ETW プロバイダー</td><td>—</td><td><strong>Microsoft-Windows-LUA</strong>、GUID <code>{93c05d69-51a3-485e-877f-1806a8731346}</code></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-031</td><td>Administrator protection のイベント ID（承認）</td><td>—</td><td><strong>15031</strong>（Elevation Approved）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-032</td><td>Administrator protection のイベント ID（拒否・失敗）</td><td>—</td><td><strong>15032</strong>（Elevation Denied/Fail：拒否・失敗・タイムアウト）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-033</td><td>記録される情報</td><td>—</td><td>ユーザーの SID／アプリ名とパス／昇格の結果／使用されたシステム管理アカウント／認証方法（パスワード・PIN・Windows Hello）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-034</td><td>有効化を避けるべきケース</td><td>—</td><td>Windows 365 Cloud PC／AVD セッション ホスト／<strong>Hyper-V または WSL を必要とするデバイス</strong>／プロファイル間で Edge 拡張機能・共有ファイルにアクセスできないアプリ</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-035</td><td>昇格セッションでの SSO</td><td>—</td><td><strong>標準セッションの SSO 資格情報は引き継がれない。</strong>ドメイン／クラウド認証は昇格セッション内で再確立が必要</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-036</td><td>昇格アプリからのネットワーク ドライブ アクセス</td><td>—</td><td><strong>アクセス不可。</strong>ユーザー コンテキストでインストールするか、インストール ファイルをローカル ドライブにコピーしてから昇格する</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-037</td><td>アプリ設定データの引き継ぎ</td><td>—</td><td><strong>通常（非昇格）プロファイルと昇格プロファイルの間で引き継がれない</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-038</td><td>「最上位の特権で実行」するタスク・スクリプト</td><td>—</td><td><strong>ローカル SYSTEM または専用サービス アカウントを使うよう設計し直す必要がある</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-039</td><td>ドメイン ユーザーのリモート昇格ポリシー</td><td>無効</td><td><code>UserAccountControl_AllowRemoteLogonWithElevatedPrivilegesForDomainUsersInTheLocalAdministratorsGroupWhenAdministratorProtectionIsEnabled</code>：<strong>無効（既定）＝昇格なしでリモート ログオン／有効＝従来の UAC 動作</strong></td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-040</td><td>指定ユーザー・グループのみリモート昇格を許可</td><td>—</td><td><code>UserAccountControl_AllowRemoteLogonWithElevatedPrivilegesForSpecifiedDomainUsersAndGroupsWhenAdministratorProtectionIsEnabled</code></td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-041</td><td>インストール後にアイコンが出ないアプリの対処</td><td>—</td><td><code>AppData\Roaming\Microsoft\Windows\Start Menu\Programs\&lt;App name&gt;</code> を手動で辿る</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-20</td></tr>
+<tr><td class="id">UAC-042</td><td>本機の <code>ConsentPromptBehaviorAdmin</code></td><td>—</td><td><strong>2</strong>（公式既定値 5 と異なる）。原因は特定できていない</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">UAC-043</td><td>本機の <code>TypeOfAdminApprovalMode</code></td><td>—</td><td><strong>1</strong>（従来の管理者承認モード＝Administrator protection 無効）</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">UAC-044</td><td>本機の <code>LocalAccountTokenFilterPolicy</code></td><td>—</td><td><strong>未設定</strong></td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">BDE｜BitLocker・暗号化（24 件）</td></tr>
+<tr><td class="id">BDE-001</td><td>BitLocker 有効化の対応エディション</td><td>—</td><td>Windows Pro／Enterprise／Pro Education・SE／Education</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-002</td><td>デバイス暗号化の対応バージョン</td><td>—</td><td><strong>すべての Windows バージョンで利用可能</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-003</td><td>デバイス暗号化の前提条件（24H2 より前）</td><td>—</td><td>モダン スタンバイまたは HSTI セキュリティ要件を満たし、DMA アクセス可能な外部ポートがないこと</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-004</td><td>デバイス暗号化の前提条件（24H2 以降）</td><td>—</td><td><strong>DMA と HSTI／モダン スタンバイの前提条件が削除された。</strong>対象デバイスが大幅に増加</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-005</td><td>デバイス暗号化の対象ドライブ</td><td>—</td><td>OS ドライブと固定データ ドライブのみ。<span class="tag na">外部／USB ドライブは対象外</span></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-006</td><td>デバイス暗号化の既定の暗号化方式</td><td>—</td><td><strong>XTS-AES 128 ビット</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-007</td><td>暗号化方式・暗号強度の変更</td><td>—</td><td><strong>既に暗号化されている場合、まず復号する必要がある</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-008</td><td>ESP を使った暗号化方式の制御</td><td>—</td><td>登録ステータス ページ（ESP）のデバイス構成フェーズ完了まで BitLocker は暗号化を開始しない。<strong>これにより既定方式での暗号化開始を防げる</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-009</td><td>Entra 参加デバイスのクリア キー削除条件</td><td>—</td><td>ユーザーが Entra ID に認証 → 回復パスワード自動作成 → Entra ID にバックアップ → TPM 保護機能作成 → <strong>クリア キー削除</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-010</td><td>AD DS 参加デバイスのクリア キー削除条件</td><td>—</td><td>ドメイン参加時に回復パスワード自動作成 → AD DS にバックアップ → TPM 保護機能作成 → クリア キー削除</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-011</td><td>ローカル アカウントのみの場合</td><td>—</td><td><strong>データは暗号化されているが保護されない状態のままになる</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-012</td><td>回復キーのバックアップに必要なポリシー</td><td>—</td><td>「BitLocker で保護されたオペレーティング システム ドライブを回復する方法を選択する」</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-013</td><td>デバイス暗号化の抑止</td><td>—</td><td><code>HKLM\SYSTEM\CurrentControlSet\Control\BitLocker</code> の <code>PreventDeviceEncryption</code>（REG_DWORD）＝<strong>0x1</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-014</td><td>デバイス暗号化をオフにした後の動作</td><td>—</td><td><strong>以後自動的に再有効化されない。</strong>ユーザーが設定から手動で有効にする必要がある</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-015</td><td>後から要件を満たした場合の動作</td><td>—</td><td>セキュア ブートを有効にするなどで要件を満たすと、<strong>検出し次第 BitLocker を自動的に有効化する</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-016</td><td>デバイス暗号化の要件確認方法</td><td>—</td><td><code>msinfo32.exe</code> の「デバイス暗号化のサポート」が<strong>「前提条件を満たしています」</strong>と表示されること</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-017</td><td>暗号化中のユーザー操作の影響</td><td>—</td><td>ユーザー操作を検出すると<strong>暗号化が遅延または一時停止される場合がある</strong>（特にバッテリー駆動時）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-018</td><td>システム ドライブの推奨サイズ</td><td>—</td><td><strong>約 350 MB</strong>。BitLocker 有効化後に<strong>約 250 MB の空き</strong>が必要</td><td>MB</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-019</td><td>システム ドライブのファイル システム</td><td>—</td><td>UEFI ファームウェア：<strong>FAT32</strong>／BIOS ファームウェア：<strong>NTFS</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-020</td><td>OS ドライブのファイル システム</td><td>—</td><td><strong>NTFS</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-021</td><td>BitLocker のパスワード オプション</td><td>無効</td><td><strong>既定で無効。</strong>パスワード ロックアウト ロジックがなくブルート フォース攻撃の対象になるため推奨されない</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-022</td><td>TPM なしデバイスでの BitLocker</td><td>—</td><td>リムーバブル ドライブへの<strong>スタートアップ キー保存が必須</strong>。プリブートのシステム整合性検証は行われない</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-023</td><td>レガシ BIOS から UEFI への変更時の注意</td><td>—</td><td><strong>レガシ モードでインストールした OS は、BIOS モードを UEFI に変更すると起動しなくなる。</strong>事前に <code>mbr2gpt.exe</code> を使用する</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-21</td></tr>
+<tr><td class="id">BDE-024</td><td>Personal Data Encryption (PDE) の対応エディション</td><td>—</td><td><strong>Enterprise のみ</strong>（Windows Hello for Business で暗号化キーをユーザー資格情報に結び付ける）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-03</td></tr>
+
+<tr class="grp"><td colspan="8">APP｜アプリケーション制御（10 件）</td></tr>
+<tr><td class="id">APP-001</td><td>AppLocker のエディション制限（現行）</td><td>—</td><td><strong>KB5024351 以降、Windows 10 2004 以降と全 Windows 11 でエディション制限なし</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-22</td></tr>
+<tr><td class="id">APP-002</td><td>AppLocker のエディション制限（2004 より前）</td><td>—</td><td>GP 経由は Enterprise／Server エディションのみ。<strong>MDM 経由は全エディションでサポート</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-22</td></tr>
+<tr><td class="id">APP-003</td><td>AppLocker のルール コレクション</td><td>—</td><td><strong>5 種</strong>：パッケージ アプリ／実行可能ファイル／Windows インストーラー／スクリプト／DLL</td><td>種</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-22</td></tr>
+<tr><td class="id">APP-004</td><td>AppLocker の利用に必要なもの</td><td>—</td><td>ルール作成用のサポート対象 OS デバイス／GP 展開時は GPMC または RSAT を備えたデバイス 1 台以上／ルールを適用するサポート対象 OS デバイス</td><td>—</td><td>組織</td><td><span class="tag fact">公式</span></td><td class="src">S-22</td></tr>
+<tr><td class="id">APP-005</td><td>Windows 8.1 Pro での AppLocker</td><td>—</td><td>構成は可能だが<span class="tag na">適用（enforce）は不可</span></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-22</td></tr>
+<tr><td class="id">APP-006</td><td>App Control for Business への改称</td><td>—</td><td>従来の Windows Defender Application Control（WDAC）が App Control for Business に改称され、AppLocker はその配下の文書群に統合されている</td><td>—</td><td>製品</td><td><span class="tag meas">文書構造</span></td><td class="src">S-22</td></tr>
+<tr><td class="id">APP-007</td><td>Software Restriction Policies (SRP)</td><td>—</td><td><span class="tag dt">非推奨</span>（1803）。代替は AppLocker または App Control for Business</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">APP-008</td><td>MDAG 非対応ブラウザーのブロック方法</td><td>—</td><td><strong>AppLocker ポリシーまたは Microsoft Edge 管理サービス</strong>の利用が推奨される（MDAG 廃止に伴う案内）</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">APP-009</td><td>受信トレイ アプリ削除ポリシーの対象</td><td>—</td><td><code>RemoveDefaultMicrosoftStorePackages</code>。<strong>25H2 以降の Enterprise・Education エディションのみ</strong></td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">APP-010</td><td>Smart App Control のエディション要件・既定状態</td><td>—</td><td>本調査では原文を確認していない</td><td>—</td><td>端末</td><td><span class="tag dt">未確認</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">IDN｜ID・サインイン（13 件）</td></tr>
+<tr><td class="id">IDN-001</td><td>Windows Hello の生体認証要件</td><td>—</td><td>近赤外線（IR）イメージング対応カメラ、または指紋リーダー</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">IDN-002</td><td>生体センサーがない場合の Windows Hello</td><td>—</td><td>PIN または<strong>携帯可能な Microsoft 互換セキュリティ キー</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-07</td></tr>
+<tr><td class="id">IDN-003</td><td>Recall に必要な ESS 登録</td><td>—</td><td><strong>顔認識または指紋のうち少なくとも 1 つの生体サインイン オプションを有効にして ESS に登録</strong>する必要がある</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">IDN-004</td><td>Recall の暗号化キー保護</td><td>—</td><td>TPM により保護され、<strong>ユーザーの Windows Hello ESS ID に結び付く</strong>。使用は <strong>VBS エンクレーブ</strong>内の操作に限定</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">IDN-005</td><td>Windows Hello UI の変更（25H2）</td><td>—</td><td>複数の認証フローにまたがる高速・明確なコミュニケーションをサポートするよう再設計</td><td>—</td><td>UI</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">IDN-006</td><td>パスキー資格情報 UI の変更（25H2）</td><td>—</td><td>パスキーや接続済みデバイスなどの認証オプション間の切り替えが容易に</td><td>—</td><td>UI</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">IDN-007</td><td>MPR 通知のパスワード ペイロード（24H2）</td><td>無効</td><td><strong>24H2 以降、グループ ポリシーにより既定で無効。</strong>含めるには <code>EnableMPRNotifications</code> ポリシーを有効にする</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">IDN-008</td><td>NPLogonNotify／NPPasswordChangeNotify の将来</td><td>—</td><td><span class="tag dt">非推奨</span>。将来のリリースで削除される可能性がある</td><td>—</td><td>API</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">IDN-009</td><td>本機の <code>CachedLogonsCount</code></td><td>—</td><td><strong>10</strong>（Winlogon キー）</td><td>回</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">IDN-010</td><td>本機の <code>PasswordExpiryWarning</code></td><td>—</td><td><strong>5</strong>（日）</td><td>日</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">IDN-011</td><td>本機の <code>ScRemoveOption</code></td><td>—</td><td><strong>0</strong>（スマート カード取り外し時に何もしない）</td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">IDN-012</td><td>本機の <code>AutoAdminLogon</code></td><td>—</td><td><strong>未設定</strong></td><td>—</td><td>端末</td><td><span class="tag meas">実機</span></td><td class="src">—</td></tr>
+<tr><td class="id">IDN-013</td><td>Windows LAPS の仕様</td><td>—</td><td>本調査では原文を確認していない</td><td>—</td><td>端末</td><td><span class="tag dt">未確認</span></td><td class="src">—</td></tr>
+
+<tr class="grp"><td colspan="8">NET｜ネットワーク・SMB（23 件）</td></tr>
+<tr><td class="id">NET-001</td><td>SMB 3.1.1 の既定暗号化スイート</td><td>—</td><td><strong>AES-128-GCM</strong>（セキュリティと性能のバランス）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-002</td><td>Windows 11 で追加された暗号化スイート</td><td>—</td><td><strong>AES-256-GCM と AES-256-CCM</strong>（Windows Server 2022 と同時）。対応相手には自動でネゴシエート</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-003</td><td>引き続きサポートされる暗号化スイート</td><td>—</td><td>AES-128-GCM、AES-128-CCM</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-004</td><td>Windows 11 で追加された署名アルゴリズム</td><td>—</td><td><strong>AES-128-GMAC</strong>（SMB 3.1.1 用）。AES-128-CMAC も引き続きサポート</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-005</td><td>SMB 3.0／3.02 の署名アルゴリズム</td><td>—</td><td>AES-CMAC（SMB 2.0 は HMAC-SHA256）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-006</td><td><code>RejectUnencryptedAccess</code> の既定値</td><td><strong>$true</strong></td><td>$true＝暗号化対応の SMB 3.x クライアントのみ許可（SMB 1.0 も拒否）／$false＝非暗号化アクセスを許可（<strong>非推奨</strong>）</td><td>—</td><td>サーバー</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-007</td><td>SMB 暗号化有効時に許可されるクライアント</td><td>—</td><td><strong>SMB 3.0／3.02／3.1.1 のみ</strong></td><td>—</td><td>サーバー</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-008</td><td>事前認証整合性（preauthentication integrity）</td><td>—</td><td><strong>SMB 3.1.1 の必須機能。</strong>Negotiate／Session Setup メッセージの改ざんを暗号学的ハッシュで防ぐ</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-009</td><td>事前認証整合性で防げないダウングレード</td><td>—</td><td><strong>SMB 1.0 へのダウングレードは防げない</strong>（SMB 2.x へのダウングレードは防げる）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-010</td><td>ダウングレード検出時のイベント ID</td><td>—</td><td><strong>1005</strong>（Microsoft-Windows-SmbServer/Operational）</td><td>—</td><td>サーバー</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-011</td><td>非対応クライアントのアクセス拒否イベント ID</td><td>—</td><td><strong>1003</strong>（Microsoft-Windows-SmbServer/Operational）。クライアントには「アクセスが拒否されました」</td><td>—</td><td>サーバー</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-012</td><td>SMB 1.0 の既定インストール</td><td>—</td><td><strong>Windows 10 バージョン 1709／Windows Server version 1709 以降、既定でインストールされない</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-013</td><td>SMB 暗号化と保存時の暗号化</td><td>—</td><td><strong>SMB 暗号化は保存時のセキュリティを対象としない。</strong>保存時の保護は BitLocker が担当</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-014</td><td>SMB 暗号化と EFS／BitLocker の関係</td><td>—</td><td><strong>いずれとも無関係</strong>。SMB 暗号化は EFS や BitLocker を必要とせず依存もしない</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-015</td><td>WAN 高速化装置との相性</td><td>—</td><td><strong>組織が WAN アクセラレーション アプライアンスを使用している場合、共有やサーバーへのアクセスで問題が発生する可能性がある</strong></td><td>—</td><td>NW</td><td><span class="tag fact">公式</span></td><td class="src">S-23</td></tr>
+<tr><td class="id">NET-016</td><td>NTLMv1 の状態</td><td>—</td><td><strong>Windows 11 24H2 および Windows Server 2025 以降で削除</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-24</td></tr>
+<tr><td class="id">NET-017</td><td>DES の状態</td><td>—</td><td><strong>24H2 以降および Windows Server 2025 以降で削除</strong>（Windows 7／Server 2008 R2 以降は既定で無効だった）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-24</td></tr>
+<tr><td class="id">NET-018</td><td>NTLM 全体の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2024-06）。LANMAN／NTLMv1／NTLMv2 を含む。<strong>Negotiate への置き換えが推奨</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">NET-019</td><td>TLS 1.0／1.1 の既定状態</td><td>無効</td><td><strong>2023 年 9 月の Insider ビルド以降、既定で無効。</strong>必要な組織は再有効化が可能</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">NET-020</td><td>TLS サーバー認証証明書の最小 RSA 鍵長</td><td>—</td><td><strong>2048 ビット以上</strong>。エンタープライズ／テスト CA が発行した証明書は影響を受けない（ただし更新が推奨）</td><td>bit</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">NET-021</td><td>IPv4/6 移行技術の既定状態</td><td>無効</td><td>6to4：1607 以降無効／ISATAP：1703 以降無効／Teredo：1803 以降無効／Direct Tunnels：常に無効。<strong>ネイティブ IPv6 の使用が推奨</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">NET-022</td><td>Wi-Fi の WEP／TKIP</td><td>—</td><td><span class="tag dt">非推奨</span>。1903 以降は接続時に警告。<strong>将来のリリースで接続自体が許可されなくなる</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">NET-023</td><td>DirectAccess の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2024-06）。<strong>Always On VPN への移行が推奨</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+
+<tr class="grp"><td colspan="8">AIF｜AI 機能・Recall（38 件）</td></tr>
+<tr><td class="id">AIF-001</td><td>管理対象デバイスでの Recall の既定状態</td><td>—</td><td><strong>既定で無効かつ削除されている</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-002</td><td>非管理対象デバイスでの Recall の既定状態</td><td>—</td><td><strong>既定で利用可能</strong>（ただしスナップショット保存はユーザーのオプトインが必要）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-003</td><td>管理者によるスナップショット保存の強制</td><td>—</td><td><span class="tag na">不可</span>。<strong>ユーザーの明示的オプトイン同意が必須</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-004</td><td>Recall 有効化に必要な空き容量</td><td>—</td><td><strong>50 GB 以上</strong></td><td>GB</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-005</td><td>スナップショット保存が自動停止する空き容量</td><td>—</td><td><strong>25 GB 未満</strong></td><td>GB</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-006</td><td>ストレージ割り当て既定値（256 GB デバイス）</td><td>—</td><td><strong>25 GB</strong></td><td>GB</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-007</td><td>ストレージ割り当て既定値（512 GB デバイス）</td><td>—</td><td><strong>75 GB</strong></td><td>GB</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-008</td><td>ストレージ割り当て既定値（1 TB 以上のデバイス）</td><td>—</td><td><strong>150 GB</strong></td><td>GB</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-009</td><td>ストレージ ポリシーの設定可能値</td><td>—</td><td><strong>10／25／50／75／100／150 GB</strong> のいずれか</td><td>GB</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-010</td><td>保持期間ポリシーの設定可能値</td><td>—</td><td><strong>30／60／90／180 日</strong> のいずれか。未構成時は上限到達まで削除されない</td><td>日</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-011</td><td>ストレージ上限到達時の動作</td><td>—</td><td><strong>古いスナップショットから削除される</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-012</td><td>ストレージ・フィルター系ポリシーの対応エディション</td><td>—</td><td><strong>Enterprise および Education のみ</strong></td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-013</td><td><code>AllowRecallEnablement</code></td><td>—</td><td>Device スコープ。<strong>無効にすると Recall のビットが削除され、既存スナップショットも削除される</strong>（削除には再起動が必要）</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-014</td><td><code>DisableAIDataAnalysis</code></td><td>—</td><td>Device／User スコープ。<strong>有効にすると既存スナップショットが削除される</strong></td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-015</td><td><code>SetMaximumStorageSpaceForRecallSnapshots</code></td><td>—</td><td>Device／User。Enterprise・Education のみ</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-016</td><td><code>SetMaximumStorageDurationForRecallSnapshots</code></td><td>—</td><td>Device／User。Enterprise・Education のみ</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-017</td><td><code>SetDenyUriListForRecall</code></td><td>—</td><td>セミコロン区切り、<strong>URL スキーム必須</strong>（<code>http://</code>、<code>https://www.</code> 等）。<code>edge://</code>・<code>chrome://</code> は既定でフィルター。<strong>変更は再起動後に有効</strong></td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-018</td><td><code>SetDenyAppListForRecall</code></td><td>—</td><td>セミコロン区切り。AUMID または実行ファイル名。<strong>変更は再起動後に有効</strong></td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-019</td><td><code>SetDataLossPreventionProvider</code></td><td>—</td><td>Purview の例：<code>key:HKEY_LOCAL_MACHINE\software\microsoft\windows defender; value:InstallLocation; binary:endpointdlp.dll; minversion:4.18.25080.5</code></td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-020</td><td>対応 DLP プロバイダー</td><td>—</td><td><strong>現時点で Microsoft Purview のみ</strong>（他ベンダー向けに公開 API あり）</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-021</td><td>DLP 適用の粒度</td><td>—</td><td><strong>ウィンドウ単位。</strong>機微データを含むウィンドウのみ削除し、スナップショットの残りは保持する</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-022</td><td><code>AllowRecallExport</code></td><td>無効</td><td><strong>欧州経済領域（EEA）のデバイスにのみ適用。</strong>変更は再起動後に有効</td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-023</td><td>エクスポートの種類</td><td>—</td><td>過去分の単発エクスポート（<strong>直近 7 日／30 日／すべて</strong>）と、継続エクスポート（<strong>30 日ごとに有効である旨を通知</strong>）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-024</td><td>機微情報フィルタリングの既定状態</td><td>有効</td><td>NPU と Microsoft Classification Engine（Purview と同じ技術）を使用。<strong>機微情報が検出されたスナップショットは保存されない</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-025</td><td>Recall の最適化言語</td><td>—</td><td>英語、中国語（簡体字）、フランス語、ドイツ語、<strong>日本語</strong>、スペイン語（<strong>6 言語</strong>）</td><td>言語</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-026</td><td>Recall がサポートする URL フィルター対応ブラウザー</td><td>—</td><td>Microsoft Edge／Firefox／Opera／Google Chrome（サイト指定と プライベート閲覧の両方をフィルター）。<strong>その他の Chromium 系（124 以降）はプライベート閲覧のみ</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-027</td><td>既定でフィルターされるリモート デスクトップ クライアント</td><td>—</td><td>mstsc.exe／VMConnect.exe／Azure Virtual Desktop（MSI）／RAIL。<strong>画面キャプチャ保護を実装していないクライアントは保存される</strong></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-028</td><td>Recall パッケージが自動展開されない場合の対処</td><td>—</td><td><code>Enable-WindowsOptionalFeature -Online -FeatureName "Recall"</code>（将来の更新で修正予定）</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-029</td><td>ユーザーによる Recall ビットの削除</td><td>—</td><td><code>Disable-WindowsOptionalFeature -Online -FeatureName "Recall" -Remove</code></td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-030</td><td>Recall が保存しないコンテンツ</td><td>—</td><td><strong>DRM コンテンツ</strong>／音声／連続的なビデオ／ゲーム モード有効時のゲーム映像</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-031</td><td>アプリ側でスナップショットから除外する方法</td><td>—</td><td><code>SetWindowDisplayAffinity</code> に <code>WDA_EXCLUDEFROMCAPTURE</code> を設定する</td><td>—</td><td>API</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-032</td><td>Recall 用の条件付きアクセス ポリシー</td><td>—</td><td><strong>非管理対象デバイス向けの組み込みポリシーは、Intune にも Entra にも現時点で存在しない</strong></td><td>—</td><td>テナント</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-033</td><td>Click to Do ポリシーと Recall の関係</td><td>—</td><td><strong>Click to Do を管理するポリシーは、Recall 内の Click to Do には影響しない</strong></td><td>—</td><td>ポリシー</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-034</td><td>Recall のクラウド送信</td><td>—</td><td><strong>スナップショットは Microsoft に送信されない。</strong>AI 処理はローカルで行われ、スナップショットはローカル デバイスにのみ保存される</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-035</td><td>Recall がインターネットから取得するもの</td><td>—</td><td>スナップショットの URL のトップレベル ドメインから <strong>favicon（サイト アイコン）やメタデータ</strong>を取得する場合がある</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-036</td><td>IT 管理者によるスナップショット閲覧</td><td>—</td><td><span class="tag na">不可</span>。Microsoft も閲覧できない。同一デバイスの他ユーザーとも共有されない</td><td>—</td><td>端末</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-037</td><td>Recall の起動用プロトコル URI</td><td>—</td><td><code>ms-recall</code>（呼び出すと Recall が開き、画面のスナップショットを取得する）</td><td>—</td><td>API</td><td><span class="tag fact">公式</span></td><td class="src">S-10</td></tr>
+<tr><td class="id">AIF-038</td><td>設定 → プライバシーとセキュリティ → テキストと画像の生成</td><td>—</td><td>Windows 提供のオンデバイス生成 AI モデルを最近使用したアプリを表示し、<strong>利用を許可するアプリをユーザーが選択できる</strong></td><td>—</td><td>UI</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+
+<tr class="grp"><td colspan="8">DEP｜非推奨・削除（33 件）</td></tr>
+<tr><td class="id">DEP-001</td><td>WMIC の削除時期</td><td>—</td><td><strong>2026-08。</strong>24H2 以降から削除され、FoD としても提供されない。WMI 自体は影響なし</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08／S-24</td></tr>
+<tr><td class="id">DEP-002</td><td>WMIC と 25H2 機能更新</td><td>—</td><td><strong>25H2 の機能更新適用時に WMIC はアンインストールされる。</strong>オプション機能／DISM で再インストール可能だが非推奨</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-09</td></tr>
+<tr><td class="id">DEP-003</td><td>PowerShell 2.0 の削除時期</td><td>—</td><td><strong>2025-08</strong>（24H2）／Windows Server 2025 は 2025-09。25H2 でも削除。PowerShell 5.1・7.x は継続</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-24／S-09</td></tr>
+<tr><td class="id">DEP-004</td><td>Windows Information Protection (WIP) の削除</td><td>—</td><td><strong>24H2 以降で削除。</strong>代替は Purview Information Protection と Purview DLP</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08／S-24</td></tr>
+<tr><td class="id">DEP-005</td><td>MDAG for Edge の削除</td><td>—</td><td><strong>24H2 以降で利用不可</strong>（Windows Isolated App Launcher API を含む）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08／S-24</td></tr>
+<tr><td class="id">DEP-006</td><td>MDAG for Office の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2023-11）。代替は Defender for Endpoint の ASR ルール＋保護ビュー＋WDAC</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-007</td><td>WordPad の削除</td><td>—</td><td><strong>24H2 以降、全エディションから削除</strong>（Windows Server 2025 も同様）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08／S-24</td></tr>
+<tr><td class="id">DEP-008</td><td>Windows Mixed Reality の削除</td><td>—</td><td><strong>24H2 で削除。</strong>23H2 に留まれば <strong>2026 年 11 月まで</strong> Steam で動作。以降は更新・サポートなし</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08／S-24</td></tr>
+<tr><td class="id">DEP-009</td><td>PNRP API の削除</td><td>—</td><td><strong>24H2 で削除。</strong>代替は DNS-SD と mDNS</td><td>—</td><td>API</td><td><span class="tag fact">公式</span></td><td class="src">S-24</td></tr>
+<tr><td class="id">DEP-010</td><td>VBScript の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2023-10）。<strong>将来のリリースで FoD として提供され、その後 OS から削除</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-011</td><td>MDOP の延長サポート終了</td><td>—</td><td><strong>2026-04-14</strong>（UE-V クライアントを含む）。App-V は 2024-11 に非推奨を解除</td><td>—</td><td>製品</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-012</td><td>MSDT の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2023-01）。将来のリリースで削除予定</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-013</td><td>Steps Recorder (psr.exe) の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2023-11）。代替は Snipping Tool、Xbox Game Bar、Clipchamp</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-014</td><td>WebClient (WebDAV) サービスの状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2023-11）。<strong>既定で開始されない</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-015</td><td>リモート メールスロットの状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2023-11）。Insider ビルド 25314 で既定無効化</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-016</td><td>Computer Browser の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2023-11）。SMB1 削除に伴い Windows 10 で既定無効化済み</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-017</td><td>レガシ コンソール モードの状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2023-12）。<strong>将来のリリースで FoD となり、既定ではインストールされない</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-018</td><td>Driver Verifier GUI の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2024-05）。<code>verifier.exe</code>（コマンドライン）で代替</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-019</td><td>ダイナミック ディスクの状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2004）。<strong>将来のリリースで記憶域スペースに完全に置き換えられる</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-020</td><td>システム イメージ バックアップ (SIB) の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（1709）。<strong>フルディスク バックアップはサードパーティー製品を探すよう案内されている</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-021</td><td>Windows 音声認識の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2023-12）。代替は音声アクセス（22H2 以降、<strong>英語 5 ロケールのみ</strong>）</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-022</td><td>Adobe Type1 フォントの状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2024-08）。将来のリリースでサポート終了</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-023</td><td>3D Viewer の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2026-02）。<strong>2026-07-01 に Microsoft Store から削除</strong></td><td>—</td><td>アプリ</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-024</td><td>レガシ Web View／UWP HTML アプリ等の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2025-09）。<strong>具体的な提供終了日は未確定</strong>。WebView2／Chromium ベース PWA への移行が強く推奨</td><td>—</td><td>API</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-025</td><td>デバイス メタデータの状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2025-05）。代替は Driver Package Container Metadata</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-026</td><td>LPR／LPD の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（Windows Server 2012 で告知、2025-02 に再通知）。<strong>削除されると UNIX クライアントは接続・印刷できなくなる。</strong>UNIX 側は IPP を使用</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-027</td><td>Location History の状態</td><td>—</td><td><strong>2025-03-25 に削除</strong>（CFR で段階的に削除）。位置情報はローカルに保存されなくなり、設定項目も削除</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08／S-24</td></tr>
+<tr><td class="id">DEP-028</td><td>VBS エンクレーブ（23H2 以前）の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2025-04）。<strong>24H2 以降はサポート継続。</strong>EKU 1.3.6.1.4.1.311.76.57.1.15 で署名済みの既存エンクレーブは、再署名しない限り動作を継続</td><td>—</td><td>API</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-029</td><td>Suggested actions の状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2024-12）。将来の Windows 11 更新で削除</td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-030</td><td>32 ビット Arm 版 UWP アプリの状態</td><td>—</td><td><span class="tag dt">非推奨</span>（2023-01）。<strong>将来の Windows 11 リリースでサポートが削除される</strong>（Arm プロセッサ搭載機のみ該当）</td><td>—</td><td>アプリ</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+<tr><td class="id">DEP-031</td><td>Internet Explorer 11 の状態</td><td>—</td><td><strong>2022-06-15 に提供終了・サポート終了。</strong>レガシ サイトは Microsoft Edge の IE モードで利用</td><td>—</td><td>アプリ</td><td><span class="tag fact">公式</span></td><td class="src">S-24</td></tr>
+<tr><td class="id">DEP-032</td><td>Windows To Go の状態</td><td>—</td><td>1903 で非推奨、<strong>2004 で削除済み</strong></td><td>—</td><td>OS</td><td><span class="tag fact">公式</span></td><td class="src">S-24</td></tr>
+<tr><td class="id">DEP-033</td><td>非推奨情報の追跡方法</td><td>—</td><td>Microsoft Learn の RSS フィード。<strong><code>&amp;locale=ja-jp</code> に変更可能</strong></td><td>—</td><td>運用</td><td><span class="tag fact">公式</span></td><td class="src">S-08</td></tr>
+
+</tbody>
+</table>
+</div>
+
+<footer>
+<p>Windows 11 Enterprise パラメータシート（W11E-PARAM-2026-01 v1.0）／作成日 2026-09-19。<br>
+値は別冊A 出典一覧表の Microsoft 公式文書（参照日 2026-09-19）および本機（Windows 11 Pro 26H2 / 10.0.26300.9457）の実測に基づく。<br>
+数値は変更されうるため、別冊A の URL で最新の記載を確認すること。<span class="tag meas">実機</span> の行は本機 1 台の実測であり、一般的な既定値とは限らない。</p>
+</footer>
+
+<script>
+(function(){
+  var q = document.getElementById('q'),
+      grp = document.getElementById('grp'),
+      cnt = document.getElementById('count'),
+      rows = Array.prototype.slice.call(document.querySelectorAll('#ps tbody tr'));
+
+  function apply(){
+    var t = q.value.trim().toLowerCase(),
+        g = grp.value,
+        shown = 0;
+    rows.forEach(function(r){
+      if(r.classList.contains('grp')){
+        r.style.display = (t === '' && g === '') ? '' : 'none';
+        return;
+      }
+      var id = r.cells[0].textContent;
+      var okG = (g === '') || id.indexOf(g) === 0;
+      var okT = (t === '') || r.textContent.toLowerCase().indexOf(t) !== -1;
+      var ok = okG && okT;
+      r.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    cnt.textContent = shown + ' 件表示';
+  }
+  q.addEventListener('input', apply);
+  grp.addEventListener('change', apply);
+  apply();
+})();
+</script>
+
+</div>
+</body>
+</html>

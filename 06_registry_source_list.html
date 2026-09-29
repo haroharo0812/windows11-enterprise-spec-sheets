@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>別冊B レジストリ出典一覧表 — Windows レジストリ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊A 出典一覧表</a>
+  <a href="04_registry_spec.html">第III編 レジストリ技術仕様書</a>
+  <a href="05_registry_parameter_sheet.html">第IV編 レジストリ パラメータシート</a>
+  <a href="06_registry_source_list.html" class="current">別冊B レジストリ出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">APPENDIX B / REGISTRY SOURCE LIST</p>
+  <h1>Windows レジストリ<br>出典一覧表</h1>
+  <table>
+    <tr><th>文書番号</th><td>REG-SRC-2026-01（v1.0）</td></tr>
+    <tr><th>作成日・参照日</th><td>2026-09-19（すべての出典の参照日）</td></tr>
+    <tr><th>収録件数</th><td>21 件（Microsoft Learn 19 件／検索結果要約 2 件）</td></tr>
+    <tr><th>用途</th><td>第III編・第IV編の各記述の一次情報への追跡、<strong>および「公式に文書化されていない領域」の明示</strong></td></tr>
+  </table>
+</div>
+
+<div class="warn">
+<p><strong>本別冊の主目的は、出典の列挙だけではない。</strong>レジストリは仕様の全量が公開されていないため、<strong>「どこまでが公式に文書化されており、どこからが推測なのか」の境界を明示すること</strong>が本別冊のもう 1 つの役割である。第 4 章に公式に文書化されていない領域を、第 5 章に本書の推測箇所の一覧と検証方法を収録した。</p>
+</div>
+
+<h2>1. 出典の採用方針</h2>
+<ol>
+<li><strong>一次情報を優先</strong>：Microsoft Learn の記載を原則として採用した。例外は R-15（RegBack）と R-21（シンボリックリンク）の 2 件で、いずれも検索結果の要約のみを得ており、表の「取得方法」列に明記した。<strong>これらに依拠する記述は第III編・第IV編で <span class="tag dt">未確認</span> または <span class="tag est">推測</span> として扱っている。</strong></li>
+<li><strong>文書の古さを明示</strong>：レジストリの基盤仕様を扱う Win32 リファレンスの多くは <code>ms.date</code> が <strong>2018-05-31</strong> である。<code>updated_at</code> は 2025 年だが、これはプラットフォームの一括更新による可能性があり、<strong>内容の実質的な見直しが行われたことを意味しない</strong>。表に両方の日付を記載した。</li>
+<li><strong>公式文書間の不整合を隠さない</strong>：調査の過程で 5 件の不整合を確認した（第III編 26.3）。本別冊の第 3 章に、どの出典どうしが食い違っているかを整理した。</li>
+<li><strong>404 となった URL を記録する</strong>：<code>/windows/win32/sysinfo/run-and-runonce-registry-keys</code> は HTTP 404 を返し、代替の正規 URL を特定できなかった。<strong>推測で補わず、未確認として記録した</strong>（第 4 章）。</li>
+<li><strong>実機実測は出典ではない</strong>：本書の <span class="tag meas">実機</span> 表記は Windows 11 Pro 26H2（10.0.26300.9457、Insider Release Preview）1 台での非昇格の観測であり、<strong>出典 ID を付けず「—」と表記している</strong>。観測環境の特殊性（Insider ビルド、セキュア ブート無効、<code>FLIGHTSIGNING</code>）に留意すること。</li>
+<li><strong>採用しなかった情報</strong>：ハイブ ファイル（regf）のバイナリ形式に関する第三者の解析、レジストリ関連のセキュリティ研究記事、レジストリ「最適化」ツールの主張、コミュニティで流布する「高速化」設定。これらはいずれも値の根拠として採用していない。</li>
+</ol>
+
+<h2>2. 出典一覧</h2>
+
+<h3>2.1 基盤仕様（Win32 SysInfo）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:56px">ID</th><th style="width:230px">原題</th><th style="width:110px">文書更新日</th><th style="width:100px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">R-01</td><td>Registry Hives</td><td>2018-05-31<br>（更新 2025-03-11）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives</a><br>ハイブの定義、ユーザー プロファイル ハイブ、<strong>standard／latest 形式と standard のままのハイブ 4 つ</strong>、支援ファイルの場所（<code>%SystemRoot%\System32\Config</code>）、拡張子（なし／<code>.alt</code>／<code>.log</code>／<code>.sav</code>）の意味、<strong>標準ハイブと支援ファイルの対応表</strong></td></tr>
+<tr><td class="id">R-02</td><td>Predefined Keys</td><td>2018-05-31<br>（更新 2025-03-11）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/predefined-keys" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/sysinfo/predefined-keys</a><br>定義済みキー 9 種の説明、<strong>HKCU のマッピングがプロセス単位・初回参照時に確定し以後変わらないこと</strong>、<code>HKEY_USERS\.Default</code> へのフォールバック、<code>RegOpenCurrentUser</code> の使用、<strong>HKCU\Software\Classes を除く全エントリがローミング対象であること</strong>、HKCC が CurrentControlSet のエイリアスであること、<code>RegOverridePredefKey</code>／<code>RegDisablePredefinedCacheEx</code>、<strong>定義済みハンドルはスレッド セーフでないこと</strong></td></tr>
+<tr><td class="id">R-03</td><td>Registry value types</td><td>2023-02-08<br>（更新 2025-03-11）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-value-types" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/sysinfo/registry-value-types</a><br>winnt.h で定義される 11 種の値の型、<code>REG_LINK</code> と <code>REG_OPTION_CREATE_LINK</code> の関係、<strong>文字列値の終端 null に関する注意（読み取り時の確認、<code>strlen+1</code>、<code>REG_MULTI_SZ</code> の 2 重終端、長さ 0 の文字列を含められないこと）</strong>、エンディアンの説明</td></tr>
+<tr><td class="id">R-04</td><td>Registry element size limits</td><td>2022-07-22<br>（更新 2025-03-11）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-element-size-limits" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/sysinfo/registry-element-size-limits</a><br><strong>キー名 255 文字（絶対パス全体を含む）、値の名前 16,383 文字、値のサイズ（latest＝利用可能メモリ／standard＝1 MB）、ツリー 512 階層・1 回の API 呼び出しで 32 階層</strong>、2,048 バイト超の値をファイル化すべきこと、バックスラッシュのエスケープ</td></tr>
+<tr><td class="id">R-05</td><td>Registry Storage Space</td><td>2018-05-31<br>（更新 2025-04-15）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-storage-space" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/sysinfo/registry-storage-space</a><br>1〜2 KB 超はファイル化すべきこと、<strong>実行可能バイナリ コードをレジストリに格納してはならないこと</strong>、値エントリとキーの領域効率、<strong>レジストリ ファイルのビューはページ プールにマップされること</strong>、<strong>ハイブ最大 2 GB／System ハイブは x64 で物理メモリの 50%・最大 1.5 GB</strong>、<code>RegistrySizeLimit</code>（Windows 2000 の見出しの下）</td></tr>
+<tr><td class="id">R-06</td><td>Registry Key Security and Access Rights</td><td>2018-05-31<br>（更新 2025-03-11）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights</a><br><strong>既定のセキュリティ記述子の ACL は直接の親キーから継承されること</strong>、有効な標準アクセス権 4 種と <strong>SYNCHRONIZE 非サポート</strong>、固有アクセス権 12 種と数値、<code>SE_TAKE_OWNERSHIP_NAME</code> による対処、<code>ACCESS_SYSTEM_SECURITY</code>、regedit の［編集］→［アクセス許可］</td></tr>
+<tr><td class="id">R-07</td><td>Registry Virtualization</td><td>2018-05-31<br>（更新 2025-04-15）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-virtualization" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/sysinfo/registry-virtualization</a><br><strong>「暫定的な互換性技術であり将来の Windows から削除する意向」</strong>、仮想ストアの場所、Open／Write／Read 仮想化の 3 形態と<strong>仮想値の優先</strong>、<strong>有効・無効となる条件の全列挙</strong>、<strong>IPC に使った場合の具体的な失敗例</strong>、3 つの制御フラグと <code>reg flags</code> の実行例、<strong>仮想化監査イベント</strong></td></tr>
+<tr><td class="id">R-10</td><td>Registry files</td><td>2018-05-31<br>（更新 2025-04-15）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-files" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/sysinfo/registry-files</a><br>standard／latest 形式、<code>RegSaveKey</code>／<code>RegSaveKeyEx</code> と <code>REG_STANDARD_FORMAT</code>／<code>REG_LATEST_FORMAT</code>、<strong>ファイルの作成場所（ローカル＝プロセスの現在のディレクトリ／リモート＝<code>%systemroot%\system32</code>）とアーカイブ属性</strong>、<code>RegLoadKey</code>／<code>RegReplaceKey</code>／<code>RegRestoreKey</code>／<code>RegConnectRegistry</code> の動作の違い</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.2 WOW64（Win32 WinProg64）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:56px">ID</th><th style="width:230px">原題</th><th style="width:110px">文書更新日</th><th style="width:100px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">R-08</td><td>Registry Redirector</td><td>2018-05-31<br>（更新 2025-04-15）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/winprog64/registry-redirector" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/winprog64/registry-redirector</a><br>リダイレクターの役割、<strong>Windows 10 on ARM の 32 ビット ARM 用論理ビュー</strong>、<code>Wow6432Node</code>／<code>WowAA32Node</code>、<strong>物理位置はシステム予約であり直接アクセスすべきでないこと</strong>、<strong>レジストリ リフレクションが Windows 7／Server 2008 R2 以降で削除されたこと</strong>、<code>%ProgramFiles%</code>／<code>%commonprogramfiles%</code>／<code>system32</code> の自動置換と 4 つの適用条件</td></tr>
+<tr><td class="id">R-09</td><td>Registry Keys Affected by WOW64</td><td>2021-01-23<br>（更新 <strong>2025-10-23</strong>）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/winprog64/shared-registry-keys" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/winprog64/shared-registry-keys</a><br><strong>リダイレクト／共有／リフレクトの全対応表</strong>（HKLM・HKCU の約 45 キー）、<strong>「サブキーは親の動作を継承する。親が表にないキーは共有」の原則</strong>、WOW64 シンボリックリンク 4 種、<strong>HKCU が <code>HKU\[SID]</code> へのリンク、<code>HKU\[SID]\SOFTWARE\Classes</code> が <code>HKU\[SID]_Classes</code> へのリンクであること</strong>、HKCR のマージ ビューとリダイレクトの関係。<strong>本別冊の出典で最も更新が新しい（2025-10-23）</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.3 トラブルシューティング文書・コマンド リファレンス</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:56px">ID</th><th style="width:230px">原題</th><th style="width:110px">文書更新日</th><th style="width:100px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">R-11</td><td>Windows registry for advanced users<br>（KB 256986）</td><td><strong>2026-02-12</strong><br>（更新 2026-02-19）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users" target="_blank" rel="noopener">learn.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users</a><br>レジストリの定義（Microsoft Computer Dictionary 第 5 版）、ハイブと支援ファイルの表、<strong>定義済みキー 5 種の説明と HKCR のマージ／書き込み先の規則</strong>、<strong>データ型 11 種の説明（REG_RESOURCE_LIST ほか 3 種を含む）</strong>、値の名前・値の最大サイズ、<strong>「1 キーの全値の合計に 64K 制限」</strong>、バックアップと復元の手順、<code>%SystemRoot%\Repair</code>、編集手段 8 種、<strong>レジストリ エディターでできる 5 操作</strong>、<strong>リモート接続では HKU と HKLM の 2 つのみ表示されること</strong>、レジストリ編集の警告文。<strong>本別冊の出典で最も新しい実質更新（2026-02）</strong></td></tr>
+<tr><td class="id">R-12</td><td>reg commands</td><td>2017-10-16<br>（更新 2026-02-16）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg</a><br><strong>サブコマンド 11 種（add／compare／copy／delete／export／import／load／query／restore／save／unload）</strong>とそれぞれの説明、<strong>リモート操作ではパラメーターが制限される旨</strong>、<strong>「レジストリ エディターは標準の保護機構を迂回する」という警告文</strong>。<strong>この一覧に <code>flags</code> は含まれていない</strong></td></tr>
+<tr><td class="id">R-13</td><td>HKLM\SYSTEM\CurrentControlSet\Services Registry Tree</td><td>2024-09-18<br>（更新 2025-07-18）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-services-registry-tree" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-services-registry-tree</a><br>Services ツリーの役割と <code>DriverEntry</code> の <code>RegistryPath</code>、<strong><code>Start</code> 5 値・<code>Type</code> 4 値・<code>ErrorControl</code> 4 値の完全な定義</strong>、<code>ImagePath</code>／<code>DisplayName</code>／<code>Description</code>、<code>Parameters</code> と <code>Performance</code> サブキー、<code>IoOpenDriverRegistryKey</code>／<code>WdfDriverOpenParametersRegistryKey</code>。<strong>ページに <code>ai-usage: ai-assisted</code> のメタデータが付されている</strong></td></tr>
+<tr><td class="id">R-14</td><td>Memory Management Registry Keys</td><td>2018-05-31<br>（更新 2025-03-12）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/win32/memory/memory-management-registry-keys" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/win32/memory/memory-management-registry-keys</a><br>5 キー（<code>NonPagedPoolLimit</code>／<code>PagedPoolLimit</code>／<code>SessionSpaceLimit</code>／<code>SystemCacheLimit</code>／<code>SystemPtesLimit</code>）の説明、<strong>REG_DWORD・値域 0〜2,048 MB・既定 0（制限なし）</strong>、<strong>PAE 有効 2 MB／無効 4 MB の丸め境界</strong>、<strong>「64 ビット システムでは効果がない」</strong>、明示的に作成する必要があること</td></tr>
+<tr><td class="id">R-15</td><td>The system registry is no longer backed up to the RegBack folder starting in Windows 10 version 1803</td><td>未確認</td><td><strong>検索結果の要約のみ<br>（本文未取得）</strong></td>
+<td><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/system-registry-no-backed-up-regback-folder" target="_blank" rel="noopener">learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/system-registry-no-backed-up-regback-folder</a><br>1803 以降 RegBack への自動バックアップが停止したこと（理由は Windows のサイズ削減）、<code>EnablePeriodicBackup</code> のパス・名前・型・値、バックアップ対象 5 ハイブ、<code>RegIdleBackup</code> タスク、システムの復元の推奨。<strong>原文を取得していないため、第III編 25.2 と第IV編 BAK 区分では全項目を <span class="tag dt">未確認</span> として扱う</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.4 機能別文書（レジストリ値が公式に文書化されているもの）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:56px">ID</th><th style="width:230px">原題</th><th style="width:110px">文書更新日</th><th style="width:100px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">R-16</td><td>Configure Credential Guard</td><td>2026-03-29<br>（更新 2026-03-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure</a><br><code>HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard</code> の <code>EnableVirtualizationBasedSecurity</code>／<code>RequirePlatformSecurityFeatures</code>、<code>…\Control\Lsa</code> と <code>HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard</code> の <code>LsaCfgFlags</code>、<strong>「値を削除しても無効にならない場合があり、0 を設定する必要がある」</strong></td></tr>
+<tr><td class="id">R-17</td><td>User Account Control settings and configuration</td><td>2026-05-14<br>（更新 2026-05-15）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/settings-and-configuration" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/settings-and-configuration</a><br><strong><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System</code> 配下の UAC レジストリ値 11 種の名前・値・既定値の完全な表</strong>、GPO 名と既定値、CSP 名、<strong>UIAccess の「安全な場所」3 か所</strong>、署名検証が設定によらず常に適用される旨。<strong>本書で最も詳細にレジストリ値が文書化されている機能別ページ</strong></td></tr>
+<tr><td class="id">R-18</td><td>BitLocker Overview</td><td>2026-08-24<br>（更新 2026-08-24）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/</a><br><code>HKLM\SYSTEM\CurrentControlSet\Control\BitLocker</code> の <strong><code>PreventDeviceEncryption</code>（REG_DWORD、0x1＝自動デバイス暗号化を抑止）</strong></td></tr>
+<tr><td class="id">R-19</td><td>Use Hotpatch With Windows Quality Updates - Microsoft Intune</td><td>2026-01-13<br>（更新 2026-04-29）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-hotpatch" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-updates/windows/configure-hotpatch</a><br><code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management</code> の <strong><code>HotPatchRestrictions</code>（Arm64 で 1＝CHPE を無効化）</strong>、設定が更新をまたいで保持されること、再起動が必要なこと</td></tr>
+<tr><td class="id">R-20</td><td>Manage Recall for Windows clients</td><td>2025-12-10<br>（更新 2025-12-10）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/client-management/manage-recall" target="_blank" rel="noopener">learn.microsoft.com/en-us/windows/client-management/manage-recall</a><br>DLP プロバイダー指定の文字列に含まれるレジストリ参照：<code>key:HKEY_LOCAL_MACHINE\software\microsoft\windows defender; value:InstallLocation; binary:endpointdlp.dll; minversion:4.18.25080.5</code></td></tr>
+<tr><td class="id">R-21</td><td>レジストリ シンボリックリンクに関する第三者情報</td><td>—</td><td><strong>検索結果のみ<br>（本文未取得）</strong></td>
+<td>検索エンジン経由で複数の技術記事・セキュリティ研究を確認。<code>SymbolicLinkValue</code> という値の名前、<code>\Registry\</code> で始まる絶対パス、<strong>同一ハイブ内の制限（MS10-020 に由来するとされる）</strong>。<strong>Microsoft が統合的に解説した公式ページを特定できなかったため、第III編 12.2 と第IV編 LNK 区分では <span class="tag est">推測</span> として扱う</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>3. 公式文書間の不整合</h2>
+<p>調査の過程で、複数の Microsoft 公式文書のあいだに次の不整合を確認した。いずれも第III編の該当章に記載している。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:40px">#</th><th style="width:200px">論点</th><th style="width:150px">出典 A の記載</th><th style="width:150px">出典 B の記載</th><th>本書の扱い</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>HKCC の支援ファイル</td><td><strong>R-01</strong>：System, System.alt, System.log, System.sav</td><td><strong>R-11</strong>：上記＋Ntuser.dat, Ntuser.dat.log</td><td>両方を併記し、<strong>差異があることを明示</strong>（第III編 4.2、第IV編 HIV-008）</td></tr>
+<tr><td class="num">2</td><td>1 キーの値の合計サイズ</td><td><strong>R-11</strong>：<strong>64K 制限がある</strong></td><td><strong>R-04</strong>：記載なし</td><td>R-11 を採用しつつ、<strong>R-04 に記載がないことを明示</strong>（第III編 7.2、第IV編 LIM-008）</td></tr>
+<tr><td class="num">3</td><td><code>reg flags</code> の扱い</td><td><strong>R-07</strong>：実行例を掲載</td><td><strong>R-12</strong>：サブコマンド一覧に含まれない</td><td>R-07 を採用しつつ、<strong>R-12 に含まれないことを明示</strong>（第III編 24.2、第IV編 TOL-013／VIR-014）</td></tr>
+<tr><td class="num">4</td><td>WMIC の案内</td><td><strong>R-11</strong>：レジストリ編集手段として案内</td><td><strong>別冊A S-08／S-24</strong>：WMIC は 2026-08 に削除済み</td><td><strong>公式文書が現行の製品状態に追随していない例</strong>として明示（第III編 24.1、第IV編 TOL-018）</td></tr>
+<tr><td class="num">5</td><td>基盤文書の更新状況</td><td>R-01／R-02／R-06／R-07／R-08／R-10 の <code>ms.date</code> は <strong>2018-05-31</strong></td><td><code>updated_at</code> は 2025 年</td><td>両方を表に記載。<strong><code>updated_at</code> の更新が内容の実質的な見直しを意味するとは限らないことを明示</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>4. 公式に文書化されていない領域</h2>
+<p>本調査で「Microsoft の公式文書に体系的な説明が見つからなかった」領域を列挙する。<strong>これらは本書で <span class="tag est">推測</span> または <span class="tag dt">未確認</span> として扱っている。</strong></p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:40px">#</th><th style="width:270px">領域</th><th>状況と影響</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><strong>Run／RunOnce キーの仕様</strong></td><td><code>/windows/win32/sysinfo/run-and-runonce-registry-keys</code> が <strong>HTTP 404</strong>。代替の正規 URL を特定できなかった。実行順序、接頭辞（<code>!</code>／<code>*</code>）、RunOnce の自動削除、RunOnceEx、セーフ モードの扱いがすべて未確認。<strong>本書で最も検証優先度が高い</strong></td></tr>
+<tr><td class="num">2</td><td><code>HKLM\SYSTEM\Select</code> の 4 値</td><td><code>Current</code>／<code>Default</code>／<code>Failed</code>／<code>LastKnownGood</code> の定義を記載した現行ページを特定できなかった</td></tr>
+<tr><td class="num">3</td><td><strong>Winlogon の値</strong></td><td><code>Shell</code>／<code>Userinit</code>／<code>AutoRestartShell</code>／<code>CachedLogonsCount</code> ほか 11 値を一覧として説明した現行の公式リファレンスを特定できなかった。個別のセキュリティ ポリシー文書や KB に断片的に現れるのみ</td></tr>
+<tr><td class="num">4</td><td><code>CurrentControlSet\Control</code> 配下の大半のサブキー</td><td>本機では 100 超のサブキーが存在するが、公式の体系的説明があるのは DeviceGuard・Lsa・BitLocker・Session Manager\Memory Management など一部のみ</td></tr>
+<tr><td class="num">5</td><td><code>Control\Session Manager</code> 直下の 21 値</td><td><code>ProtectionMode</code>／<code>GlobalFlag</code>／<code>CriticalSectionTimeout</code> ほか。現行の公式リファレンスを特定できなかった</td></tr>
+<tr><td class="num">6</td><td><code>Control</code> 直下の値</td><td><code>SvcHostSplitThresholdInKB</code>／<code>DirtyShutdownCount</code>／<code>BootDriverFlags</code>／<code>EarlyStartServices</code>／<code>PreshutdownOrder</code> ほか</td></tr>
+<tr><td class="num">7</td><td><code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion</code> 配下 173 サブキー</td><td>大半に体系的な公式説明がない</td></tr>
+<tr><td class="num">8</td><td><code>HKLM\SYSTEM\Setup</code> の値</td><td><code>CloneTag</code>／<code>UPGOldOsPieces</code>／<code>LastMigrationScope</code>／<code>HypervisorLaunchTypeReflect</code> ほか</td></tr>
+<tr><td class="num">9</td><td><strong>レジストリ シンボリックリンクの仕様</strong></td><td><code>SymbolicLinkValue</code>、ターゲット パス形式、同一ハイブ制限、揮発性リンク。統合的な公式解説を特定できなかった（R-21）</td></tr>
+<tr><td class="num">10</td><td><strong>.reg ファイルの形式仕様</strong></td><td>ヘッダー（<code>Windows Registry Editor Version 5.00</code>／<code>REGEDIT4</code>）、<code>hex(N)</code> の型対応、キー・値の削除記法。本調査では公式ページを取得していない</td></tr>
+<tr><td class="num">11</td><td><strong>ハイブ ファイル（regf）のバイナリ形式</strong></td><td>Microsoft の公開仕様を確認できなかった</td></tr>
+<tr><td class="num">12</td><td>バイナリ値の内部構造</td><td><code>ProductPolicy</code>（約 72 KB）、<code>DigitalProductId</code>、<code>DigitalProductId4</code></td></tr>
+<tr><td class="num">13</td><td>仮想化監査イベントのイベント ID</td><td>R-07 はイベントが生成されることのみ述べ、ID を記載していない</td></tr>
+<tr><td class="num">14</td><td><code>reg.exe</code> の <code>/reg:32</code>／<code>/reg:64</code></td><td>R-12 の一覧ページに記載がない（各サブコマンドの個別ページは本調査で未取得）</td></tr>
+<tr><td class="num">15</td><td><code>regedit.exe</code> の内部設定キー</td><td><code>…\Applets\Regedit</code> の <code>LastKey</code>／<code>Favorites</code> ほか</td></tr>
+<tr><td class="num">16</td><td>レジストリ トランザクション（KTM）の現行仕様</td><td>本調査では扱っていない</td></tr>
+<tr><td class="num">17</td><td><code>RegNotifyChangeKeyValue</code> の詳細</td><td><code>KEY_NOTIFY</code> の存在は確認したが、API の詳細は扱っていない</td></tr>
+<tr><td class="num">18</td><td>Windows 11 26H2 におけるレジストリ仕様の変更点</td><td>26H2 の IT 管理者向け文書が未公開のため確認できない</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>5. 推測箇所と検証方法</h2>
+<p>第III編 25.3 に 31 項目の一覧を収録した。優先度の高い 5 項目を再掲する。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:40px">優先</th><th style="width:250px">推測箇所</th><th>検証方法</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><strong>Run／RunOnce の実行順序・接頭辞・自動削除</strong></td><td>テスト機で <code>RunOnce</code> に値を作成し、再起動後に値が消えるかを確認する。<code>!</code>／<code>*</code> 接頭辞も同様に実測する</td></tr>
+<tr><td class="num">2</td><td><strong><code>EnablePeriodicBackup</code> の仕様</strong></td><td>R-15 の URL で原文を取得する。テスト機で値を設定して再起動し、<code>RegBack</code> にファイルが生成されるか、<code>RegIdleBackup</code> タスクが有効になるかを確認する</td></tr>
+<tr><td class="num">3</td><td><strong>シンボリックリンクの同一ハイブ制限</strong></td><td><code>RegCreateKeyEx</code> を <code>REG_OPTION_CREATE_LINK</code> 付きで呼び、HKCU から HKLM へのリンク作成を試みて失敗することを確認する</td></tr>
+<tr><td class="num">4</td><td><strong>HKCU の値に 1 MB 制限がかかること</strong></td><td>HKCU 配下に 1 MB を超える <code>REG_BINARY</code> 値の作成を試み、失敗することを確認する</td></tr>
+<tr><td class="num">5</td><td><strong><code>Select</code> の 4 値の意味</strong></td><td>テスト機で <code>ControlSet002</code> が生成される状況（ドライバー障害後の LastKnownGood 起動）を作り、値の変化を観測する</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>6. 更新時の再確認手順</h2>
+<ol>
+<li><strong>年次機能更新の提供時</strong>：第III編 第18章（<code>CurrentVersion</code> の値）と第13章（<code>Setup</code> の値）を、更新後の実機で再取得する。特に <code>DisplayVersion</code>／<code>CurrentBuild</code>／<code>UBR</code>／<code>LCUVer</code>／<code>UninstallSourceVersion</code>。</li>
+<li><strong>R-09（WOW64 の対応表）の更新時</strong>：本別冊の出典で最も更新が新しい（2025-10-23）。リダイレクト／共有の区分が変わると影響が大きいため、更新を監視する。</li>
+<li><strong>R-11（KB 256986）の更新時</strong>：実質的な更新が行われている唯一の基盤文書（2026-02）。データ型・サイズ上限・編集手段の記載を確認する。</li>
+<li><strong>レジストリ仮想化の廃止告知が出た場合</strong>：R-07 は「将来のバージョンから削除する意向」と明記している。第III編 第11章と第IV編 VIR 区分を全面的に見直す。</li>
+<li><strong>Run／RunOnce の公式ページが再公開された場合</strong>：第III編 第22章と第IV編 RUN 区分の <span class="tag est">推測</span> をすべて <span class="tag fact">公式</span> に置き換えられるか確認する。</li>
+<li><strong>26H2 の IT 管理者向け文書が公開された場合</strong>：レジストリ仕様の変更点を確認し、本書の実機観測と突き合わせる。</li>
+</ol>
+
+<h2>7. 扱わなかった領域</h2>
+<ul>
+<li>ハイブ ファイル（regf）のバイナリ解析、フォレンジック用途のレジストリ解析手法</li>
+<li>レジストリを対象とした攻撃手法（永続化、権限昇格）の具体的な実装</li>
+<li>サードパーティー製アプリケーションが作成するキーの意味</li>
+<li>レジストリ「最適化」「クリーンアップ」ツールの主張と、コミュニティで流布する「高速化」設定</li>
+<li>Windows Server 固有のレジストリ キー（Active Directory、IIS、Hyper-V ホストなど）</li>
+<li>グループ ポリシー ADMX／ADML テンプレートと、それが生成するレジストリ値の完全な対応表（数千件規模のため）</li>
+<li>Policy CSP の全ポリシーとレジストリ値の対応（同上）</li>
+<li>レジストリ トランザクション（KTM）、<code>RegNotifyChangeKeyValue</code> による変更通知の実装</li>
+</ul>
+
+<footer>
+<p>Windows レジストリ出典一覧表（REG-SRC-2026-01 v1.0）／作成日・参照日 2026-09-19。<br>
+全 21 件。Microsoft Learn 19 件、検索結果要約 2 件（R-15・R-21、本文未取得）。<br>
+実機確認は Windows 11 Pro 26H2（10.0.26300.9457、Insider Release Preview）1 台による非昇格の実測であり、出典ではない。<br>
+<strong>第 4 章に「公式に文書化されていない領域」18 項目、第III編 25.3 に推測箇所 31 項目を収録している。</strong></p>
+</footer>
+
+</div>
+</body>
+</html>

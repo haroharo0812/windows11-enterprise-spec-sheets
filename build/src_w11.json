@@ -1,0 +1,3341 @@
+{
+ "meta": {
+  "kicker": "APPENDIX A / SOURCE LIST",
+  "title": "Windows 11 Enterprise出典一覧表",
+  "title_lines": [
+   "<h1>Windows 11 Enterprise",
+   "出典一覧表</h1>"
+  ],
+  "rows": [
+   {
+    "k": "文書番号",
+    "runs": [
+     {
+      "t": "W11E-SRC-2026-01（v1.0）"
+     }
+    ]
+   },
+   {
+    "k": "作成日・参照日",
+    "runs": [
+     {
+      "t": "2026-09-19（すべての出典の参照日）"
+     }
+    ]
+   },
+   {
+    "k": "収録件数",
+    "runs": [
+     {
+      "t": "26 件（Microsoft Learn 23 件／Microsoft 公式ブログ 1 件／第三者報道 1 件／検索結果要約 1 件）"
+     }
+    ]
+   },
+   {
+    "k": "用途",
+    "runs": [
+     {
+      "t": "第I編・第II編の各記述の一次情報への追跡、および定期的な値の再確認"
+     }
+    ]
+   }
+  ]
+ },
+ "blocks": [
+  {
+   "type": "h2",
+   "num": "",
+   "text": "1. 出典の採用方針",
+   "id": ""
+  },
+  {
+   "type": "list",
+   "ordered": true,
+   "items": [
+    [
+     {
+      "b": true,
+      "t": "一次情報を優先"
+     },
+     {
+      "t": "：Microsoft Learn の記載を原則として採用した。ベンダー ブログ、コミュニティ記事、第三者メディア、Microsoft Q&A の回答は、"
+     },
+     {
+      "b": true,
+      "t": "原則として値の根拠に採用していない"
+     },
+     {
+      "t": "。例外は S-02・S-14・S-26 の 3 件で、いずれも表の「取得方法」列にその旨を明記し、本文では "
+     },
+     {
+      "t": "【未確認】",
+      "badge": "dt"
+     },
+     {
+      "t": " として扱っている。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "「文書更新日」の記載"
+     },
+     {
+      "t": "：Microsoft Learn の各ページが持つ "
+     },
+     {
+      "code": true,
+      "t": "ms.date"
+     },
+     {
+      "t": "（著者による日付）と "
+     },
+     {
+      "code": true,
+      "t": "updated_at"
+     },
+     {
+      "t": "（ページ更新日）の両方を確認し、両者が異なる場合は「"
+     },
+     {
+      "i": true,
+      "t": "ms.date"
+     },
+     {
+      "t": "（更新 "
+     },
+     {
+      "i": true,
+      "t": "updated_at"
+     },
+     {
+      "t": "）」の形で併記した。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "要約応答で取得した 2 件を明示"
+     },
+     {
+      "t": "：S-15（Policy CSP - Update）は分量が大きく、取得結果が原文マークダウンではなく"
+     },
+     {
+      "b": true,
+      "t": "要約形式"
+     },
+     {
+      "t": "で返った。S-14（Windows Autopatch hotpatch updates）は検索結果の要約のみを得た。したがって、これら 2 件に依拠する値（第II編 WUP 区分および HOT-003／HOT-004、LIC-012）は"
+     },
+     {
+      "b": true,
+      "t": "原文の文言そのままではない"
+     },
+     {
+      "t": "。第II編では "
+     },
+     {
+      "t": "【未確認】",
+      "badge": "dt"
+     },
+     {
+      "t": " として扱い、設計に用いる前に原文を確認することを求めている。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "404 となった URL の扱い"
+     },
+     {
+      "t": "：調査の過程で次の 3 つの URL が HTTP 404 を返した。いずれも推測で補わず、別経路で正規 URL を特定したか、未確認として扱った。 "
+     },
+     {
+      "t": " "
+     },
+     {
+      "code": true,
+      "t": "/windows/whats-new/whats-new-windows-11-version-26h1"
+     },
+     {
+      "t": " → 正しくは "
+     },
+     {
+      "code": true,
+      "t": "/windows/whats-new/windows-11-version-26h1"
+     },
+     {
+      "t": "（S-05）"
+     },
+     {
+      "t": " "
+     },
+     {
+      "code": true,
+      "t": "/windows/deployment/update/hotpatch-enterprise"
+     },
+     {
+      "t": " → Intune 側の "
+     },
+     {
+      "code": true,
+      "t": "/intune/device-updates/windows/configure-hotpatch"
+     },
+     {
+      "t": "（S-13）に統合されている"
+     },
+     {
+      "t": " "
+     },
+     {
+      "code": true,
+      "t": "/windows/win32/sysinfo/run-and-runonce-registry-keys"
+     },
+     {
+      "t": " → 別冊Bで扱う。正規 URL を特定できず未確認とした"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "26H2 の扱い"
+     },
+     {
+      "t": "：調査基準日時点で Microsoft Learn に 26H2 の IT 管理者向けページが存在しない。ビルド番号は本機の実測（"
+     },
+     {
+      "code": true,
+      "t": "CurrentBuild=26300"
+     },
+     {
+      "t": "）で確認し、Release Preview 到達日と一般提供の見込みは S-02・S-26 に依拠したうえで "
+     },
+     {
+      "t": "【未確認】",
+      "badge": "dt"
+     },
+     {
+      "t": " とした。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "実機実測の位置づけ"
+     },
+     {
+      "t": "：本書の "
+     },
+     {
+      "t": "【実機】",
+      "badge": "meas"
+     },
+     {
+      "t": " 表記は、Windows 11 Pro 26H2（10.0.26300.9457、Insider Release Preview）1 台での "
+     },
+     {
+      "code": true,
+      "t": "reg query"
+     },
+     {
+      "t": "／PowerShell による実測である。"
+     },
+     {
+      "b": true,
+      "t": "出典ではなく観測値であり、出典 ID は付さない（「—」と表記）。"
+     },
+     {
+      "t": "エディション・バージョン・ポリシー・OEM 設定により値は異なりうる。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "採用しなかった情報"
+     },
+     {
+      "t": "：Windows 11 Enterprise のライセンス価格、リセラー固有の条件、OEM 各社の独自実装、Windows 365／AVD の内部仕様、Microsoft Defender for Endpoint と Intune の詳細仕様。これらは本書の対象外とした。"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "h2",
+   "num": "",
+   "text": "2. 出典一覧",
+   "id": ""
+  },
+  {
+   "type": "h3",
+   "num": "",
+   "text": "2.1 バージョン・ライフサイクル（S-01 〜 S-06）",
+   "id": ""
+  },
+  {
+   "type": "table",
+   "cols": [
+    56,
+    250,
+    100,
+    100,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "ID"
+       }
+      ],
+      "w": 56,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "原題"
+       }
+      ],
+      "w": 250,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "文書更新日"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "取得方法"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "URL／主な参照箇所"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-01"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Windows 11 - release information"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-09-14"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-09-18）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+         "t": "learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "現行 4 バージョン（26H1／25H2／24H2／23H2）のビルド・提供開始日・エディション別更新終了日、LTSC 2024 の期間と「Enterprise LTSC に延長サポートなし」の注記、26H1 の位置づけと IoT Enterprise 非対応、リリース履歴（B／D／OOB の呼称と 2025-10 以降の全リビジョン）、サポート期間 24／36 か月の原則、Graph の Windows Updates API"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-02"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Get ready for Windows 11, version 26H2（Windows IT Pro Blog）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（正確な日付未確認）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "検索結果のみ"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "（本文未取得）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://techcommunity.microsoft.com/blog/windows-itpro-blog/get-ready-for-windows-11-version-26h2/4529367",
+         "t": "techcommunity.microsoft.com/blog/windows-itpro-blog/get-ready-for-windows-11-version-26h2/4529367"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "26H2 の存在と一般提供が 2026 年内に予定されていること。"
+        },
+        {
+         "b": true,
+         "t": "本文を取得していないため、第I編では 26H2 の仕様を未確認として扱っている"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-03"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Windows Commercial Licensing Overview"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-05-27"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-05-29）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/whats-new/windows-licensing",
+         "t": "learn.microsoft.com/en-us/windows/whats-new/windows-licensing"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "流通チャネル別エディション表、Enterprise E3／E5 の位置づけとユーザー単位ライセンス、Enterprise 固有 OS 機能 7 件とクラウド機能 6 件、Pro／Enterprise の対応表、E3 使用権（5 インスタンス・36 か月・AVD／W365／VDA・FSLogix・LTSC・MDOP）、Microsoft 365 F3 の E3 に含まれない 3 件、Pro デバイスのまま E3 USL を使うシナリオ 5 件、VDA の単位"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-04"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Windows 11 Enterprise and Education - Microsoft Lifecycle"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2024-09-18"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-02-10）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+         "t": "learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "21H2〜26H1 の開始日・終了日（PT 表記）、対象エディション（Education／Enterprise／Enterprise multi-session）、Modern Lifecycle Policy の適用"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-05"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Windows 11, version 26H1 for IT pros"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-02-10"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-02-10）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/whats-new/windows-11-version-26h1",
+         "t": "learn.microsoft.com/en-us/windows/whats-new/windows-11-version-26h1"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "「26H1 は機能更新プログラムではない」、Windows Update 非提供とインプレース更新不可、Snapdragon X2 シリーズ、24H2／25H2 が引き続き企業展開の推奨、"
+        },
+        {
+         "b": true,
+         "t": "26H1 から次期年次更新へ更新できない理由（異なる Windows コア）"
+        },
+        {
+         "t": "、サービシング期間"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-06"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Plan for Windows 11"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2025-03-27"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-12-09）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/whats-new/windows-11-plan",
+         "t": "learn.microsoft.com/en-us/windows/whats-new/windows-11-plan"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "展開計画の 5 ステップ、適格性判定（PC Health Check／Endpoint analytics）、管理対象／非管理対象デバイス、セーフガード ホールドの可視性、"
+        },
+        {
+         "b": true,
+         "t": "WSUS／Windows Update クライアント ポリシーでの展開はライセンス条項への代理同意になる旨"
+        },
+        {
+         "t": "、サービシングとライフサイクル、App Assure（99.7%／80 万アプリ／150 デバイス超）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "num": "",
+   "text": "2.2 ハードウェア要件・エディション上限（S-07・S-11・S-12）",
+   "id": ""
+  },
+  {
+   "type": "table",
+   "cols": [
+    56,
+    250,
+    100,
+    100,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "ID"
+       }
+      ],
+      "w": 56,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "原題"
+       }
+      ],
+      "w": 250,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "文書更新日"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "取得方法"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "URL／主な参照箇所"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-07"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Windows 11 requirements"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-07-14"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-07-21）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements",
+         "t": "learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "最小ハードウェア要件 8 項目、Home の MA 必須、Windows 10 からのアップグレード要件（2004 以降＋2021-09-14 更新）、S モードの扱い、機能別要件（BitLocker To Go・クライアント Hyper-V・DirectStorage・Windows Hello・スナップ 1920px・Wi-Fi 6E ほか）、仮想マシン要件（第 2 世代・vTPM・2 プロセッサ・4 GB・ホスト側の要件）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-11"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Memory Limits for Windows and Windows Server Releases"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2025-06-11"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-06-12）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases",
+         "t": "learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "Windows 11 の物理メモリ上限表（Enterprise 6 TB／Pro WS 6 TB／Education 2 TB／Pro 2 TB／Home 128 GB、x64・ARM64 とも同値）"
+        },
+        {
+         "t": "、64 ビット Windows のアドレス空間・プール上限（128 TB／384 GB／128 GB／1 TB）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-12"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Memory Management Registry Keys"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2018-05-31"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-03-12）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/win32/memory/memory-management-registry-keys",
+         "t": "learn.microsoft.com/en-us/windows/win32/memory/memory-management-registry-keys"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "これらのキーは 64 ビット システムでは効果がない旨"
+        },
+        {
+         "t": "、5 キー（NonPagedPoolLimit／PagedPoolLimit／SessionSpaceLimit／SystemCacheLimit／SystemPtesLimit）の型・値域（0〜2,048 MB）・丸め境界（PAE 有効 2 MB／無効 4 MB）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "num": "",
+   "text": "2.3 サービシング・更新（S-09・S-13 〜 S-16）",
+   "id": ""
+  },
+  {
+   "type": "table",
+   "cols": [
+    56,
+    250,
+    100,
+    100,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "ID"
+       }
+      ],
+      "w": 56,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "原題"
+       }
+      ],
+      "w": 250,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "文書更新日"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "取得方法"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "URL／主な参照箇所"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-09"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "What's new in Windows 11, version 25H2 for IT pros"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2025-10-03"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-10-17）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/whats-new/whats-new-windows-11-version-25h2",
+         "t": "learn.microsoft.com/en-us/windows/whats-new/whats-new-windows-11-version-25h2"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "eKB による更新、提供チャネルと "
+        },
+        {
+         "b": true,
+         "t": "WSUS／ConfigMgr の 2025-10-14 開始"
+        },
+        {
+         "t": "、一時的な企業向け機能制御（「管理対象」の定義と対象 4 機能）、Copilot+ PC 固有機能（40 TOPS／24H2 の 5 機能／25H2 の 4 機能）、受信トレイ アプリ削除ポリシー、Wi-Fi 7、Windows Backup for Organizations、quick machine recovery、タスクバー ピン留め（約 8 時間・PinGeneration）、エナジー セーバー、エクスプローラーと タスク マネージャーの変更（MT/s・CPU Utility）、"
+        },
+        {
+         "b": true,
+         "t": "25H2 での PowerShell 2.0 削除と WMIC のアンインストール"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-13"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Use Hotpatch With Windows Quality Updates - Microsoft Intune"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-01-13"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-04-29）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/intune/device-updates/windows/configure-hotpatch",
+         "t": "learn.microsoft.com/en-us/intune/device-updates/windows/configure-hotpatch"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "Hotpatch の定義と既定有効、"
+        },
+        {
+         "b": true,
+         "t": "VBS 必須"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "Arm64 の CHPE 無効化（"
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "HotPatchRestrictions=1"
+        },
+        {
+         "b": true,
+         "t": "）と「CHPE 有効のまま対応する予定はない」"
+        },
+        {
+         "t": "、ベースライン／Hotpatch カレンダー（1・4・7・10 月／8 か月）、ベースライン未適用時の挙動、ベースライン月／Hotpatch 月のバージョン アップグレードの違い、ロールバック非サポート、更新リング設定への非影響、テナント設定と品質更新ポリシーの優先順位、確認手順 6 ステップ、イベント "
+        },
+        {
+         "code": true,
+         "t": "AllowRebootlessUpdates"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-14"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Windows Autopatch hotpatch updates（前提条件一覧）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "未確認"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "検索結果の要約のみ"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-hotpatch-updates",
+         "t": "learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-hotpatch-updates"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "Hotpatch のライセンス要件（Enterprise E3／E5、M365 F3、Education A3／A5、M365 Business Premium、Windows 365 Enterprise）、OS 24H2 以降、x64 CPU。"
+        },
+        {
+         "b": true,
+         "t": "原文未取得のため、第II編では HOT-003／HOT-004／LIC-012 を未確認として扱う"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-15"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Policy CSP - Update"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "未確認"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "要約応答"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update",
+         "t": "learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "延期・一時停止・アクティブ時間・期限・スケジュール インストール・"
+        },
+        {
+         "code": true,
+         "t": "AllowAutoUpdate"
+        },
+        {
+         "t": " の値域と既定値。"
+        },
+        {
+         "b": true,
+         "t": "取得結果が原文マークダウンではなく要約表であったため、第II編 WUP 区分の全行を未確認として扱う。"
+        },
+        {
+         "code": true,
+         "t": "AllowRebootlessUpdates"
+        },
+        {
+         "t": " と "
+        },
+        {
+         "code": true,
+         "t": "EngagedRestartDeadline"
+        },
+        {
+         "t": " は要約応答でも値域を得られなかった"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-16"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Extended Security Updates (ESU) program for Windows 10"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2025-11-17"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-11-17）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates",
+         "t": "learn.microsoft.com/en-us/windows/whats-new/extended-security-updates"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "対象は Windows 10 22H2、最大 3 年、年 1 は 2025 年 11 月開始、"
+        },
+        {
+         "b": true,
+         "t": "61 USD／台と毎年 2 倍"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "年単位購入と累積性"
+        },
+        {
+         "t": "、最小 1 ライセンス、MAK の利用開始時期、追加費用なしの 9 系統、Windows 365 接続エンドポイントの 3 年、ESU に含まれないもの 4 点とサポート範囲"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "num": "",
+   "text": "2.4 セキュリティ（S-17 〜 S-23・S-25）",
+   "id": ""
+  },
+  {
+   "type": "table",
+   "cols": [
+    56,
+    250,
+    100,
+    100,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "ID"
+       }
+      ],
+      "w": 56,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "原題"
+       }
+      ],
+      "w": 250,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "文書更新日"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "取得方法"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "URL／主な参照箇所"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-17"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Configure Credential Guard"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-03-29"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-03-31）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure",
+         "t": "learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "22H2 以降の既定有効化"
+        },
+        {
+         "t": "と明示構成の優先、更新前に無効だったデバイスの扱い、ドメイン参加前の有効化推奨、Intune／GPO／レジストリの各構成（"
+        },
+        {
+         "code": true,
+         "t": "EnableVirtualizationBasedSecurity"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "RequirePlatformSecurityFeatures"
+        },
+        {
+         "t": "／"
+        },
+        {
+         "code": true,
+         "t": "LsaCfgFlags"
+        },
+        {
+         "t": "）、"
+        },
+        {
+         "b": true,
+         "t": "「値の削除では無効化できない場合がある」"
+        },
+        {
+         "t": "、UEFI ロック解除手順と物理的存在の必要、動作確認 3 方法、イベント ID 13〜17、VM のホスト側無効化コマンド"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-18"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "How User Account Control works"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-04-23"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-04-25）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works",
+         "t": "learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "2 トークン方式と "
+        },
+        {
+         "code": true,
+         "t": "explorer.exe"
+        },
+        {
+         "t": " からのトークン継承、整合性レベル、資格情報プロンプトと同意プロンプト、"
+        },
+        {
+         "b": true,
+         "t": "昇格プロンプトの色分け（灰色／黄色）"
+        },
+        {
+         "t": "、セキュア デスクトップ、"
+        },
+        {
+         "b": true,
+         "t": "Windows Server 2019 以降はセキュア デスクトップに貼り付け不可"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-19"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "User Account Control settings and configuration"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-05-14"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-05-15）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/settings-and-configuration",
+         "t": "learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/settings-and-configuration"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "UAC 全 10 設定の説明と既定値、GPO パスと既定値表、LocalPoliciesSecurityOptions CSP 名、"
+        },
+        {
+         "b": true,
+         "t": "レジストリ値 11 種の名前・値・既定値"
+        },
+        {
+         "t": "、UIAccess の「安全な場所」3 か所、署名検証は設定によらず常に適用される旨"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-20"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Administrator protection"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-08-27"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-08-27）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/",
+         "t": "learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "KB5120998 での提供開始と既定オフ"
+        },
+        {
+         "t": "、対応エディション 4 種と非対応環境（W365／AVD／Server）、ジャストインタイム昇格・プロファイル分離・自動昇格なし・Windows Hello 統合、Intune／GPO／CSP／Windows セキュリティの各構成、"
+        },
+        {
+         "b": true,
+         "t": "ETW イベント 15031／15032 と記録内容"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "有効化してはいけないケース（Hyper-V／WSL を含む）"
+        },
+        {
+         "t": "、SSO・ネットワーク ドライブ・プロファイル分離の制約、リモート昇格の 2 ポリシー"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-21"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "BitLocker Overview"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-08-24"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-08-24）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/",
+         "t": "learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "対応エディションとライセンス資格、"
+        },
+        {
+         "b": true,
+         "t": "有効化と管理でライセンス要件が異なる旨"
+        },
+        {
+         "t": "、TPM 1.2 以降・TCG 準拠ファームウェア・UEFI 必須、パーティション要件（350 MB／250 MB・FAT32／NTFS）、パスワード オプションが既定無効である理由、"
+        },
+        {
+         "b": true,
+         "t": "24H2 での DMA・HSTI／モダン スタンバイ要件の撤廃"
+        },
+        {
+         "t": "、クリア キーの削除条件（Entra／AD DS／MSA／ローカルのみ）、"
+        },
+        {
+         "b": true,
+         "t": "既定 XTS-AES 128 ビットと ESP による制御"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "code": true,
+         "t": "PreventDeviceEncryption"
+        },
+        {
+         "t": "、オフ後は自動再有効化されない旨、"
+        },
+        {
+         "code": true,
+         "t": "msinfo32"
+        },
+        {
+         "t": " での確認"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-22"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Requirements to use AppLocker"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2024-09-11"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-02-24）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/requirements-to-use-applocker",
+         "t": "learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/requirements-to-use-applocker"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "KB5024351 によるエディション制限の撤廃"
+        },
+        {
+         "t": "、OS 別の構成可否・適用可否・ルール コレクション 5 種、2004 より前の GP／MDM の違い、利用に必要な 3 条件。"
+        },
+        {
+         "b": true,
+         "t": "URL パスが "
+        },
+        {
+         "b": true,
+         "code": true,
+         "t": "app-control-for-business/applocker/"
+        },
+        {
+         "b": true,
+         "t": " であることから、WDAC の App Control for Business への改称と AppLocker の統合が確認できる"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-23"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "SMB Security Enhancements"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2025-07-01"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-07-22）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security",
+         "t": "learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "AES-256-GCM／CCM の追加と"
+        },
+        {
+         "b": true,
+         "t": "既定は AES-128-GCM"
+        },
+        {
+         "t": "、AES-128-GMAC 署名、SMB Direct の暗号化、"
+        },
+        {
+         "code": true,
+         "t": "RejectUnencryptedAccess"
+        },
+        {
+         "t": " の既定 "
+        },
+        {
+         "code": true,
+         "t": "$true"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "b": true,
+         "t": "事前認証整合性は SMB 3.1.1 の必須機能だが SMB 1.0 へのダウングレードは防げない"
+        },
+        {
+         "t": "、イベント ID 1003／1005、SMB 1.0 の既定非インストール（1709 以降）、EFS／BitLocker との無関係、WAN アクセラレーターとの相性"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-25"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Security baselines guide"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2025-08-18"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-08-18）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines",
+         "t": "learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "ベースラインの定義、"
+        },
+        {
+         "b": true,
+         "t": "グループ ポリシー設定 3,000 超＋IE11 設定 1,800 超＝4,800 の背景"
+        },
+        {
+         "t": "、設計原則 3 項目、入手方法 3 系統（SCT／MDM セキュリティ ベースライン／Intune）、対応エディションとライセンス資格"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h3",
+   "num": "",
+   "text": "2.5 AI 機能・非推奨／削除（S-08・S-10・S-24・S-26）",
+   "id": ""
+  },
+  {
+   "type": "table",
+   "cols": [
+    56,
+    250,
+    100,
+    100,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "ID"
+       }
+      ],
+      "w": 56,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "原題"
+       }
+      ],
+      "w": 250,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "文書更新日"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "取得方法"
+       }
+      ],
+      "w": 100,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "URL／主な参照箇所"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-08"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Deprecated features in the Windows client"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-08-25"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-08-27）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features",
+         "t": "learn.microsoft.com/en-us/windows/whats-new/deprecated-features"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "非推奨機能の全表（約 60 行）。特に WMIC（2026-08 更新の記載を含む）、PowerShell 2.0、DirectAccess、NTLM、VBScript、MDOP（2026-04-14）、SRP、MSDT、Steps Recorder、WebDAV、リモート メールスロット、Computer Browser、TLS 1.0／1.1、RSA 2048 ビット未満、レガシ コンソール モード、ダイナミック ディスク、SIB、音声認識、Adobe Type1、3D Viewer、レガシ Web View、デバイス メタデータ、LPR／LPD、Location History、VBS エンクレーブ、NPLogonNotify／"
+        },
+        {
+         "code": true,
+         "t": "EnableMPRNotifications"
+        },
+        {
+         "t": "、Wi-Fi WEP／TKIP、IPv4/6 移行技術、"
+        },
+        {
+         "code": true,
+         "t": "wusa.exe /uninstall /quiet"
+        },
+        {
+         "t": "、RSS による追跡方法"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-10"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Manage Recall for Windows clients"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2025-12-10"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2025-12-10）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/client-management/manage-recall",
+         "t": "learn.microsoft.com/en-us/windows/client-management/manage-recall"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "管理対象デバイスでの既定無効・削除"
+        },
+        {
+         "t": "、「管理対象の商用デバイス」の定義、システム要件（40 TOPS／16 GB／8 論理プロセッサ／256 GB／Secured-core／50 GB・25 GB）、"
+        },
+        {
+         "b": true,
+         "t": "ストレージ割り当て既定値（25／75／150 GB）とポリシー値（10〜150 GB）・保持期間（30〜180 日）"
+        },
+        {
+         "t": "、ポリシー 8 種と Enterprise・Education 限定の範囲、DLP 統合（Purview のみ・ウィンドウ単位）、EEA のエクスポート、対応ブラウザー、既定フィルターされる RDP クライアント、"
+        },
+        {
+         "code": true,
+         "t": "Enable-WindowsOptionalFeature"
+        },
+        {
+         "t": " による手動展開、"
+        },
+        {
+         "b": true,
+         "t": "Click to Do ポリシーが Recall 内に影響しない旨"
+        },
+        {
+         "t": "、BYOD の考慮 4 点、"
+        },
+        {
+         "code": true,
+         "t": "ms-recall"
+        },
+        {
+         "t": "、"
+        },
+        {
+         "code": true,
+         "t": "WDA_EXCLUDEFROMCAPTURE"
+        },
+        {
+         "t": "、最適化言語 6 種（日本語を含む）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-24"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Features and functionality removed in Windows client"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-08-25"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "（更新 2026-08-27）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "本文取得"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "href": "https://learn.microsoft.com/en-us/windows/whats-new/removed-features",
+         "t": "learn.microsoft.com/en-us/windows/whats-new/removed-features"
+        },
+        {
+         "brk": true
+        },
+        {
+         "t": "削除済み機能の全表。特に "
+        },
+        {
+         "b": true,
+         "t": "WMIC（2026-08）"
+        },
+        {
+         "t": "、PowerShell 2.0（2025-08）、Location History（2025-03-25）、DES（2025-09）、NTLMv1（24H2）、WIP（24H2）、MDAG for Edge（24H2）、WordPad（2024-10-01）、Windows Mixed Reality（24H2、"
+        },
+        {
+         "b": true,
+         "t": "Steam 連携は 2026-11 まで"
+        },
+        {
+         "t": "）、PNRP API（24H2）、IE11（2022-06-15）、Windows To Go（2004）、ReFS 作成可能エディション（1709）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "S-26"
+        }
+       ],
+       "span": 1,
+       "mono": true,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "Windows 11 version 26H2 に関する第三者報道（Windows Central／BetaNews／VideoCardz ほか）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "2026-08 〜 2026-09"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "b": true,
+         "t": "検索結果のみ"
+        },
+        {
+         "brk": true
+        },
+        {
+         "b": true,
+         "t": "（本文未取得）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "検索エンジン経由で複数媒体を確認。"
+        },
+        {
+         "b": true,
+         "t": "26H2（ビルド 26300.9278）が 2026-08-27 に Release Preview チャネルへ到達したこと、一般提供は 2026 年内に予定されているが日付は未確定であること。"
+        },
+        {
+         "t": "Microsoft 一次情報ではないため、第I編・第II編では "
+        },
+        {
+         "t": "【未確認】",
+         "badge": "dt"
+        },
+        {
+         "t": " として扱い、ビルド番号（26300）は本機の実測で裏付けた"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "num": "",
+   "text": "3. 出典と第I編・第II編の対応（主要項目）",
+   "id": ""
+  },
+  {
+   "type": "table",
+   "cols": [
+    250,
+    110,
+    null
+   ],
+   "header": [
+    [
+     {
+      "runs": [
+       {
+        "t": "論点"
+       }
+      ],
+      "w": 250,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "出典"
+       }
+      ],
+      "w": 110,
+      "span": 1
+     },
+     {
+      "runs": [
+       {
+        "t": "第I編・第II編での所在"
+       }
+      ],
+      "w": null,
+      "span": 1
+     }
+    ]
+   ],
+   "body": [
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "バージョン別のサポート終了日"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-01／S-04"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 4.2／第II編 VER-005〜VER-030"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "Enterprise 固有機能の実態"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-03"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 2.2／第II編 EDI-008〜EDI-013"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "物理メモリ上限 6 TB"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-11"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 8.1／第II編 CAP-001〜CAP-006"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "Hotpatch の前提と運用"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-13（一部 S-14）"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 第13章／第II編 HOT-001〜HOT-027"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "Credential Guard の既定有効化"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-17"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 16.1〜16.4／第II編 SEC-001〜SEC-019"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "UAC レジストリ値と既定値"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-19"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 17.2／第II編 UAC-001〜UAC-014"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "Administrator protection の制約"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-20"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 17.4／第II編 UAC-020〜UAC-041"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "24H2 のデバイス暗号化要件撤廃"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-21"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 18.3／第II編 BDE-003〜BDE-004"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "AppLocker のエディション制限撤廃"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-22"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 19.1／第II編 APP-001〜APP-002"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "Recall のポリシーと既定値"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-10"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 第22章／第II編 AIF-001〜AIF-038"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "非推奨・削除済み機能"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-08／S-24"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 第25章／第II編 DEP-001〜DEP-033"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    },
+    {
+     "grp": false,
+     "cells": [
+      {
+       "runs": [
+        {
+         "t": "Windows 10 ESU の条件"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "S-16"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      },
+      {
+       "runs": [
+        {
+         "t": "第I編 第15章／第II編 ESU-001〜ESU-016"
+        }
+       ],
+       "span": 1,
+       "mono": false,
+       "num": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "num": "",
+   "text": "4. 更新時の再確認手順",
+   "id": ""
+  },
+  {
+   "type": "list",
+   "ordered": true,
+   "items": [
+    [
+     {
+      "b": true,
+      "t": "毎月第 2 火曜日の翌日"
+     },
+     {
+      "t": "：S-01 を開き、現行バージョン表の「最新リビジョン」「最新ビルド」列を確認する。第II編 VER-031〜VER-034 を更新する。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "毎年 9 月〜11 月"
+     },
+     {
+      "t": "：年次機能更新の一般提供に伴い、S-01 の現行バージョン表が入れ替わる。新バージョンの what's new ページ（S-09 に相当）を確認し、第I編 第3章・第4章・第12章と第II編 VER／UPD 区分を更新する。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "毎年 1・4・7・10 月"
+     },
+     {
+      "t": "：S-13 の Hotpatch カレンダーと対応 OS 一覧を確認する。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "S-08・S-24 の RSS 更新時"
+     },
+     {
+      "t": "：第I編 第25章と第II編 DEP 区分を更新する。RSS の "
+     },
+     {
+      "code": true,
+      "t": "locale"
+     },
+     {
+      "t": " 変数は "
+     },
+     {
+      "code": true,
+      "t": "ja-jp"
+     },
+     {
+      "t": " に変更できる。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "26H2 の一般提供時"
+     },
+     {
+      "t": "：S-02・S-26 に依拠した未確認事項をすべて見直し、Microsoft Learn の 26H2 ページが公開されたら出典として追加する。"
+     }
+    ],
+    [
+     {
+      "b": true,
+      "t": "S-15 の原文確認"
+     },
+     {
+      "t": "：第II編 WUP 区分は要約応答に依拠している。Windows Update ポリシーを設計する際は、必ず S-15 の URL で原文の値域と既定値を確認する。"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "h2",
+   "num": "",
+   "text": "5. 扱わなかった領域",
+   "id": ""
+  },
+  {
+   "type": "list",
+   "ordered": false,
+   "items": [
+    [
+     {
+      "t": "Windows 11 Enterprise のライセンス価格、割引、リセラー固有の条件（ESU の公表単価を除く）"
+     }
+    ],
+    [
+     {
+      "t": "OEM 各社の独自実装、ファームウェア設定手順、Secured-core PC の認定要件の詳細"
+     }
+    ],
+    [
+     {
+      "t": "Windows Server、Windows 365、Azure Virtual Desktop の内部仕様（Windows 11 Enterprise の使用権に関わる範囲のみ言及）"
+     }
+    ],
+    [
+     {
+      "t": "Microsoft Defender for Endpoint、Microsoft Intune、Configuration Manager の詳細仕様（既存の別成果物で扱う）"
+     }
+    ],
+    [
+     {
+      "t": "アプリケーション互換性の個別事例、App Assure の申込手順"
+     }
+    ],
+    [
+     {
+      "t": "Windows 11 Enterprise LTSC 2024 に含まれない機能の完全な一覧"
+     }
+    ],
+    [
+     {
+      "t": "Windows LAPS、Smart App Control、Windows Firewall、Defender ウイルス対策の詳細仕様"
+     }
+    ],
+    [
+     {
+      "t": "Enterprise multi-session の同時セッション数などの制限（Azure Virtual Desktop 側の文書に分散）"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "footer",
+   "runs": [
+    {
+     "t": "Windows 11 Enterprise 出典一覧表（W11E-SRC-2026-01 v1.0）／作成日・参照日 2026-09-19。"
+    },
+    {
+     "brk": true
+    },
+    {
+     "t": " 全 26 件。Microsoft Learn 23 件、Microsoft 公式ブログ 1 件（本文未取得）、第三者報道 1 件（本文未取得）、検索結果要約 1 件。"
+    },
+    {
+     "brk": true
+    },
+    {
+     "t": " 本文未取得・要約応答の出典に依拠する記述は、第I編・第II編で "
+    },
+    {
+     "t": "【未確認】",
+     "badge": "dt"
+    },
+    {
+     "t": " として明示している。"
+    }
+   ]
+  }
+ ]
+}
